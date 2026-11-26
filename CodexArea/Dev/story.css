@@ -1,0 +1,185 @@
+.story {
+  --story-nav-height: clamp(58px, 9.2svh, 100px);
+  --story-ink: #485158;
+  --story-blue: #0079b9;
+  --story-blend: 0;
+  --story-intro: 1;
+}
+
+.story .stage {
+  min-height: 0;
+  background: #ffd767;
+}
+
+.story .nav {
+  inset: 0 0 auto;
+  height: var(--story-nav-height);
+  padding-inline: 18.7%;
+  background: #fbf8ed;
+  color: #292b2c;
+}
+
+.story .brand {
+  color: var(--story-ink);
+  font-size: clamp(22px, 1.7vw, 34px);
+  letter-spacing: .06em;
+}
+
+.story .links {
+  gap: clamp(16px, 2.9vw, 56px);
+  font-size: clamp(12px, .85vw, 17px);
+  font-weight: 700;
+}
+
+.story-scene {
+  position: absolute;
+  inset: var(--story-nav-height) 0 0;
+  overflow: hidden;
+}
+
+.story-pattern,
+.story-blue {
+  position: absolute;
+  inset: 0;
+}
+
+.story-pattern {
+  background-color: #ffd768;
+  background-image: conic-gradient(from 30deg at 50% 50%,
+    #ffd15a 0deg 60deg, #ffda75 60deg 120deg, #ffd360 120deg 180deg,
+    #ffda73 180deg 240deg, #ffd15a 240deg 300deg, #ffda75 300deg);
+  background-size: 32.5vw 28.15vw;
+  background-position: 1.3vw -5vw;
+}
+
+.story-smile,
+.story-blue {
+  opacity: var(--story-blend);
+}
+
+.story-smile {
+  position: absolute;
+  inset: 0 0 0 37%;
+  background-color: #f7ede4;
+  background-image: linear-gradient(180deg, #fff5ee59, #fff8f2bf),
+    url("assets/images/family-moment-2.webp");
+  background-size: cover, 315% auto;
+  background-position: center, 21% 55%;
+  background-repeat: no-repeat;
+}
+
+.story-blue {
+  clip-path: polygon(0 0, 38% 0, 51.6% 50%, 38% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse at 24% 32%, #75caed65, transparent 40%),
+    repeating-linear-gradient(111deg, #63c1e91c 0 4%, #12568100 9% 13%),
+    linear-gradient(135deg, #125984, #268ab8 58%, #165777);
+}
+
+.story-title,
+.story-message,
+.story-bristle-mark,
+.story-brush {
+  position: absolute;
+}
+
+.story-title {
+  z-index: 2;
+  top: 31%;
+  left: 49.5%;
+  color: var(--story-ink);
+  opacity: var(--story-intro);
+  white-space: nowrap;
+}
+
+.story-title h1 {
+  margin: 0 0 .24em;
+  font-size: clamp(38px, 5.95vw, 116px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.story-title p {
+  display: flex;
+  align-items: center;
+  gap: .56em;
+  margin: 0;
+  font-size: clamp(16px, 2.55vw, 50px);
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+
+.story-title strong {
+  border-inline-start: 1px solid #48515880;
+  padding-inline-start: .56em;
+  color: var(--story-blue);
+}
+
+.story-bristle-mark {
+  top: 21%;
+  left: 13.8%;
+  width: 30.8%;
+  height: 17%;
+  background: var(--story-blue);
+  clip-path: polygon(50% 0, 100% 79%, 99% 100%, 50% 21%, 1% 100%, 0 79%);
+  opacity: var(--story-intro);
+}
+
+.story-brush {
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.story-brush img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(-1);
+  user-select: none;
+}
+
+.story-message {
+  z-index: 2;
+  top: 51%;
+  left: 55%;
+  right: 17%;
+  text-align: center;
+  color: var(--story-ink);
+  opacity: var(--story-blend);
+}
+
+.story-message h2 {
+  margin: 0 0 .27em;
+  font: 500 clamp(29px, 4.55vw, 88px)/1.25 "DFKai-SB", "Kaiti TC", KaiTi, serif;
+  letter-spacing: .08em;
+}
+
+.story-message p {
+  margin: 0;
+  font-size: clamp(14px, 1.45vw, 28px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 900px) {
+  .story .nav { padding-inline: 8%; }
+}
+
+@media (max-width: 700px) {
+  .story { --story-nav-height: 70px; }
+  .story .nav { padding-inline: 5%; }
+  .story-title { top: 14%; left: 0; width: 100%; text-align: center; }
+  .story-title h1 { font-size: clamp(32px, 10vw, 64px); }
+  .story-title p { justify-content: center; font-size: clamp(14px, 4vw, 24px); }
+  .story-bristle-mark { top: 36%; left: 6%; width: 52%; height: 12%; }
+  .story-blue { clip-path: polygon(0 0, 42% 0, 60% 50%, 42% 100%, 0 100%); }
+  .story-smile { inset-inline-start: 40%; background-size: cover, auto 140%; }
+  .story-message { top: 54%; left: 55%; right: 4%; }
+  .story-message h2 { font-size: clamp(22px, 6vw, 44px); }
+  .story-message p { font-size: clamp(13px, 3.6vw, 20px); line-height: 1.6; }
+}

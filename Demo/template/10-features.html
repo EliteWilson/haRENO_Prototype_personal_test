@@ -1,0 +1,95 @@
+<template>
+  <section
+    class="feature-scroll"
+    id="features"
+    aria-label="金字塔潔淨牙刷三大亮點"
+  >
+    <div class="feature-pin">
+      <div class="feature-track" id="featureTrack">
+        <article class="feature-panel panel-1">
+          <div class="feature-inner">
+            <div>
+              <h2 class="feature-title">金字塔形刷毛</h2>
+              <p class="feature-desc">
+                獨家金字塔形立體刷毛設計，深入難以清潔齒縫，提升貼合度！
+              </p>
+              <p class="muted">孩童的牙齒也能貼合</p>
+            </div>
+            <div class="feature-media duo">
+              <img
+                class="photo"
+                src="assets/images/bristle-fit-comparison.webp"
+                alt="一般刷毛與金字塔形刷毛在牙齒表面的貼合比較"
+                loading="lazy"
+              /><img
+                class="photo"
+                src="assets/images/child-brushing.webp"
+                alt="孩童使用牙刷的示意照片"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="feature-panel panel-2">
+          <div class="feature-inner">
+            <div>
+              <h2 class="feature-title">長短刷毛剪裁</h2>
+              <p class="feature-desc">
+                <strong>1.9 mm</strong>
+                長短差雙層刷毛裁切，更貼合牙面，提升清潔細緻度。
+              </p>
+              <p class="muted">※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界</p>
+            </div>
+            <div class="feature-media">
+              <img
+                class="photo"
+                src="assets/images/bristle-length.webp"
+                alt="HaRENO 1.9 毫米長短差雙層刷毛示意"
+                loading="lazy"
+              /><img
+                src="assets/images/cleaning-areas.webp"
+                alt="牙齒溝槽、牙齦邊界及齒間清潔區域示意"
+                loading="lazy"
+                class="feature-image-small"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="feature-panel panel-3">
+          <div class="feature-inner">
+            <div>
+              <h2 class="feature-title">錐形刷毛加工</h2>
+              <p class="feature-desc">
+                根部較粗、末端纖細，幫助清潔齒縫與牙面凹陷處。
+              </p>
+            </div>
+            <div class="feature-media">
+              <img
+                class="photo"
+                src="assets/images/bristle-tip-comparison.webp"
+                alt="一般刷毛與 HaRENO 末端纖細刷毛放大比較"
+                loading="lazy"
+              /><img
+                src="assets/images/conical-bristle-comparison.webp"
+                alt="傳統牙刷與 HaRENO 錐形刷毛結構對比"
+                loading="lazy"
+                class="feature-image-compare"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="feature-pagination" aria-label="切換亮點">
+        <button
+          type="button"
+          data-slide="0"
+          aria-label="查看亮點一"
+          class="active"
+        ></button
+        ><button type="button" data-slide="1" aria-label="查看亮點二"></button
+        ><button type="button" data-slide="2" aria-label="查看亮點三"></button>
+      </div>
+      <div class="feature-counter" id="featureCounter" aria-hidden="true"></div>
+    </div>
+  </section>
+</template>

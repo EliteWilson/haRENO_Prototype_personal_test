@@ -1,0 +1,86 @@
+<template>
+  <main class="story" id="top">
+    <div class="stage" id="stage">
+      <nav class="nav" aria-label="主選單">
+        <a class="brand" href="#home" data-go="home">HaRENO/</a>
+        <button
+          id="storyMenuToggle"
+          type="button"
+          class="menu-toggle story-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="開啟選單"
+        >
+          <span class="menu-icon" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          <span class="menu-label menu-label-closed">選單</span>
+          <span class="menu-label menu-label-open">關閉</span>
+        </button>
+        <div class="links">
+          <a href="#home" data-go="home">首頁</a
+          ><a href="#about" data-go="about">關於我們</a
+          ><a href="#products" data-go="products">了解商品</a
+          ><a href="#faq" data-go="faq">常見問題</a
+          ><a href="#channels" data-go="channels">銷售通路</a>
+        </div>
+      </nav>
+
+      <div class="story-scene">
+        <div class="story-pattern" aria-hidden="true"></div>
+        <div class="story-smile" aria-hidden="true"></div>
+        <div class="story-blue" aria-hidden="true"></div>
+        <div class="story-bristle-mark" aria-hidden="true"></div>
+        <div class="story-title">
+          <h1>HaRENO/</h1>
+          <p><span>日本製</span><strong>金字塔潔淨牙刷</strong></p>
+        </div>
+        <div class="story-brush">
+          <img
+            src="assets/images/hero-toothbrush.png"
+            alt="HaRENO 金字塔潔淨牙刷"
+            draggable="false"
+          />
+        </div>
+        <div class="story-message">
+          <h2>刷對形狀</h2>
+          <p>齒縫更好刷，潔牙更細緻</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="replay"
+        id="replay"
+        aria-hidden="true"
+        tabindex="-1"
+      ></button>
+      <div class="opening" id="opening">
+        <div class="opening-logo">HaRENO/</div>
+        <div class="opening-triangle"></div>
+        <svg
+          class="opening-cover"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <mask id="openingCutout" maskContentUnits="userSpaceOnUse">
+              <rect width="1000" height="1000" fill="white" />
+              <path
+                class="opening-hole"
+                d="M500 390 L570 580 L430 580 Z"
+                fill="black"
+              />
+            </mask>
+          </defs>
+          <rect
+            width="1000"
+            height="1000"
+            fill="#f7c058"
+            mask="url(#openingCutout)"
+          /></svg
+        ><span class="opening-unlock-cue" aria-hidden="true"></span>
+      </div>
+    </div>
+  </main>
+</template>
