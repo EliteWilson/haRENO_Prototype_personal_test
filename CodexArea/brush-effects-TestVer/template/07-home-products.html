@@ -1,0 +1,182 @@
+<template>
+  <section class="home-products section-space">
+    <div class="container home-products-grid">
+      <div class="reveal">
+        <h2 class="big-heading" data-brush="a">金字塔潔淨牙刷</h2>
+        <a href="#products" data-go="products" class="pill-link orange"
+          >了解商品</a
+        >
+      </div>
+      <div class="pack-showcase reveal">
+        <div class="pack-wrap">
+          <img
+            src="assets/images/classic-package.webp"
+            alt="HaRENO 經典款牙刷實際包裝"
+            loading="lazy"
+          /><strong>經典款</strong>
+        </div>
+        <div class="pack-wrap">
+          <img
+            src="assets/images/soft-package.webp"
+            alt="HaRENO 柔軟款牙刷實際包裝"
+            loading="lazy"
+          /><strong>柔軟款</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="07"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="07"]) .big-heading {
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+  font-size: clamp(42px, 6.2vw, 96px);
+  margin: 18px 0 22px;
+}
+
+:where([data-template="07"]) .pill-link {
+  border: 2px solid currentColor;
+  padding: 15px 27px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  font-size: 15px;
+  font-weight: 800;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+
+:where([data-template="07"]) .pill-link:hover {
+  background: var(--dark);
+  color: white;
+  transform: translateY(-3px);
+}
+
+:where([data-template="07"]) .pill-link.orange {
+  color: white;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+:where([data-template="07"]) .pill-link.orange:hover {
+  background: #c94f00;
+}
+
+:where([data-template="07"]) .pill-link:after {
+  content: "↗";
+  font-size: 18px;
+}
+
+:where([data-template="07"]) .section-space {
+  padding: clamp(75px, 10vw, 150px) 0;
+}
+
+:where([data-template="07"]) .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+:where([data-template="07"]) .reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+:where([data-template="07"]) .home-products {
+  background: var(--pale);
+}
+
+:where([data-template="07"]) .home-products-grid {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 40px;
+  align-items: center;
+}
+
+:where([data-template="07"]) .pack-showcase {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(8px, 3vw, 40px);
+}
+
+:where([data-template="07"]) .pack-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+:where([data-template="07"]) .pack-wrap img {
+  display: block;
+  width: clamp(105px, 15vw, 230px);
+  height: clamp(240px, 43vw, 530px);
+  object-fit: contain;
+}
+
+:where([data-template="07"]) .pack-wrap strong {
+  font-size: 20px;
+}
+
+:where([data-template="07"]) .home-products .big-heading {
+  font-size: clamp(38px, 5vw, 70px);
+}
+
+@media (max-width: 700px) {
+:where([data-template="07"]) .section-space {
+    padding: 75px 0;
+  }
+:where([data-template="07"]) .home-products-grid {
+    grid-template-columns: 1fr;
+  }
+:where([data-template="07"]) .home-products-grid {
+    gap: 40px;
+  }
+:where([data-template="07"]) .home-products .pack-wrap img {
+    height: 320px;
+    width: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="07"]) .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+:where([data-template="07"]) .pill-link:after {
+  content: none !important;
+}
+</style>
+
+<script>
+const revealObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-shown");
+          revealObserver.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.1, rootMargin: "0px 0px 25px 0px" },
+  );
+  root
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
+</script>

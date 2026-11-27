@@ -1,0 +1,331 @@
+<template>
+  <section class="stats-section" id="about" aria-labelledby="statsTitle">
+    <div class="container stats-inner">
+      <div class="stats-top reveal">
+        <span class="eyebrow">關於我們</span>
+        <h2 class="section-title" id="statsTitle" data-brush="a">奇跡の歯ブラシ</h2>
+      </div>
+      <img
+        class="stats-brush reveal"
+        src="assets/images/toothbrush-detail.png"
+        alt="HaRENO 金字塔潔淨牙刷"
+        loading="lazy"
+      />
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-id">01</div>
+          <div class="stat-num">
+            <span data-counter="3500">0</span><small>萬支</small>
+          </div>
+          <div class="stat-desc" data-brush="e">系列累計銷售突破 ※1</div>
+        </div>
+        <div class="stat">
+          <div class="stat-id">02</div>
+          <div class="stat-num">
+            <span data-counter="3360">0</span><small>間</small>
+          </div>
+          <div class="stat-desc" data-brush="c">日本牙科診所引進 ※2</div>
+        </div>
+        <div class="stat">
+          <div class="stat-id">03</div>
+          <div class="stat-num">
+            <span data-counter="94">0</span><small>%</small>
+          </div>
+          <div class="stat-desc" data-brush="b">持續使用率 ※3</div>
+        </div>
+      </div>
+      <p class="stats-note" data-brush="d">
+        ※1 日本原廠公布，累積期間：2009 年 1 月至 2026 年 1 月。<br />※2
+        日本原廠公布，累積期間：2009 年 1 月至 2025 年 11 月。<br />※3
+        日本原廠公布，2022 年 12 月當時資料。
+      </p>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="04"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="04"]) .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+:where([data-template="04"]) .eyebrow:before {
+  content: "";
+  height: 2px;
+  width: 26px;
+  background: currentColor;
+  display: inline-block;
+}
+
+:where([data-template="04"]) .section-title {
+  font-size: clamp(31px, 4vw, 60px);
+  letter-spacing: -0.055em;
+  font-weight: 850;
+  line-height: 1.22;
+  margin: 14px 0 22px;
+}
+
+:where([data-template="04"]) .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+:where([data-template="04"]) .reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+:where([data-template="04"]) .stats-section {
+  background: var(--blue);
+  color: white;
+  min-height: 95svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+:where([data-template="04"]) .stats-inner {
+  width: 100%;
+  padding-top: 112px;
+  padding-bottom: 90px;
+}
+
+:where([data-template="04"]) .stats-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+:where([data-template="04"]) .stats-top .section-title {
+  font-size: clamp(37px, 5vw, 80px);
+  margin: 0;
+}
+
+:where([data-template="04"]) .stats-brush {
+  display: block;
+  width: min(84vw, 820px);
+  height: auto;
+  max-height: 190px;
+  object-fit: contain;
+  object-position: center;
+  margin: 12px auto 45px;
+}
+
+:where([data-template="04"]) .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+:where([data-template="04"]) .stat {
+  padding: 32px clamp(12px, 3vw, 42px);
+  border-right: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+:where([data-template="04"]) .stat:last-child {
+  border-right: 0;
+}
+
+:where([data-template="04"]) .stat-id {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+
+:where([data-template="04"]) .stat-num {
+  font-size: clamp(42px, 7.8vw, 112px);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+:where([data-template="04"]) .stat-num small {
+  font-size: 0.25em;
+  letter-spacing: 0;
+  margin-left: 0.2em;
+}
+
+:where([data-template="04"]) .stat-desc {
+  font-size: clamp(12px, 1.25vw, 18px);
+  font-weight: 700;
+}
+
+:where([data-template="04"]) .stats-note {
+  font-size: 11px;
+  line-height: 1.8;
+  opacity: 0.68;
+  margin: 24px 0 0;
+}
+
+@media (max-width: 700px) {
+:where([data-template="04"]) .stats-inner {
+    padding-top: 95px;
+    padding-bottom: 65px;
+  }
+:where([data-template="04"]) .stats-section {
+    min-height: auto;
+  }
+:where([data-template="04"]) .stats-brush {
+    margin: 30px auto;
+  }
+:where([data-template="04"]) .stats-grid {
+    grid-template-columns: 1fr;
+  }
+:where([data-template="04"]) .stat {
+    padding: 17px 12px;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    align-items: center;
+    gap: 4px 10px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+  }
+:where([data-template="04"]) .stat:last-child {
+    border-bottom: 0;
+  }
+:where([data-template="04"]) .stat-id {
+    grid-row: span 2;
+  }
+:where([data-template="04"]) .stat-num {
+    font-size: clamp(50px, 14vw, 85px);
+    line-height: 1;
+  }
+:where([data-template="04"]) .stat-desc {
+    grid-column: 2;
+  }
+:where([data-template="04"]) .stats-note {
+    font-size: 10px;
+  }
+:where([data-template="04"]) .section-title {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="04"]) .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+:where([data-template="04"]) .stats-brush {
+  width: min(90vw, 920px) !important;
+  max-width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 28px auto 48px !important;
+}
+
+@media (max-width: 700px) {
+:where([data-template="04"]) .stats-brush {
+    width: 94vw !important;
+    margin: 25px auto 31px !important;
+  }
+:where([data-template="04"]) .stats-inner {
+    padding-top: 85px !important;
+  }
+}
+</style>
+
+<script>
+let statsStarted = false;
+const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+  // Count once, after all three number rows stay fully visible for 500ms.
+  const statsNumbers = Array.from(root.querySelectorAll("#about .stats-grid .stat-num"));
+  let statsStartTimer = null;
+  function statsFullyVisible() {
+    if (document.body.dataset.page !== "home" || !statsNumbers.length) return false;
+    const globalBar = document.getElementById("globalBar");
+    const header = globalBar.getBoundingClientRect();
+    const safeTop = getComputedStyle(globalBar).visibility !== "hidden" ? Math.max(0, header.bottom) : 0;
+    const viewportWidth = document.documentElement.clientWidth;
+    return statsNumbers.every((number) => {
+      const rect = number.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.top >= safeTop &&
+        rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= viewportWidth;
+    });
+  }
+  function checkStatsVisibility() {
+    if (statsStarted) return;
+    if (!statsFullyVisible()) {
+      clearTimeout(statsStartTimer);
+      statsStartTimer = null;
+      return;
+    }
+    if (statsStartTimer !== null) return;
+    statsStartTimer = setTimeout(() => {
+      statsStartTimer = null;
+      if (statsFullyVisible()) startCounters();
+    }, 500);
+  }
+  function startCounters() {
+    if (statsStarted) return;
+    statsStarted = true;
+    clearTimeout(statsStartTimer);
+    statsStartTimer = null;
+    statsObserver.disconnect();
+    const els = Array.from(root.querySelectorAll("[data-counter]"));
+    if (reduced) {
+      els.forEach(
+        (e) =>
+          (e.textContent = Number(e.dataset.counter).toLocaleString("en-US")),
+      );
+      return;
+    }
+    const start = performance.now(),
+      duration = 1700;
+    function frame(t) {
+      const eased = 1 - Math.pow(1 - clamp((t - start) / duration), 3);
+      els.forEach((el) => {
+        el.textContent = Math.floor(
+          Number(el.dataset.counter) * eased,
+        ).toLocaleString("en-US");
+      });
+      if (eased < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  const statsObserver = new IntersectionObserver(
+    checkStatsVisibility,
+    { threshold: [0, 1] },
+  );
+  statsNumbers.forEach((number) => statsObserver.observe(number));
+window.addEventListener("scroll", checkStatsVisibility, { passive: true });
+window.addEventListener("resize", checkStatsVisibility);
+window.addEventListener("ha:route", checkStatsVisibility);
+
+  const revealObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-shown");
+          revealObserver.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.1, rootMargin: "0px 0px 25px 0px" },
+  );
+  root
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
+</script>

@@ -1,6 +1,8 @@
 <template>
   <main class="story" id="top">
     <div class="stage" id="stage">
+      <div class="yellow" id="yellow"></div>
+      <div class="triangle" id="triangle"></div>
       <nav class="nav" aria-label="主選單">
         <a class="brand" href="#home" data-go="home">HaRENO/</a>
         <button
@@ -26,27 +28,42 @@
         </div>
       </nav>
 
-      <div class="story-scene">
-        <div class="story-pattern" aria-hidden="true"></div>
-        <div class="story-smile" aria-hidden="true"></div>
-        <div class="story-blue" aria-hidden="true"></div>
-        <div class="story-bristle-mark" aria-hidden="true"></div>
-        <div class="story-title">
-          <h1>HaRENO/</h1>
-          <p><span>日本製</span><strong>金字塔潔淨牙刷</strong></p>
+      <div class="hero-copy" id="heroCopy">
+        <div class="arc-copy">
+          <span class="left">日本製</span
+          ><span class="right">金字塔潔淨牙刷</span>
         </div>
-        <div class="story-brush">
-          <img
-            src="assets/images/hero-toothbrush.png"
-            alt="HaRENO 金字塔潔淨牙刷"
-            draggable="false"
-          />
-        </div>
-        <div class="story-message">
-          <h2>刷對形狀</h2>
-          <p>齒縫更好刷，潔牙更細緻</p>
-        </div>
+        <div class="headline">HaRENO</div>
       </div>
+      <div class="product" id="product">
+        <img
+          src="assets/images/hero-toothbrush.png"
+          alt="HaRENO 金字塔潔淨牙刷實際商品 PNG"
+          draggable="false"
+        />
+      </div>
+      <div class="second-copy" id="secondCopy">
+        <div class="reveal-ground toothpaste" aria-hidden="true">
+          <svg viewBox="0 0 1000 320" preserveAspectRatio="none">
+            <path
+              class="paste-main"
+              pathLength="1"
+              d="M45 45 H950 Q995 45 950 120 H50 Q5 120 50 195 H950 Q995 195 950 270 H50"
+            />
+            <path
+              class="paste-groove"
+              pathLength="1"
+              d="M45 45 H950 Q995 45 950 120 H50 Q5 120 50 195 H950 Q995 195 950 270 H50"
+            />
+          </svg>
+        </div>
+        <h1 class="paint-line"><span class="reveal-text">刷對形狀</span></h1>
+        <p class="paint-line">
+          <span class="copy-phrase"><span class="reveal-text">齒縫更好刷</span></span>
+          <span class="copy-phrase"><span class="reveal-text">潔牙更細緻</span></span>
+        </p>
+      </div>
+      <div class="scroll-prompt" id="scrollPrompt" aria-hidden="true"></div>
       <button
         type="button"
         class="replay"

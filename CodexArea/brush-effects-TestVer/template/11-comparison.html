@@ -1,0 +1,117 @@
+<template>
+  <section class="test-section section-space" id="comparison">
+    <div class="container">
+      <h2 class="section-title reveal" data-brush="b">
+        輕輕一刷，<br />牙齒的清潔差異明顯可見！
+      </h2>
+      <div class="test-labels reveal">
+        <span>一般平面牙刷</span><span>金字塔潔淨牙刷</span>
+      </div>
+      <img
+        class="compare-img reveal"
+        src="assets/images/brush-test-comparison.webp"
+        alt="日本原廠牙齒模型刷洗比較：左為一般牙刷，右為金字塔潔淨牙刷"
+        loading="lazy"
+      />
+      <p class="test-note" data-brush="d">
+        ※日本原廠於 2021 年 12
+        月進行測試：將牙齒模型染色後，分別使用本產品與市售一般產品，以相同力道來回刷洗。
+      </p>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="11"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="11"]) .section-title {
+  font-size: clamp(31px, 4vw, 60px);
+  letter-spacing: -0.055em;
+  font-weight: 850;
+  line-height: 1.22;
+  margin: 14px 0 22px;
+}
+
+:where([data-template="11"]) .section-space {
+  padding: clamp(75px, 10vw, 150px) 0;
+}
+
+:where([data-template="11"]) .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+:where([data-template="11"]) .reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+:where([data-template="11"]) .test-section {
+  text-align: center;
+  background: white;
+}
+
+:where([data-template="11"]) .test-section .compare-img {
+  width: min(100%, 970px);
+  display: block;
+  margin: 48px auto 12px;
+  object-fit: contain;
+}
+
+:where([data-template="11"]) .test-labels {
+  width: min(100%, 970px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 auto;
+  font-weight: 850;
+  font-size: clamp(14px, 2vw, 22px);
+}
+
+:where([data-template="11"]) .test-note {
+  font-size: 12px;
+  max-width: 850px;
+  margin: 25px auto 0;
+  line-height: 1.9;
+  color: #5d5d5d;
+}
+
+@media (max-width: 700px) {
+:where([data-template="11"]) .section-space {
+    padding: 75px 0;
+  }
+:where([data-template="11"]) .section-title {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="11"]) .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+
+<script>
+const revealObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-shown");
+          revealObserver.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.1, rootMargin: "0px 0px 25px 0px" },
+  );
+  root
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
+</script>

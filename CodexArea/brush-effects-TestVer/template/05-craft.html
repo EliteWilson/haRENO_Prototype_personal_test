@@ -1,0 +1,172 @@
+<template>
+  <section class="craft-section section-space">
+    <div class="container craft-grid">
+      <div class="craft-content reveal">
+        <h2 class="section-title" data-brush="e">歷時兩年打造．<br />攜手65年日本老廠製造</h2>
+        <div class="craft-bignum">65<small>年</small></div>
+        <p class="craft-topline" data-brush="d">每一道職人工序，<br />都為日常用心</p>
+      </div>
+      <div class="craft-visual">
+        <img
+          class="factory-image a reveal"
+          src="assets/images/factory-craft-1.webp"
+          alt="日本工廠職人進行牙刷製造作業"
+          loading="lazy"
+        /><img
+          class="factory-image b reveal"
+          src="assets/images/factory-craft-2.webp"
+          alt="日本老廠的牙刷製造工序"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="05"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="05"]) .section-title {
+  font-size: clamp(31px, 4vw, 60px);
+  letter-spacing: -0.055em;
+  font-weight: 850;
+  line-height: 1.22;
+  margin: 14px 0 22px;
+}
+
+:where([data-template="05"]) .section-space {
+  padding: clamp(75px, 10vw, 150px) 0;
+}
+
+:where([data-template="05"]) .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+:where([data-template="05"]) .reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+:where([data-template="05"]) .craft-section {
+  background: var(--sun);
+}
+
+:where([data-template="05"]) .craft-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(28px, 7vw, 100px);
+}
+
+:where([data-template="05"]) .craft-topline {
+  font-weight: 700;
+  font-size: clamp(18px, 2.1vw, 28px);
+  line-height: 1.65;
+}
+
+:where([data-template="05"]) .craft-topline strong {
+  color: var(--blue);
+}
+
+:where([data-template="05"]) .craft-visual {
+  position: relative;
+  min-height: 440px;
+}
+
+:where([data-template="05"]) .factory-image {
+  width: 57%;
+  height: 330px;
+  object-fit: cover;
+  position: absolute;
+  box-shadow: 16px 16px 0 rgba(255, 252, 240, 0.62);
+}
+
+:where([data-template="05"]) .factory-image.a {
+  left: 2%;
+  top: 15%;
+  transition-delay: .5s;
+}
+
+:where([data-template="05"]) .factory-image.b {
+  right: 0;
+  bottom: 0;
+  transition-delay: 1s;
+}
+
+:where([data-template="05"]) .craft-bignum {
+  font-weight: 900;
+  color: var(--blue);
+  font-size: clamp(65px, 10vw, 150px);
+  line-height: 1;
+  margin: 18px 0;
+}
+
+:where([data-template="05"]) .craft-bignum small {
+  font-size: 0.28em;
+  margin-left: 8px;
+}
+
+@media (max-width: 1000px) {
+:where([data-template="05"]) .factory-image {
+    height: 280px;
+  }
+:where([data-template="05"]) .craft-visual {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="05"]) .section-space {
+    padding: 75px 0;
+  }
+:where([data-template="05"]) .craft-grid {
+    grid-template-columns: 1fr;
+  }
+:where([data-template="05"]) .craft-visual {
+    min-height: 335px;
+    order: 2;
+  }
+:where([data-template="05"]) .factory-image {
+    height: 260px;
+    width: 53%;
+  }
+:where([data-template="05"]) .craft-bignum {
+    font-size: 93px;
+  }
+:where([data-template="05"]) .section-title {
+    font-size: clamp(30px, 8vw, 44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="05"]) .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+
+<script>
+const revealObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-shown");
+          revealObserver.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.1, rootMargin: "0px 0px 25px 0px" },
+  );
+  root
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
+</script>

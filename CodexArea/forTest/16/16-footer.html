@@ -1,0 +1,92 @@
+<template>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand" data-brush="e">HaRENO/</div>
+          <p data-brush="d">
+            聯絡電話：<a href="tel:0223661900">02-23661900</a
+            ><br />地址：台北市中正區羅斯福路二段102號5樓<br />EMAIL：<a
+              href="mailto:service@asian-bridge.com.tw"
+              >service@asian-bridge.com.tw</a
+            >
+          </p>
+        </div>
+        <div class="footer-right">
+          <img
+            class="footer-social"
+            src="assets/images/social-icons.webp"
+            alt="HaRENO 社群媒體：Facebook、Instagram、LINE"
+            loading="lazy"
+          />
+          <p data-brush="e">※本網頁由優橋貿易股份有限公司代為管理</p>
+          <p class="copy" data-brush="a">©Copyright HaRENO All right reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style>
+:where([data-template="16"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="16"]) .footer {
+  background: var(--sun);
+  padding: 45px 0 35px;
+}
+
+:where([data-template="16"]) .footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: end;
+}
+
+:where([data-template="16"]) .footer-brand {
+  font-weight: 850;
+  font-size: 45px;
+  letter-spacing: -0.07em;
+  margin-bottom: 27px;
+}
+
+:where([data-template="16"]) .footer p {
+  line-height: 1.95;
+  font-size: 13px;
+  margin: 0;
+}
+
+:where([data-template="16"]) .footer-social {
+  max-width: 135px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+:where([data-template="16"]) .footer-right {
+  justify-self: end;
+}
+
+:where([data-template="16"]) .footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:where([data-template="16"]) .copy {
+  margin-top: 22px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+@media (max-width: 700px) {
+:where([data-template="16"]) .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+:where([data-template="16"]) .footer-right {
+    justify-self: start;
+  }
+}
+</style>

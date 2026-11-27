@@ -1,0 +1,454 @@
+<template>
+  <section
+    class="feature-scroll"
+    id="features"
+    aria-label="金字塔潔淨牙刷三大亮點"
+  >
+    <div class="feature-pin">
+      <div class="feature-track" id="featureTrack">
+        <article class="feature-panel panel-1">
+          <div class="feature-inner">
+            <div>
+              <h2 class="feature-title" data-brush="d">金字塔形刷毛</h2>
+              <p class="feature-desc" data-brush="c">
+                獨家金字塔形立體刷毛設計，深入難以清潔齒縫，提升貼合度！
+              </p>
+              <p class="muted" data-brush="e">孩童的牙齒也能貼合</p>
+            </div>
+            <div class="feature-media duo">
+              <img
+                class="photo"
+                src="assets/images/bristle-fit-comparison.webp"
+                alt="一般刷毛與金字塔形刷毛在牙齒表面的貼合比較"
+                loading="lazy"
+              /><img
+                class="photo"
+                src="assets/images/child-brushing.webp"
+                alt="孩童使用牙刷的示意照片"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="feature-panel panel-2">
+          <div class="feature-inner">
+            <div>
+              <h2 class="feature-title" data-brush="a">長短刷毛剪裁</h2>
+              <p class="feature-desc" data-brush="c">
+                <strong>1.9 mm</strong>
+                長短差雙層刷毛裁切，更貼合牙面，提升清潔細緻度。
+              </p>
+              <p class="muted" data-brush="e">※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界</p>
+            </div>
+            <div class="feature-media">
+              <img
+                class="photo"
+                src="assets/images/bristle-length.webp"
+                alt="HaRENO 1.9 毫米長短差雙層刷毛示意"
+                loading="lazy"
+              /><img
+                src="assets/images/cleaning-areas.webp"
+                alt="牙齒溝槽、牙齦邊界及齒間清潔區域示意"
+                loading="lazy"
+                class="feature-image-small"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="feature-panel panel-3">
+          <div class="feature-inner">
+            <div>
+              <h2 class="feature-title" data-brush="c">錐形刷毛加工</h2>
+              <p class="feature-desc" data-brush="c">
+                根部較粗、末端纖細，幫助清潔齒縫與牙面凹陷處。
+              </p>
+            </div>
+            <div class="feature-media">
+              <img
+                class="photo"
+                src="assets/images/bristle-tip-comparison.webp"
+                alt="一般刷毛與 HaRENO 末端纖細刷毛放大比較"
+                loading="lazy"
+              /><img
+                src="assets/images/conical-bristle-comparison.webp"
+                alt="傳統牙刷與 HaRENO 錐形刷毛結構對比"
+                loading="lazy"
+                class="feature-image-compare"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="feature-pagination" aria-label="切換亮點">
+        <button
+          type="button"
+          data-slide="0"
+          aria-label="查看亮點一"
+          class="active"
+        ></button
+        ><button type="button" data-slide="1" aria-label="查看亮點二"></button
+        ><button type="button" data-slide="2" aria-label="查看亮點三"></button>
+      </div>
+      <div class="feature-counter" id="featureCounter" aria-hidden="true"></div>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="10"]) .muted {
+  opacity: 0.68;
+}
+
+:where([data-template="10"]) .feature-scroll {
+  position: relative;
+  height: 340svh;
+  background: var(--sun);
+}
+
+:where([data-template="10"]) .feature-pin {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+:where([data-template="10"]) .feature-track {
+  display: flex;
+  height: 100%;
+  width: 300vw;
+  will-change: transform;
+}
+
+:where([data-template="10"]) .feature-panel {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: clamp(80px, 9vw, 120px) clamp(25px, 9vw, 148px) 70px;
+  min-width: 0;
+}
+
+:where([data-template="10"]) .feature-panel.panel-1 {
+  background: var(--sun);
+}
+
+:where([data-template="10"]) .feature-panel.panel-2 {
+  background: var(--cream);
+}
+
+:where([data-template="10"]) .feature-panel.panel-3 {
+  background: var(--blue);
+  color: white;
+}
+
+:where([data-template="10"]) .feature-inner {
+  display: grid;
+  grid-template-columns: 0.83fr 1.17fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 110px);
+  width: 100%;
+  max-width: 1330px;
+  margin: auto;
+}
+
+:where([data-template="10"]) .feature-title {
+  font-size: clamp(35px, 4.6vw, 76px);
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+  margin: 0 0 24px;
+  font-weight: 850;
+}
+
+:where([data-template="10"]) .feature-desc {
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.8;
+}
+
+:where([data-template="10"]) .feature-media {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+
+:where([data-template="10"]) .feature-media img {
+  max-width: 100%;
+  width: 100%;
+  object-fit: contain;
+  max-height: min(55vh, 470px);
+}
+
+:where([data-template="10"]) .feature-media.duo {
+  grid-template-columns: 1fr 1fr;
+}
+
+:where([data-template="10"]) .feature-media.duo img {
+  background: rgba(255, 255, 255, 0.4);
+  padding: 5px;
+  max-height: min(46vh, 400px);
+}
+
+:where([data-template="10"]) .feature-media .photo {
+  border-radius: 2px;
+  box-shadow: 16px 16px 0 rgba(0, 0, 0, 0.08);
+}
+
+:where([data-template="10"]) .feature-pagination {
+  position: absolute;
+  bottom: 21px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+:where([data-template="10"]) .feature-pagination button {
+  width: 46px;
+  height: 7px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(10, 10, 10, 0.22);
+  transition:
+    background 0.25s,
+    width 0.25s;
+}
+
+:where([data-template="10"]) .feature-pagination button.active {
+  background: var(--orange);
+  width: 70px;
+}
+
+:where([data-template="10"]) .feature-pagination button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+:where([data-template="10"]) .feature-counter {
+  position: absolute;
+  right: clamp(24px, 5vw, 80px);
+  bottom: 22px;
+  z-index: 5;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  font-weight: 800;
+}
+
+@media (max-width: 1000px) {
+:where([data-template="10"]) .feature-inner {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="10"]) .feature-scroll {
+    height: 320svh;
+  }
+:where([data-template="10"]) .feature-panel {
+    padding: 78px 25px 73px;
+    align-items: center;
+  }
+:where([data-template="10"]) .feature-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-content: center;
+  }
+:where([data-template="10"]) .feature-title {
+    font-size: clamp(32px, 9vw, 50px);
+    margin-bottom: 12px;
+  }
+:where([data-template="10"]) .feature-desc {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+:where([data-template="10"]) .feature-media {
+    max-width: 500px;
+    justify-self: center;
+    width: 100%;
+  }
+:where([data-template="10"]) .feature-media img {
+    max-height: min(35vh, 310px);
+  }
+:where([data-template="10"]) .feature-media.duo img {
+    max-height: min(32vh, 280px);
+  }
+:where([data-template="10"]) .feature-counter {
+    right: 20px;
+    bottom: 19px;
+  }
+:where([data-template="10"]) .feature-pagination {
+    bottom: 23px;
+    gap: 5px;
+  }
+:where([data-template="10"]) .feature-pagination button {
+    width: 19px;
+    height: 6px;
+  }
+:where([data-template="10"]) .feature-pagination button.active {
+    width: 36px;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 701px) {
+:where([data-template="10"]) .feature-panel {
+    padding-top: 80px;
+    padding-bottom: 40px;
+  }
+:where([data-template="10"]) .feature-media img {
+    max-height: 50vh;
+  }
+:where([data-template="10"]) .feature-title {
+    font-size: clamp(32px, 3vw, 60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="10"]) .feature-track {
+    will-change: auto;
+  }
+}
+
+:where([data-template="10"]) .feature-counter {
+  display: none !important;
+}
+
+:where([data-template="10"]) .feature-media img.feature-image-small {
+  max-height: 130px;
+}
+
+:where([data-template="10"]) .feature-media img.feature-image-compare {
+  max-height: 150px;
+}
+:where([data-template="10"]) .feature-header {
+  position: absolute;
+  z-index: 5;
+  top: clamp(86px, 8vw, 105px);
+  left: clamp(24px, 5vw, 80px);
+  right: clamp(24px, 5vw, 80px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+:where([data-template="10"]) .feature-header strong {
+  font-size: clamp(16px, 2vw, 27px);
+}
+
+:where([data-template="10"]) .feature-header span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+:where([data-template="10"]) .feature-number {
+  font-size: clamp(80px, 12vw, 180px);
+  font-weight: 900;
+  letter-spacing: -0.12em;
+  opacity: 0.12;
+  line-height: 0.85;
+}
+
+:where([data-template="10"]) .feature-hint {
+  position: absolute;
+  bottom: 24px;
+  left: clamp(24px, 5vw, 80px);
+  font-size: 12px;
+  z-index: 5;
+  opacity: 0.65;
+}
+
+@media (max-width: 700px) {
+:where([data-template="10"]) .feature-number {
+    font-size: 75px;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="10"]) .feature-header {
+    top: 82px;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="10"]) .feature-header span {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="10"]) .feature-hint {
+    bottom: 19px;
+    left: 20px;
+    font-size: 10px;
+  }
+}
+
+:where([data-template="10"]) .feature-hint {
+  display: none !important;
+}
+
+:where([data-template="10"]) .feature-header:empty {
+  display: none;
+}
+</style>
+
+<script>
+const feature = root.querySelector("#features"),
+    track = root.querySelector("#featureTrack"),
+    buttons = Array.from(root.querySelectorAll("[data-slide]")),
+    featureCounter = root.querySelector("#featureCounter");
+  function clamp(n, a = 0, b = 1) {
+    return Math.max(a, Math.min(b, n));
+  }
+  function smooth(t) {
+    t = clamp(t);
+    return t * t * (3 - 2 * t);
+  }
+  function staged(x) {
+    const whole = Math.min(1, Math.floor(x)),
+      local = x - whole;
+    return whole + smooth((local - 0.18) / 0.64);
+  }
+  function renderFeature() {
+    const rect = feature.getBoundingClientRect(),
+      denom = feature.offsetHeight - innerHeight,
+      raw = clamp(-rect.top / Math.max(1, denom));
+    const move = staged(raw * 2);
+    track.style.transform = `translate3d(${-move * innerWidth}px,0,0)`;
+    const active = Math.round(move);
+    buttons.forEach((b, i) => {
+      b.classList.toggle("active", i === active);
+      b.setAttribute("aria-current", String(i === active));
+    });
+    featureCounter.textContent = String(active + 1).padStart(2, "0") + " / 03";
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const idx = +b.dataset.slide;
+      const absoluteTop = feature.getBoundingClientRect().top + window.scrollY;
+      const travel = feature.offsetHeight - innerHeight;
+      window.scrollTo({
+        top: absoluteTop + (travel * idx) / 2,
+        behavior: reduced ? "instant" : "smooth",
+      });
+    }),
+  );
+let request = 0;
+function schedule() {
+  if (!request) request = requestAnimationFrame(() => {
+    request = 0;
+    renderFeature();
+  });
+}
+window.addEventListener("scroll", schedule, { passive: true });
+window.addEventListener("resize", schedule);
+window.addEventListener("ha:route", schedule);
+schedule();
+</script>

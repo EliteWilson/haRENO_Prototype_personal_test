@@ -1,0 +1,250 @@
+<template>
+  <header class="global-bar is-hidden" id="globalBar">
+    <a class="global-brand" href="#home" data-go="home">HaRENO/</a>
+    <nav class="global-links" aria-label="網站導覽">
+      <a href="#home" data-go="home">首頁</a
+      ><a href="#about" data-go="about">關於我們</a
+      ><a href="#products" data-go="products">了解商品</a
+      ><a href="#faq" data-go="faq">常見問題</a
+      ><a href="#channels" data-go="channels">銷售通路</a>
+    </nav>
+    <button
+      id="menuToggle"
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobileNav"
+      aria-label="開啟選單"
+    >
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-label menu-label-closed">選單</span>
+      <span class="menu-label menu-label-open">關閉</span>
+    </button>
+  </header>
+</template>
+
+<style>
+:where([data-template="00"]) .global-bar {
+  position: fixed;
+  z-index: 300;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  padding: 0 clamp(20px, 5vw, 74px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  background: rgba(255, 252, 240, 0.95);
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.08);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.35s,
+    background 0.35s;
+}
+
+:where([data-template="00"]) .global-bar.is-hidden {
+  transform: translateY(-110%);
+}
+
+:where([data-template="00"]) .global-brand {
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+:where([data-template="00"]) .global-links {
+  display: flex;
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:where([data-template="00"]) .global-links a {
+  position: relative;
+}
+
+:where([data-template="00"]) .global-links a:after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width 0.2s;
+}
+
+:where([data-template="00"]) .global-links a:hover:after,
+:where([data-template="00"]) .global-links a.active:after {
+  width: 100%;
+}
+
+:where([data-template="00"]) .menu-toggle {
+  display: none;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #fffcf0;
+  padding: 10px 15px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 9px;
+  align-items: center;
+}
+
+:where([data-template="00"]) .menu-toggle span {
+  font-size: 18px;
+}
+
+body.at-intro :where([data-template="00"]) .global-bar {
+  transform: translateY(-110%);
+}
+
+body.at-intro :where([data-template="00"]) .mobile-top-toggle {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+:where([data-template="00"]) .global-links {
+    gap: 17px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="00"]) .global-bar {
+    height: 60px;
+    padding: 0 16px;
+  }
+:where([data-template="00"]) .global-brand {
+    font-size: 26px;
+  }
+:where([data-template="00"]) .global-links {
+    display: none;
+  }
+:where([data-template="00"]) .menu-toggle {
+    display: inline-flex;
+  }
+:where([data-template="00"]) .global-bar.is-hidden {
+    transform: none;
+  }
+:where([data-template="00"]) .global-bar.at-hero {
+    box-shadow: none;
+    background: transparent;
+    backdrop-filter: none;
+  }
+:where([data-template="00"]) .global-bar.at-hero .global-brand {
+    visibility: hidden;
+  }
+:where([data-template="00"]) .global-bar.at-hero .menu-toggle {
+    background: #fffcf0;
+  }
+body.at-intro :where([data-template="00"]) .global-bar {
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+body.at-intro :where([data-template="00"]) .global-brand {
+    visibility: hidden;
+  }
+body.at-intro :where([data-template="00"]) .menu-toggle {
+    display: inline-flex;
+  }
+:where([data-template="00"]) .global-bar .menu-toggle {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 700px) {
+body.at-intro :where([data-template="00"]) .global-bar,
+body.at-intro :where([data-template="00"]) .global-bar.is-hidden {
+    transform: translateY(-110%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+body.menu-locked:not(.at-intro) :where([data-template="00"]) .global-bar {
+    background: var(--yellow);
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    overflow: clip;
+  }
+body.menu-locked:not(.at-intro) :where([data-template="00"]) .global-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    clip-path: polygon(0 0, 48% 0, calc(48% + 12px) 100%, 0 100%);
+    pointer-events: none;
+  }
+body.menu-locked:not(.at-intro) :where([data-template="00"]) .global-bar > * { position: relative; z-index: 1; }
+body.menu-locked:not(.at-intro) :where([data-template="00"]) .global-brand { color: white; }
+:where([data-template="00"]) .global-bar .menu-toggle[aria-expanded="false"] {
+    background: white;
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+:where([data-template="00"]) .menu-toggle {
+    min-width: 106px;
+    height: 42px;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--blue);
+    background: white;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    transition: background .3s, color .3s, border-color .3s, transform .3s;
+  }
+:where([data-template="00"]) .menu-toggle:hover { transform: translateY(-2px); }
+:where([data-template="00"]) .menu-toggle .menu-label { font-size: 13px; line-height: 1; }
+:where([data-template="00"]) .menu-label-open { display: none; }
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] .menu-label-closed { display: none; }
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] .menu-label-open { display: inline; }
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] { background: var(--blue); color: white; border-color: var(--blue); }
+:where([data-template="00"]) .menu-icon { width: 21px; height: 17px; display: flex; flex-direction: column; justify-content: space-between; }
+:where([data-template="00"]) .menu-toggle .menu-icon i {
+    display: block; width: 21px; height: 2px; background: currentColor; border-radius: 2px;
+    transition: transform .45s var(--ease), opacity .2s, width .35s;
+  }
+:where([data-template="00"]) .menu-toggle .menu-icon i:nth-child(2) { width: 15px; }
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(7.5px) rotate(45deg); }
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2) { opacity: 0; transform: translateX(8px); }
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="00"]) .menu-toggle,
+:where([data-template="00"]) .menu-toggle .menu-icon i { transition-duration: .01ms !important; }
+}
+}
+</style>
+
+<script>
+const globalBar = root.querySelector("#globalBar");
+  function updateBar() {
+    const onHome = document.body.dataset.page === "home";
+    const story = document.querySelector(".story");
+    const rect = story.getBoundingClientRect();
+    const inStory = onHome && rect.bottom > Math.min(innerHeight * 0.85, 720);
+    document.body.classList.toggle("at-intro", inStory);
+    const mobile = innerWidth <= 700;
+    globalBar.classList.toggle("is-hidden", inStory && !mobile);
+    globalBar.classList.toggle("at-hero", inStory && mobile);
+    if (document.body.dataset.page === "product") globalBar.classList.remove("is-hidden");
+  }
+let request = 0;
+function schedule() {
+  if (!request) request = requestAnimationFrame(() => {
+    request = 0;
+    updateBar();
+  });
+}
+window.addEventListener("scroll", schedule, { passive: true });
+window.addEventListener("resize", schedule);
+window.addEventListener("ha:route", schedule);
+schedule();
+</script>

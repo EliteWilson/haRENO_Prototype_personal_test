@@ -1,0 +1,202 @@
+<template>
+  <section class="product-intro" id="products">
+    <div class="container">
+      <div class="product-intro-head reveal">
+        <div>
+          <span class="eyebrow">了解商品</span>
+          <h1 class="big-heading" data-brush="e">金字塔潔淨牙刷</h1>
+        </div>
+      </div>
+      <div class="compare-choice">
+        <article class="choice reveal">
+          <div>
+            <h3 data-brush="d">經典款</h3>
+            <p data-brush="e"><span class="colored">一般刷毛</span><br />習慣一般手感</p>
+            <span class="muted">POYA 寶雅　momo</span>
+          </div>
+          <img
+            src="assets/images/classic-package.webp"
+            alt="HaRENO 經典款產品包裝"
+            loading="lazy"
+          />
+        </article>
+        <article class="choice reveal">
+          <div>
+            <h3 data-brush="e">柔軟款</h3>
+            <p data-brush="d"><span class="colored">柔軟刷毛</span><br />偏好柔和刷牙</p>
+            <span class="muted">POYA 寶雅　momo</span>
+          </div>
+          <img
+            src="assets/images/soft-package.webp"
+            alt="HaRENO 柔軟款產品包裝"
+            loading="lazy"
+          />
+        </article>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="09"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="09"]) .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+:where([data-template="09"]) .eyebrow:before {
+  content: "";
+  height: 2px;
+  width: 26px;
+  background: currentColor;
+  display: inline-block;
+}
+
+:where([data-template="09"]) .big-heading {
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+  font-size: clamp(42px, 6.2vw, 96px);
+  margin: 18px 0 22px;
+}
+
+:where([data-template="09"]) .muted {
+  opacity: 0.68;
+}
+
+:where([data-template="09"]) .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+:where([data-template="09"]) .reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+:where([data-template="09"]) .product-intro {
+  background: var(--pale);
+  padding-top: 70px;
+  padding-bottom: 90px;
+}
+
+:where([data-template="09"]) .product-intro-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+:where([data-template="09"]) .compare-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+:where([data-template="09"]) .choice {
+  background: rgba(255, 255, 255, 0.78);
+  min-width: 0;
+  padding: clamp(20px, 3.5vw, 45px);
+  display: grid;
+  grid-template-columns: 0.65fr 1fr;
+  gap: 15px;
+  align-items: center;
+  overflow: hidden;
+}
+
+:where([data-template="09"]) .choice:nth-child(2) {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+:where([data-template="09"]) .choice h3 {
+  font-size: clamp(27px, 3vw, 43px);
+  margin: 0 0 12px;
+}
+
+:where([data-template="09"]) .choice .colored {
+  font-weight: 900;
+  color: var(--orange);
+}
+
+:where([data-template="09"]) .choice:nth-child(2) .colored {
+  color: #589851;
+}
+
+:where([data-template="09"]) .choice p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+:where([data-template="09"]) .choice img {
+  height: 380px;
+  max-width: 100%;
+  width: 100%;
+  object-fit: contain;
+  justify-self: end;
+}
+
+@media (max-width: 1000px) {
+:where([data-template="09"]) .choice {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="09"]) .product-intro {
+    padding-top: 55px;
+  }
+:where([data-template="09"]) .product-intro-head {
+    display: block;
+  }
+:where([data-template="09"]) .compare-choice {
+    grid-template-columns: 1fr;
+  }
+:where([data-template="09"]) .choice {
+    padding: 20px;
+  }
+:where([data-template="09"]) .choice img {
+    height: 260px;
+  }
+:where([data-template="09"]) .choice h3 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="09"]) .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+
+<script>
+const revealObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-shown");
+          revealObserver.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.1, rootMargin: "0px 0px 25px 0px" },
+  );
+  root
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
+</script>

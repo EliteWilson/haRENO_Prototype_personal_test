@@ -1,0 +1,153 @@
+<template>
+  <section class="life-section section-space">
+    <div class="container life-grid">
+      <div class="reveal">
+        <h2 class="life-quote" data-brush="d">平凡的每一天，<br />都成為精彩日子</h2>
+        <div class="life-logo" data-brush="c">HaRENO/<em>ハレの日</em></div>
+      </div>
+      <div class="family-grid reveal">
+        <img
+          src="assets/images/family-moment-1.webp"
+          alt="家人相伴的日常時刻"
+          loading="lazy"
+        /><img
+          src="assets/images/family-moment-2.webp"
+          alt="一起微笑的伴侶"
+          loading="lazy"
+        /><img
+          src="assets/images/family-moment-3.webp"
+          alt="家人的笑容"
+          loading="lazy"
+        /><img
+          src="assets/images/family-moment-4.webp"
+          alt="長輩微笑的日常"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="06"]) .container {
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 78px);
+}
+
+:where([data-template="06"]) .section-space {
+  padding: clamp(75px, 10vw, 150px) 0;
+}
+
+:where([data-template="06"]) .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+
+:where([data-template="06"]) .reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+:where([data-template="06"]) .life-section {
+  background: var(--cream);
+}
+
+:where([data-template="06"]) .life-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 8%;
+  align-items: center;
+}
+
+:where([data-template="06"]) .family-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  transform: rotate(2deg);
+}
+
+:where([data-template="06"]) .family-grid img {
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+}
+
+:where([data-template="06"]) .family-grid img:nth-child(2) {
+  transform: translateY(-24px);
+}
+
+:where([data-template="06"]) .family-grid img:nth-child(3) {
+  transform: translateY(24px);
+}
+
+:where([data-template="06"]) .life-quote {
+  font-size: clamp(35px, 4.5vw, 70px);
+  font-weight: 850;
+  line-height: 1.46;
+  letter-spacing: -0.05em;
+}
+
+:where([data-template="06"]) .life-logo {
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  font-size: 30px;
+  margin-top: 30px;
+}
+
+:where([data-template="06"]) .life-logo em {
+  font-style: normal;
+  background: var(--blue);
+  color: white;
+  padding: 5px 10px;
+  margin-left: 14px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 700px) {
+:where([data-template="06"]) .section-space {
+    padding: 75px 0;
+  }
+:where([data-template="06"]) .life-grid {
+    grid-template-columns: 1fr;
+  }
+:where([data-template="06"]) .life-grid {
+    gap: 75px;
+  }
+:where([data-template="06"]) .family-grid {
+    transform: none;
+    gap: 8px;
+  }
+:where([data-template="06"]) .life-quote {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="06"]) .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+
+<script>
+const revealObserver = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-shown");
+          revealObserver.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.1, rootMargin: "0px 0px 25px 0px" },
+  );
+  root
+    .querySelectorAll(".reveal")
+    .forEach((el) => revealObserver.observe(el));
+</script>

@@ -1,0 +1,1004 @@
+<template>
+  <main class="story" id="top">
+    <div class="stage" id="stage">
+      <nav class="nav" aria-label="主選單">
+        <a class="brand" href="#home" data-go="home">HaRENO/</a>
+        <button
+          id="storyMenuToggle"
+          type="button"
+          class="menu-toggle story-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="開啟選單"
+        >
+          <span class="menu-icon" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          <span class="menu-label menu-label-closed">選單</span>
+          <span class="menu-label menu-label-open">關閉</span>
+        </button>
+        <div class="links">
+          <a href="#home" data-go="home">首頁</a
+          ><a href="#about" data-go="about">關於我們</a
+          ><a href="#products" data-go="products">了解商品</a
+          ><a href="#faq" data-go="faq">常見問題</a
+          ><a href="#channels" data-go="channels">銷售通路</a>
+        </div>
+      </nav>
+
+      <div class="story-scene">
+        <div class="story-pattern" aria-hidden="true"></div>
+        <div class="story-smile" aria-hidden="true"></div>
+        <div class="story-blue" aria-hidden="true"></div>
+        <div class="story-bristle-mark" aria-hidden="true"></div>
+        <div class="story-title">
+          <h1 data-brush="c">HaRENO/</h1>
+          <p data-brush="e"><span>日本製</span><strong>金字塔潔淨牙刷</strong></p>
+        </div>
+        <div class="story-brush">
+          <img
+            src="assets/images/hero-toothbrush.png"
+            alt="HaRENO 金字塔潔淨牙刷"
+            draggable="false"
+          />
+        </div>
+        <div class="story-message">
+          <h2 data-brush="d">刷對形狀</h2>
+          <p data-brush="d">齒縫更好刷，潔牙更細緻</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="replay"
+        id="replay"
+        aria-hidden="true"
+        tabindex="-1"
+      ></button>
+      <div class="opening" id="opening">
+        <div class="opening-logo">HaRENO/</div>
+        <div class="opening-triangle"></div>
+        <svg
+          class="opening-cover"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <mask id="openingCutout" maskContentUnits="userSpaceOnUse">
+              <rect width="1000" height="1000" fill="white" />
+              <path
+                class="opening-hole"
+                d="M500 390 L570 580 L430 580 Z"
+                fill="black"
+              />
+            </mask>
+          </defs>
+          <rect
+            width="1000"
+            height="1000"
+            fill="#f7c058"
+            mask="url(#openingCutout)"
+          /></svg
+        ><span class="opening-unlock-cue" aria-hidden="true"></span>
+      </div>
+    </div>
+  </main>
+</template>
+
+<style>
+:where([data-template="03"]) .story {
+  height: 250svh;
+  position: relative;
+}
+
+:where([data-template="03"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 550px;
+  overflow: hidden;
+  background: var(--yellow);
+  isolation: isolate;
+}
+
+:where([data-template="03"]) .yellow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--yellow);
+  opacity: 1;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+:where([data-template="03"]) .triangle {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 50.2%;
+  height: 100%;
+  background: #056eba;
+  clip-path: polygon(0 0, 72% 0, 100% 50%, 72% 100%, 0 100%);
+  transform: translate3d(-104%, 0, 0);
+  will-change: transform;
+}
+
+:where([data-template="03"]) .triangle:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+:where([data-template="03"]) .nav {
+  position: absolute;
+  left: 2.6%;
+  right: 2.6%;
+  top: 3.4%;
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  transition: color 0.3s;
+}
+
+:where([data-template="03"]) .brand {
+  font-size: clamp(25px, 3.3vw, 51px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: white;
+  line-height: 1;
+}
+
+:where([data-template="03"]) .links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 5.3vw, 85px);
+  font-size: clamp(14px, 1.65vw, 26px);
+}
+
+:where([data-template="03"]) .links a {
+  white-space: nowrap;
+  position: relative;
+}
+
+:where([data-template="03"]) .links a:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 2px;
+  background: currentColor;
+  transition: right 0.3s;
+}
+
+:where([data-template="03"]) .links a:hover:after {
+  right: 0;
+}
+
+:where([data-template="03"]) .hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+:where([data-template="03"]) .headline {
+  position: absolute;
+  top: 40%;
+  left: 51.5%;
+  font-size: clamp(70px, 9.5vw, 160px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+:where([data-template="03"]) .arc-copy {
+  --arc-font: clamp(17px, min(2.75vw, 4.8svh), 48px);
+  position: absolute;
+  left: clamp(9%, calc(16vw - 63px), 12%);
+  
+  top: clamp(72px, calc(56svh - 14.1vw - 2.9 * var(--arc-font) - 12px), 43svh);
+  width: 41%;
+  height: 22%;
+  font-size: var(--arc-font);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+:where([data-template="03"]) .arc-copy span {
+  display: inline-block;
+}
+
+:where([data-template="03"]) .arc-copy .left {
+  transform: translateY(9px) rotate(-24deg);
+  transform-origin: right center;
+}
+
+:where([data-template="03"]) .arc-copy .right {
+  transform: translateY(18px) rotate(21deg);
+  transform-origin: left center;
+  margin-left: 24px;
+}
+
+:where([data-template="03"]) .product {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 75%;
+  height: 88vw;
+  width: auto;
+  transform: translate3d(-50%, -50%, 0) rotate(-90deg);
+  transform-origin: center center;
+  will-change: left, top, height, transform;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 3px rgba(35, 32, 30, 0.1));
+}
+
+:where([data-template="03"]) .product img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+  transform: scaleX(-1);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+:where([data-template="03"]) .second-copy {
+  position: absolute;
+  z-index: 6;
+  left: 53.4%;
+  top: 50%;
+  transform: translateY(50%);
+  
+  max-width: 44%;
+  opacity: 0;
+  transform: translate3d(55px, 0, 0);
+  will-change: opacity, transform;
+}
+
+:where([data-template="03"]) .second-copy h1 {
+  font-size: clamp(29px, 3.45vw, 60px);
+  line-height: 1.33;
+  letter-spacing: 0.015em;
+  font-weight: 400;
+  margin: 0;
+  white-space: nowrap;
+}
+
+:where([data-template="03"]) .second-copy p {
+  font-size: clamp(26px, 3.45vw, 60px);
+  line-height: 1.33;
+  letter-spacing: 0.015em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+:where([data-template="03"]) .scroll-prompt {
+  position: absolute;
+  bottom: 23px;
+  left: 3%;
+  z-index: 10;
+  font-size: 12px;
+  letter-spacing: 0.17em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0.65;
+  transition: opacity 0.3s;
+}
+
+:where([data-template="03"]) .scroll-prompt::before {
+  content: "";
+  width: 45px;
+  height: 1px;
+  background: currentColor;
+}
+
+:where([data-template="03"]) .replay {
+  position: absolute;
+  bottom: 19px;
+  right: 20px;
+  z-index: 25;
+  border: 1px solid var(--ink);
+  background: rgba(255, 252, 240, 0.93);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 99px;
+}
+
+:where([data-template="03"]) .replay:hover {
+  background: var(--ink);
+  color: white;
+}
+
+html.opening-pending :where([data-template="03"]) .opening,
+html.opening-pending :where([data-template="03"]) .opening * {
+  animation-play-state: paused !important;
+}
+
+:where([data-template="03"]) .opening {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: transparent;
+  pointer-events: none;
+  animation: openingOff 4s linear both;
+}
+
+:where([data-template="03"]) .opening-logo {
+  z-index: 2;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(46px, 8vw, 108px);
+  font-weight: 850;
+  color: white;
+  animation: logoIntro 4s ease both;
+}
+
+:where([data-template="03"]) .opening-triangle {
+  z-index: 2;
+  position: absolute;
+  width: clamp(155px, 19vw, 310px);
+  aspect-ratio: 1/0.9;
+  background: white;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  left: 50%;
+  top: 50%;
+  animation: triangleIntro 4s both;
+}
+
+:where([data-template="03"]) .opening-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+:where([data-template="03"]) .opening-hole {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: openingHole 4s linear both;
+}
+
+@keyframes openingHole {
+  0%,
+  53% {
+    transform: scale(0);
+  }
+  54% {
+    transform: scale(0.85);
+  }
+  77%,
+  100% {
+    transform: scale(35);
+  }
+}
+
+:where([data-template="03"]) .opening.done {
+  display: none;
+}
+
+@keyframes openingOff {
+  0%,
+  76% {
+    opacity: 1;
+    visibility: visible;
+  }
+  77%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes logoIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  12%,
+  29% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes triangleIntro {
+  0%,
+  14% {
+    opacity: 0;
+    left: 13%;
+    top: 75%;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    left: 18%;
+    top: 60%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  32%,
+  38% {
+    left: 67%;
+    top: 35%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  48%,
+  54% {
+    opacity: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.2);
+    animation-timing-function: linear;
+  }
+  62% {
+    opacity: 0.35;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(13);
+    animation-timing-function: linear;
+  }
+  70% {
+    opacity: 0.08;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(25);
+    animation-timing-function: linear;
+  }
+  77%,
+  100% {
+    opacity: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(35);
+  }
+}
+
+@keyframes revealIntro {
+  0%,
+  53% {
+    opacity: 0;
+    clip-path: polygon(50% 50%, 50% 50%, 50% 50%);
+  }
+  54% {
+    opacity: 1;
+    clip-path: polygon(50% 39%, 57% 58%, 43% 58%);
+  }
+  77%,
+  100% {
+    opacity: 1;
+    clip-path: polygon(50% -300%, 390% 270%, -290% 270%);
+  }
+}
+
+@media (max-width: 900px) {
+:where([data-template="03"]) .links {
+    gap: 24px;
+  }
+:where([data-template="03"]) .headline {
+    font-size: clamp(70px, 9.5vw, 115px);
+  }
+}
+
+@media (max-width: 700px) {
+:where([data-template="03"]) .story {
+    height: 230svh;
+  }
+:where([data-template="03"]) .stage {
+    min-height: 530px;
+  }
+:where([data-template="03"]) .nav {
+    top: 3%;
+    left: 5%;
+    right: 5%;
+  }
+:where([data-template="03"]) .brand {
+    font-size: 30px;
+  }
+:where([data-template="03"]) .links {
+    display: none;
+  }
+:where([data-template="03"]) .headline {
+    left: 6%;
+    top: 23%;
+    font-size: clamp(66px, 17vw, 110px);
+  }
+:where([data-template="03"]) .arc-copy {
+    left: 8%;
+    top: 43%;
+    width: 90%;
+    height: auto;
+    font-size: clamp(16px, 4.1vw, 26px);
+  }
+:where([data-template="03"]) .arc-copy .right {
+    margin-left: 12px;
+  }
+:where([data-template="03"]) .second-copy {
+    left: 48%;
+    top: 50%;
+    
+    max-width: 49%;
+  }
+:where([data-template="03"]) .second-copy h1,
+:where([data-template="03"]) .second-copy p {
+    font-size: clamp(17px, 4.4vw, 29px);
+    white-space: normal;
+    line-height: 1.5;
+  }
+:where([data-template="03"]) .triangle {
+    width: 69%;
+    clip-path: polygon(0 0, var(--arrow-shoulder, 25%) 0, 100% 50%, var(--arrow-shoulder, 25%) 100%, 0 100%);
+  }
+:where([data-template="03"]) .scroll-prompt {
+    bottom: 22px;
+    left: 5%;
+    font-size: 10px;
+  }
+:where([data-template="03"]) .replay {
+    bottom: 16px;
+    right: 13px;
+    font-size: 10px;
+    padding: 9px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="03"]) .opening {
+    display: none;
+  }
+:where([data-template="03"]) .opening * {
+    animation: none !important;
+  }
+}
+
+@keyframes openingUnlockCue {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+:where([data-template="03"]) .opening-unlock-cue {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  animation: openingUnlockCue 3.08s linear both;
+}
+
+html.opening-locked :where([data-template="03"]) .scroll-prompt {
+  opacity: 0 !important;
+}
+
+:where([data-template="03"]) .menu-toggle {
+  display: none;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #fffcf0;
+  padding: 10px 15px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 9px;
+  align-items: center;
+}
+
+:where([data-template="03"]) .menu-toggle span {
+  font-size: 18px;
+}
+
+@media (max-width: 700px) {
+:where([data-template="03"]) .menu-toggle {
+    display: inline-flex;
+  }
+body.at-intro :where([data-template="03"]) .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+:where([data-template="03"]) .scroll-prompt,
+:where([data-template="03"]) .replay {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+body:not(.at-intro) :where([data-template="03"]) .story .nav { opacity: 0; pointer-events: none; }
+:where([data-template="03"]) .story .nav .story-menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+:where([data-template="03"]) .menu-toggle {
+    min-width: 106px;
+    height: 42px;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--blue);
+    background: white;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    transition: background .3s, color .3s, border-color .3s, transform .3s;
+  }
+:where([data-template="03"]) .menu-toggle:hover { transform: translateY(-2px); }
+:where([data-template="03"]) .menu-toggle .menu-label { font-size: 13px; line-height: 1; }
+:where([data-template="03"]) .menu-label-open { display: none; }
+:where([data-template="03"]) .menu-toggle[aria-expanded="true"] .menu-label-closed { display: none; }
+:where([data-template="03"]) .menu-toggle[aria-expanded="true"] .menu-label-open { display: inline; }
+:where([data-template="03"]) .menu-toggle[aria-expanded="true"] { background: var(--blue); color: white; border-color: var(--blue); }
+:where([data-template="03"]) .menu-icon { width: 21px; height: 17px; display: flex; flex-direction: column; justify-content: space-between; }
+:where([data-template="03"]) .menu-toggle .menu-icon i {
+    display: block; width: 21px; height: 2px; background: currentColor; border-radius: 2px;
+    transition: transform .45s var(--ease), opacity .2s, width .35s;
+  }
+:where([data-template="03"]) .menu-toggle .menu-icon i:nth-child(2) { width: 15px; }
+:where([data-template="03"]) .menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(7.5px) rotate(45deg); }
+:where([data-template="03"]) .menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2) { opacity: 0; transform: translateX(8px); }
+:where([data-template="03"]) .menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+:where([data-template="03"]) .menu-toggle,
+:where([data-template="03"]) .menu-toggle .menu-icon i { transition-duration: .01ms !important; }
+}
+}
+
+:where([data-template="03"]) .story {
+  --story-nav-height: clamp(58px, 9.2svh, 100px);
+  --story-ink: #485158;
+  --story-blue: #0079b9;
+  --story-blend: 0;
+  --story-intro: 1;
+}
+
+:where([data-template="03"]) .story .stage {
+  min-height: 0;
+  background: #ffd767;
+}
+
+:where([data-template="03"]) .story .nav {
+  inset: 0 0 auto;
+  height: var(--story-nav-height);
+  padding-inline: 18.7%;
+  background: #fbf8ed;
+  color: #292b2c;
+}
+
+:where([data-template="03"]) .story .brand {
+  color: var(--story-ink);
+  font-size: clamp(22px, 1.7vw, 34px);
+  letter-spacing: .06em;
+}
+
+:where([data-template="03"]) .story .links {
+  gap: clamp(16px, 2.9vw, 56px);
+  font-size: clamp(12px, .85vw, 17px);
+  font-weight: 700;
+}
+
+:where([data-template="03"]) .story-scene {
+  position: absolute;
+  inset: var(--story-nav-height) 0 0;
+  overflow: hidden;
+}
+
+:where([data-template="03"]) .story-pattern,
+:where([data-template="03"]) .story-blue {
+  position: absolute;
+  inset: 0;
+}
+
+:where([data-template="03"]) .story-pattern {
+  background-color: #ffd768;
+  background-image: conic-gradient(from 30deg at 50% 50%,
+    #ffd15a 0deg 60deg, #ffda75 60deg 120deg, #ffd360 120deg 180deg,
+    #ffda73 180deg 240deg, #ffd15a 240deg 300deg, #ffda75 300deg);
+  background-size: 32.5vw 28.15vw;
+  background-position: 1.3vw -5vw;
+}
+
+:where([data-template="03"]) .story-smile,
+:where([data-template="03"]) .story-blue {
+  opacity: var(--story-blend);
+}
+
+:where([data-template="03"]) .story-smile {
+  position: absolute;
+  inset: 0 0 0 37%;
+  background-color: #f7ede4;
+  background-image: linear-gradient(180deg, #fff5ee59, #fff8f2bf),
+    url("assets/images/family-moment-2.webp");
+  background-size: cover, 315% auto;
+  background-position: center, 21% 55%;
+  background-repeat: no-repeat;
+}
+
+:where([data-template="03"]) .story-blue {
+  clip-path: polygon(0 0, 38% 0, 51.6% 50%, 38% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse at 24% 32%, #75caed65, transparent 40%),
+    repeating-linear-gradient(111deg, #63c1e91c 0 4%, #12568100 9% 13%),
+    linear-gradient(135deg, #125984, #268ab8 58%, #165777);
+}
+
+:where([data-template="03"]) .story-title,
+:where([data-template="03"]) .story-message,
+:where([data-template="03"]) .story-bristle-mark,
+:where([data-template="03"]) .story-brush {
+  position: absolute;
+}
+
+:where([data-template="03"]) .story-title {
+  z-index: 2;
+  top: 31%;
+  left: 49.5%;
+  color: var(--story-ink);
+  opacity: var(--story-intro);
+  white-space: nowrap;
+}
+
+:where([data-template="03"]) .story-title h1 {
+  margin: 0 0 .24em;
+  font-size: clamp(38px, 5.95vw, 116px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+:where([data-template="03"]) .story-title p {
+  display: flex;
+  align-items: center;
+  gap: .56em;
+  margin: 0;
+  font-size: clamp(16px, 2.55vw, 50px);
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+
+:where([data-template="03"]) .story-title strong {
+  border-inline-start: 1px solid #48515880;
+  padding-inline-start: .56em;
+  color: var(--story-blue);
+}
+
+:where([data-template="03"]) .story-bristle-mark {
+  top: 21%;
+  left: 13.8%;
+  width: 30.8%;
+  height: 17%;
+  background: var(--story-blue);
+  clip-path: polygon(50% 0, 100% 79%, 99% 100%, 50% 21%, 1% 100%, 0 79%);
+  opacity: var(--story-intro);
+}
+
+:where([data-template="03"]) .story-brush {
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+:where([data-template="03"]) .story-brush img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(-1);
+  user-select: none;
+}
+
+:where([data-template="03"]) .story-message {
+  z-index: 2;
+  top: 51%;
+  left: 55%;
+  right: 17%;
+  text-align: center;
+  color: var(--story-ink);
+  opacity: var(--story-blend);
+}
+
+:where([data-template="03"]) .story-message h2 {
+  margin: 0 0 .27em;
+  font: 500 clamp(29px, 4.55vw, 88px)/1.25 "DFKai-SB", "Kaiti TC", KaiTi, serif;
+  letter-spacing: .08em;
+}
+
+:where([data-template="03"]) .story-message p {
+  margin: 0;
+  font-size: clamp(14px, 1.45vw, 28px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+@media (max-width: 900px) {
+:where([data-template="03"]) .story .nav { padding-inline: 8%; }
+}
+
+@media (max-width: 700px) {
+:where([data-template="03"]) .story { --story-nav-height: 70px; }
+:where([data-template="03"]) .story .nav { padding-inline: 5%; }
+:where([data-template="03"]) .story-title { top: 14%; left: 0; width: 100%; text-align: center; }
+:where([data-template="03"]) .story-title h1 { font-size: clamp(32px, 10vw, 64px); }
+:where([data-template="03"]) .story-title p { justify-content: center; font-size: clamp(14px, 4vw, 24px); }
+:where([data-template="03"]) .story-bristle-mark { top: 36%; left: 6%; width: 52%; height: 12%; }
+:where([data-template="03"]) .story-blue { clip-path: polygon(0 0, 42% 0, 60% 50%, 42% 100%, 0 100%); }
+:where([data-template="03"]) .story-smile { inset-inline-start: 40%; background-size: cover, auto 140%; }
+:where([data-template="03"]) .story-message { top: 54%; left: 55%; right: 4%; }
+:where([data-template="03"]) .story-message h2 { font-size: clamp(22px, 6vw, 44px); }
+:where([data-template="03"]) .story-message p { font-size: clamp(13px, 3.6vw, 20px); line-height: 1.6; }
+}
+html.opening-locked,
+html.opening-locked body {
+  overscroll-behavior: none !important;
+}
+</style>
+
+<script>
+(() => {
+  "use strict";
+  const story = root.querySelector(".story");
+  const scene = story.querySelector(".story-scene");
+  const brush = story.querySelector(".story-brush");
+  const opening = document.getElementById("opening");
+
+  // Decide after layout/scroll restoration whether the story opening is in view.
+  let openingLocked = false;
+  let openingInitialized = false;
+  const scrollSnapshotKey = "hareno:scroll:" + location.pathname;
+  let reloadPosition = null;
+  try {
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      const saved = JSON.parse(sessionStorage.getItem(scrollSnapshotKey) || "null");
+      if (saved?.hash === location.hash && Number.isFinite(saved.y)) reloadPosition = saved.y;
+    }
+  } catch { /* Native scroll restoration remains the fallback. */ }
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem(scrollSnapshotKey, JSON.stringify({ hash: location.hash, y: window.scrollY }));
+    } catch { /* Storage may be unavailable in private/local contexts. */ }
+  });
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function stopScroll(e) {
+    if (openingLocked) e.preventDefault();
+  }
+  function stopKeys(e) {
+    if (
+      openingLocked &&
+      [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp",
+        "Home",
+        "End",
+        " ",
+        "Spacebar",
+      ].includes(e.key)
+    )
+      e.preventDefault();
+  }
+  window.addEventListener("wheel", stopScroll, { passive: false });
+  window.addEventListener("touchmove", stopScroll, { passive: false });
+  window.addEventListener("keydown", stopKeys, { passive: false });
+  function unlockOpening() {
+    openingInitialized = true;
+    openingLocked = false;
+    document.documentElement.classList.remove("opening-locked", "opening-pending");
+    opening.classList.add("done");
+    schedule();
+  }
+  window.addEventListener("ha:leave-story", unlockOpening);
+  function lockOpening() {
+    openingInitialized = true;
+    openingLocked = true;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.classList.add("opening-locked");
+    document.documentElement.classList.remove("opening-pending");
+    opening.classList.remove("done");
+  }
+  opening.addEventListener("animationend", (e) => {
+    if (
+      e.animationName === "openingUnlockCue" ||
+      (e.target === opening && e.animationName === "openingOff")
+    )
+      unlockOpening();
+  });
+  function initializeOpening() {
+    if (reloadPosition !== null) {
+      window.scrollTo({ top: reloadPosition, behavior: "instant" });
+      reloadPosition = null;
+    }
+    if (openingInitialized) return;
+    const rect = story.getBoundingClientRect();
+    const storyVisible = document.body.dataset.page === "home" && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
+    if (storyVisible && !reducedMotion.matches) lockOpening();
+    else unlockOpening();
+  }
+
+  let request = 0;
+  const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+  const smooth = (t) => {
+    t = clamp(t);
+    return t * t * (3 - 2 * t);
+  };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const brushScrollStart = 0.055;
+  const brushScrollEnd = 0.75;
+
+  function render() {
+    request = 0;
+    const w = scene.clientWidth;
+    const h = scene.clientHeight;
+    if (!w || !h) return;
+
+    const mobile = innerWidth <= 700;
+    const travel = Math.max(1, story.offsetHeight - story.querySelector(".stage").offsetHeight);
+    const progress = clamp(-story.getBoundingClientRect().top / travel);
+    const transition = clamp((progress - brushScrollStart) / (brushScrollEnd - brushScrollStart));
+    const move = reducedMotion.matches ? Number(transition >= .5) : smooth(transition);
+    story.style.setProperty("--story-intro", 1 - smooth(move / .55));
+    story.style.setProperty("--story-blend", smooth((move - .2) / .8));
+
+    const length = w * mix(mobile ? 3.65 : 2.26, mobile ? 3.2 : 1.92, move);
+    const width = length * 231 / 2048;
+    const angle = mix(-90, 0, move);
+    const radians = angle * Math.PI / 180;
+    const cos = Math.cos(radians);
+    const sin = Math.sin(radians);
+
+    // The same point in the mirrored PNG follows the path in both scenes.
+    const bristleX = (.5 - 84 / 231) * width;
+    const bristleY = (132 / 2048 - .5) * length;
+    const x = w * mix(mobile ? .32 : .29, mobile ? .31 : .315, move);
+    const y = h * mix(mobile ? .58 : .49, .50, move);
+    const centerX = x - (bristleX * cos - bristleY * sin);
+    const centerY = y - (bristleX * sin + bristleY * cos);
+
+    brush.style.width = width + "px";
+    brush.style.height = length + "px";
+    brush.style.transform = "translate3d(" + (centerX - width / 2) + "px," +
+      (centerY - length / 2) + "px,0) rotate(" + angle + "deg)";
+  }
+
+  function schedule() {
+    if (!request) request = requestAnimationFrame(render);
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("hashchange", schedule);
+  reducedMotion.addEventListener("change", schedule);
+  new ResizeObserver(schedule).observe(scene);
+  render();
+  requestAnimationFrame(() => requestAnimationFrame(initializeOpening));
+  const replay = document.getElementById("replay");
+  replay.addEventListener("click", () => {
+    lockOpening();
+    opening.style.animation = "none";
+    opening.querySelectorAll("*").forEach((n) => (n.style.animation = "none"));
+    void opening.offsetWidth;
+    opening.style.animation = "";
+    opening.querySelectorAll("*").forEach((n) => (n.style.animation = ""));
+    if (reducedMotion.matches) unlockOpening();
+    schedule();
+  });
+})();
+</script>

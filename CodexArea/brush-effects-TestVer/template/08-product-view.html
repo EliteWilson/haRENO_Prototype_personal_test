@@ -1,0 +1,30 @@
+<template>
+  <div id="productView" class="page-view">
+    <slot></slot>
+  </div>
+</template>
+
+<style>
+body.route-ready :where([data-template="08"]) .page-view {
+  display: none;
+}
+
+body[data-page="product"] :where([data-template="08"]) #productView {
+  display: block;
+}
+
+:where([data-template="08"]) .page-view {
+  min-width: 0;
+  overflow: clip;
+}
+
+:where([data-template="08"]) #productView {
+  padding-top: 70px;
+}
+
+@media (max-width: 700px) {
+:where([data-template="08"]) #productView {
+    padding-top: 60px;
+  }
+}
+</style>

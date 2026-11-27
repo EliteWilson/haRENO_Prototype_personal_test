@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HaRENO · Brush Type Lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="brush.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="#">HaRENO<span>/</span></a>
+      <span class="lab-name">BRUSH TYPE LAB</span>
+      <a href="container.html">多行容器＋微光測試 →</a>
+      <button class="replay-all" type="button">全部重播 <span aria-hidden="true">↻</span></button>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">文字 × 牙刷 × 一點泡泡</p>
+        <h1>把好文字，<br /><em>刷出來。</em></h1>
+        <div class="intro-bottom">
+          <p>往下捲動，讓牙刷帶文字登場。<br />五種路徑，五種潔淨的節奏。</p>
+          <a href="#experiments">開始試刷 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-ring" aria-hidden="true"><span>BRUSH<br />TO REVEAL</span></div>
+      </section>
+
+      <div class="experiments" id="experiments">
+        <article class="experiment" data-effect="sweep">
+          <div class="experiment-heading">
+            <div><p class="effect-label">HORIZONTAL SCRUB</p><h2>來回刷洗</h2></div>
+            <button class="replay" type="button" aria-label="重播來回刷洗">重播 <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="description">三段水平來回，像清潔一整排牙齒。</p>
+          <div class="brush-stage theme-blue">
+            <p class="data-brush" data-brush="a">每一天，都閃亮。</p>
+            <canvas aria-hidden="true"></canvas>
+            <div class="toothbrush" aria-hidden="true"><img src="../../Dev/assets/images/hero-toothbrush.png" alt="" draggable="false" /></div>
+            <span class="stage-status" aria-hidden="true">等待進入視窗</span>
+          </div>
+        </article>
+
+        <article class="experiment" data-effect="bass">
+          <div class="experiment-heading">
+            <div><p class="effect-label">TINY BASS STROKES</p><h2>細緻短刷</h2></div>
+            <button class="replay" type="button" aria-label="重播細緻短刷">重播 <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="description">斜握牙刷，小幅震動，一點一點刷過文字。</p>
+          <div class="brush-stage theme-peach">
+            <p class="data-brush" data-brush="b">溫柔，也有力量。</p>
+            <canvas aria-hidden="true"></canvas>
+            <div class="toothbrush" aria-hidden="true"><img src="../../Dev/assets/images/hero-toothbrush.png" alt="" draggable="false" /></div>
+            <span class="stage-status" aria-hidden="true">等待進入視窗</span>
+          </div>
+        </article>
+
+        <article class="experiment" data-effect="loops">
+          <div class="experiment-heading">
+            <div><p class="effect-label">ROLLING CIRCLES</p><h2>繞圈拋光</h2></div>
+            <button class="replay" type="button" aria-label="重播繞圈拋光">重播 <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="description">連續的小圓圈，捲起一圈圈細密泡沫。</p>
+          <div class="brush-stage theme-mint">
+            <p class="data-brush" data-brush="c">讓笑容，發光。</p>
+            <canvas aria-hidden="true"></canvas>
+            <div class="toothbrush" aria-hidden="true"><img src="../../Dev/assets/images/hero-toothbrush.png" alt="" draggable="false" /></div>
+            <span class="stage-status" aria-hidden="true">等待進入視窗</span>
+          </div>
+        </article>
+
+        <article class="experiment" data-effect="zigzag">
+          <div class="experiment-heading">
+            <div><p class="effect-label">DIAGONAL ZIGZAG</p><h2>斜向交叉</h2></div>
+            <button class="replay" type="button" aria-label="重播斜向交叉">重播 <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="description">大幅斜刷再折返，以俐落的交叉軌跡收尾。</p>
+          <div class="brush-stage theme-yellow">
+            <p class="data-brush" data-brush="d">刷對形狀。</p>
+            <canvas aria-hidden="true"></canvas>
+            <div class="toothbrush" aria-hidden="true"><img src="../../Dev/assets/images/hero-toothbrush.png" alt="" draggable="false" /></div>
+            <span class="stage-status" aria-hidden="true">等待進入視窗</span>
+          </div>
+        </article>
+
+        <article class="experiment" data-effect="freestyle">
+          <div class="experiment-heading">
+            <div><p class="effect-label">FREESTYLE FOAM</p><h2>自由泡泡舞</h2></div>
+            <button class="replay" type="button" aria-label="重播自由泡泡舞">重播 <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="description">忽快忽慢、上下轉向，刷出不規則的泡泡軌跡。</p>
+          <div class="brush-stage theme-night">
+            <p class="data-brush" data-brush="e">好心情，從齒開始。</p>
+            <canvas aria-hidden="true"></canvas>
+            <div class="toothbrush" aria-hidden="true"><img src="../../Dev/assets/images/hero-toothbrush.png" alt="" draggable="false" /></div>
+            <span class="stage-status" aria-hidden="true">等待進入視窗</span>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer><span class="wordmark">HaRENO/</span><p>Brush Type Lab · 文字揭露效果試作</p><a href="#">回到頂部 ↑</a></footer>
+  </body>
+</html>

@@ -1,9 +1,31 @@
 (() => {
   "use strict";
-  const story = document.querySelector(".story");
-  const scene = story.querySelector(".story-scene");
-  const brush = story.querySelector(".story-brush");
-  const opening = document.getElementById("opening");
+  const story = document.querySelector(".story"),
+    product = document.getElementById("product"),
+    yellow = document.getElementById("yellow"),
+    triangle = document.getElementById("triangle"),
+    heroCopy = document.getElementById("heroCopy"),
+    secondCopy = document.getElementById("secondCopy"),
+    scrollPrompt = document.getElementById("scrollPrompt"),
+    opening = document.getElementById("opening");
+  // The real home page is visible through the expanding SVG mask.
+  // No cloned navigation, typography, or duplicate PNG is rendered.
+
+  let revealCharIndex = 0;
+  secondCopy.querySelectorAll(".reveal-text").forEach((line) => {
+    const text = line.textContent;
+    line.setAttribute("aria-label", text);
+    line.replaceChildren(...Array.from(text, (value) => {
+      const char = document.createElement("span");
+      char.className = "reveal-char";
+      char.setAttribute("aria-hidden", "true");
+      char.style.setProperty("--direction", revealCharIndex % 2 ? 1 : -1);
+      char.style.setProperty("--char", revealCharIndex++);
+      char.textContent = value;
+      return char;
+    }));
+  });
+  secondCopy.classList.add("text-ready");
 
   // Decide after layout/scroll restoration whether the story opening is in view.
   let openingLocked = false;
@@ -86,52 +108,118 @@
     return t * t * (3 - 2 * t);
   };
   const mix = (a, b, t) => a + (b - a) * t;
+  let mobileArrowShoulder = .7;
+  function updateStoryGeometry() {
+    if (innerWidth > 700) return;
+    const height = product.parentElement.clientHeight;
+    const width = triangle.offsetWidth;
+    // 120-degree apex: horizontal run = height / (2 * tan(60deg)).
+    mobileArrowShoulder = Math.max(0, 1 - height / (2 * Math.sqrt(3) * Math.max(1, width)));
+    triangle.style.setProperty("--arrow-shoulder", `${mobileArrowShoulder * 100}%`);
+  }
+  // Complete the brush earlier, leaving more scroll distance for the timed reveal.
   const brushScrollStart = 0.055;
-  const brushScrollEnd = 0.75;
-
+  const brushScrollEnd = 0.56;
+  let revealPhase = "brush";
+  let triangleAnimation = null;
+  function resetSecondReveal() {
+    triangleAnimation?.cancel();
+    triangleAnimation = null;
+    triangle.style.transform = "translate3d(-104%,0,0)";
+    secondCopy.classList.remove("is-playing");
+    revealPhase = "brush";
+  }
+  function startTriangle() {
+    if (revealPhase !== "brush") return;
+    revealPhase = "triangle";
+    triangleAnimation = triangle.animate(
+      [{ transform: "translate3d(-104%,0,0)" }, { transform: "translate3d(0,0,0)" }],
+      { duration: reducedMotion.matches ? 0 : 720, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" },
+    );
+    triangleAnimation.onfinish = () => {
+      triangle.style.transform = "translate3d(0,0,0)";
+      triangleAnimation.cancel();
+      triangleAnimation = null;
+      revealPhase = "paste";
+      secondCopy.classList.add("is-playing");
+      schedule();
+    };
+  }
+  function positionCopy(w, h, mobile, height, centerX, centerY, angle) {
+    const image = product.querySelector("img");
+    const width = height * (image.naturalWidth || 231) / (image.naturalHeight || 2048);
+    const radians = angle * Math.PI / 180;
+    const cos = Math.cos(radians), sin = Math.sin(radians);
+    // Alpha-weighted bristle center: approximately (84,132) in the 231 x 2048 PNG.
+    // The image is mirrored by scaleX(-1) before the product rotates.
+    const project = (x, y) => {
+      const dx = (1 - x / 231 - .5) * width;
+      const dy = (y / 2048 - .5) * height;
+      return { x: centerX + dx * cos - dy * sin, y: centerY + dx * sin + dy * cos };
+    };
+    const bristle = project(84, 132);
+    const brushRight = Math.max(...[[0,10],[180,10],[0,260],[180,260]].map(([x,y]) => project(x,y).x));
+    const stage = product.parentElement.getBoundingClientRect();
+    const availableWidth = product.parentElement.clientWidth;
+    const blue = triangle.getBoundingClientRect();
+    const yFraction = Math.min(1, Math.max(0, bristle.y / product.parentElement.clientHeight));
+    const shoulder = mobile ? mobileArrowShoulder : .72;
+    const blueEdge = Math.max(0, blue.left - stage.left + blue.width * (shoulder + (1 - shoulder) * (1 - Math.abs(2 * yFraction - 1))));
+    const gap = mobile ? 12 : Math.max(24, w * .02);
+    const margin = mobile ? 12 : 24;
+    let left;
+    if (mobile) {
+      left = Math.max(availableWidth * .48, brushRight + gap);
+      secondCopy.style.maxWidth = `${Math.max(1, availableWidth - margin - left)}px`;
+    } else {
+      secondCopy.style.maxWidth = `${Math.max(1, availableWidth - blueEdge - margin * 2)}px`;
+      left = (blueEdge + availableWidth) / 2 - secondCopy.offsetWidth / 2;
+      left = Math.max(left, brushRight + gap);
+    }
+    left = Math.min(left, availableWidth - margin - secondCopy.offsetWidth);
+    const top = Math.max(76, Math.min(h - secondCopy.offsetHeight - 24, bristle.y - secondCopy.offsetHeight / 2));
+    secondCopy.style.left = `${left}px`;
+    secondCopy.style.top = `${top}px`;
+  }
   function render() {
     request = 0;
-    const w = scene.clientWidth;
-    const h = scene.clientHeight;
-    if (!w || !h) return;
+    const w = window.innerWidth,
+      h = window.innerHeight,
+      mobile = w <= 700;
+    const distance = Math.max(1, story.offsetHeight - h);
+    const raw = clamp(-story.getBoundingClientRect().top / distance);
+    // Begin after the home composition is fully visible; animate continuously with scroll.
+    const t = smooth(clamp((raw - brushScrollStart) / (brushScrollEnd - brushScrollStart)));
+    yellow.style.opacity = "1";
+    heroCopy.style.opacity = String(1 - smooth(clamp(t / 0.43)));
+    heroCopy.style.transform = `translate3d(0,${-32 * t}px,0)`;
+    if (t < .98) resetSecondReveal();
+    else if (t >= 1) startTriangle();
+    scrollPrompt.style.opacity = String(1 - smooth(clamp(t / 0.3)));
+    // One persistent PNG travels from the first panel into the second (no crossfade or redraw).
+    const h0 = mobile ? w * 2.5 : w * 2.5;
+    const h1 = mobile ? h * 2.8 : h * 4.4;
+    const x0 = mobile ? w * 1.3 : w * 1.3,
+      y0 = mobile ? h * 0.56 : h * 0.56;
+    const x1 = mobile ? w * 0.18 : w * 0.2;
+    // Put the bristle center at the blue arrow's apex (half the stage height).
+    const y1 = product.parentElement.clientHeight * .5 + (.5 - 132 / 2048) * h1;
 
-    const mobile = innerWidth <= 700;
-    const travel = Math.max(1, story.offsetHeight - story.querySelector(".stage").offsetHeight);
-    const progress = clamp(-story.getBoundingClientRect().top / travel);
-    const transition = clamp((progress - brushScrollStart) / (brushScrollEnd - brushScrollStart));
-    const move = reducedMotion.matches ? Number(transition >= .5) : smooth(transition);
-    story.style.setProperty("--story-intro", 1 - smooth(move / .55));
-    story.style.setProperty("--story-blend", smooth((move - .2) / .8));
-
-    const length = w * mix(mobile ? 3.65 : 2.26, mobile ? 3.2 : 1.92, move);
-    const width = length * 231 / 2048;
-    const angle = mix(-90, 0, move);
-    const radians = angle * Math.PI / 180;
-    const cos = Math.cos(radians);
-    const sin = Math.sin(radians);
-
-    // The same point in the mirrored PNG follows the path in both scenes.
-    const bristleX = (.5 - 84 / 231) * width;
-    const bristleY = (132 / 2048 - .5) * length;
-    const x = w * mix(mobile ? .32 : .29, mobile ? .31 : .315, move);
-    const y = h * mix(mobile ? .58 : .49, .50, move);
-    const centerX = x - (bristleX * cos - bristleY * sin);
-    const centerY = y - (bristleX * sin + bristleY * cos);
-
-    brush.style.width = width + "px";
-    brush.style.height = length + "px";
-    brush.style.transform = "translate3d(" + (centerX - width / 2) + "px," +
-      (centerY - length / 2) + "px,0) rotate(" + angle + "deg)";
+    const move = smooth(clamp(t));
+    product.style.height = `${mix(h0, h1, move)}px`;
+    product.style.left = `${mix(x0, x1, move)}px`;
+    product.style.top = `${mix(y0, y1, move)}px`;
+    product.style.transform = `translate3d(-50%,-50%,0) rotate(${mix(-90, 0, move)}deg)`;
+    positionCopy(w, h, mobile, mix(h0, h1, move), mix(x0, x1, move), mix(y0, y1, move), mix(-90, 0, move));
   }
-
   function schedule() {
     if (!request) request = requestAnimationFrame(render);
   }
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  window.addEventListener("hashchange", schedule);
-  reducedMotion.addEventListener("change", schedule);
-  new ResizeObserver(schedule).observe(scene);
+  window.addEventListener("resize", () => { updateStoryGeometry(); schedule(); });
+  window.addEventListener("load", () => { updateStoryGeometry(); schedule(); });
+  product.querySelector("img").addEventListener("load", schedule);
+  updateStoryGeometry();
   render();
   requestAnimationFrame(() => requestAnimationFrame(initializeOpening));
   const replay = document.getElementById("replay");
