@@ -54,9 +54,10 @@
   }
   :where([data-template="12"]) .section-heading {
     font-size: clamp(17px, 4.3vw, 32px);
-    letter-spacing: 0.035em;
+    letter-spacing: 0.06em;
   }
   :where([data-template="12"]) .voice-note {
+    letter-spacing: 0.03em;
     text-align: center;
     margin-top: 4px;
   }
@@ -69,16 +70,26 @@
   :where([data-template="12"]) .voice-row img {
     width: 19%;
     flex: 0 0 19%;
-    border-radius: 40%;
-    object-fit: cover;
-    aspect-ratio: 1;
+    border-radius: 0;
+    height: auto;
+    object-fit: contain;
+    aspect-ratio: 180 / 160;
+    -webkit-mask-image: url("assets/image/product/QA_deco.png");
+    mask-image: url("assets/image/product/QA_deco.png");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
   }
   :where([data-template="12"]) blockquote {
+    letter-spacing: 0.04em;
     position: relative;
     margin: 0;
     background: white;
     border-radius: 12px;
-    padding: 22px 12px;
+    padding: 18px 12px;
     flex: 1;
     text-align: center;
     font-size: clamp(11px, 2.8vw, 20px);
@@ -90,7 +101,7 @@
     width: 18px;
     height: 18px;
     background: white;
-    left: -9px;
+    left: -18px;
     top: 45%;
     clip-path: polygon(100% 0, 100% 100%, 0 0);
   }
@@ -99,7 +110,7 @@
   }
   :where([data-template="12"]) .reverse blockquote::before {
     left: auto;
-    right: -9px;
+    right: -16px;
     transform: scaleX(-1);
   }
   @media (min-width: 768px) {
