@@ -1,4 +1,5 @@
-// Keep the original HTML in light DOM so main.css and main.js can use their selectors.
+// Each file contains <template>, optional <style>, and optional <script>.
+// Keep light DOM for the shared typography and navigation.
 customElements.define("ha-template", class extends HTMLElement {});
 
 async function loadComponents() {
@@ -15,7 +16,12 @@ async function loadComponents() {
       documentFragment.innerHTML = await response.text();
       const sourceTemplate = documentFragment.content.querySelector("template");
       if (!sourceTemplate) throw new Error(`Missing <template> in ${path}`);
-      return sourceTemplate.content.cloneNode(true);
+      return {
+        path,
+        fragment: sourceTemplate.content.cloneNode(true),
+        styles: [...documentFragment.content.children].filter((node) => node.localName === "style"),
+        scripts: [...documentFragment.content.children].filter((node) => node.localName === "script"),
+      };
     }),
   );
 
@@ -24,15 +30,37 @@ async function loadComponents() {
     const children = [...host.children].filter(
       (child) => child.localName === "ha-template",
     );
-    const fragment = sources[index];
+    const { fragment, styles } = sources[index];
+    host.dataset.template = /^\d+$/.test(host.id) ? host.id.padStart(2, "0") : host.id;
+    styles.forEach((source) => {
+      const style = source.cloneNode(true);
+      style.dataset.template = host.dataset.template;
+      document.head.append(style);
+    });
     const slot = fragment.querySelector("slot");
     if (slot) slot.replaceWith(...children);
     host.replaceChildren(fragment);
   });
 
-  // The existing application script must run after every component is in the DOM.
+  // All DOM and styles must be ready before any template initializes.
+  for (const [index, source] of sources.entries()) {
+    for (const componentScript of source.scripts) {
+      const rootId = JSON.stringify(hosts[index].id);
+      const script = document.createElement("script");
+      script.textContent = `(() => {
+        "use strict";
+        const root = document.getElementById(${rootId});
+        const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        ${componentScript.textContent}
+      })();\n//# sourceURL=${source.path}.js`;
+      document.body.append(script);
+    }
+  }
+
+  // Start shared routing after every template has registered its listeners.
   const script = document.createElement("script");
   script.src = "main.js";
+  script.addEventListener("load", () => { document.body.dataset.ready = "true"; window.dispatchEvent(new Event("ha:ready")); });
   document.body.append(script);
 }
 

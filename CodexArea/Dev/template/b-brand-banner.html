@@ -1,0 +1,38 @@
+<template>
+  <section class="brand-banner" aria-label="HaRENO 品牌形象">
+    <img
+      src="assets/image/home/logo_white.png"
+      alt="HaRENO/"
+      width="1200"
+      height="228"
+      loading="lazy"
+      decoding="async"
+      data-brush="a"
+      data-brush-scope="container"
+      data-brush-shine="alpha"
+      data-brush-duration="1.5"
+      data-brush-delay="0.2"
+      data-brush-repeat="1"
+    />
+  </section>
+</template>
+
+<style>
+  :where([data-template="b"]) .brand-banner {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1000 / 506;
+    background: url("assets/image/home/bg_3.png") center / cover;
+  }
+  :where([data-template="b"]) .brand-banner img {
+    width: 86%;
+  }
+  @media (min-width: 768px) {
+    :where([data-template="b"]) .brand-banner {
+      aspect-ratio: 1920 / 505;
+    }
+    :where([data-template="b"]) .brand-banner img {
+      width: 62.5%;
+    }
+  }
+</style>

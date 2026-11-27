@@ -1,0 +1,65 @@
+<template>
+  <section class="craft-section">
+    <div class="content">
+      <h2 class="section-heading">歷時兩年打造 ・ 攜手65年日本老廠製造</h2>
+      <div class="craft-photos">
+        <img src="assets/image/home/feature1_1.png" alt="日本職人在模具中製造牙刷" width="580" height="490" loading="lazy"/>
+        <img src="assets/image/home/feature1_2.png" alt="日本職人逐支檢視製作完成的牙刷" width="580" height="490" loading="lazy"/>
+      </div>
+      <p class="section-heading craft-caption">每一道職人工序，都為日常用心</p>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="05"]) .craft-section {
+  background: white url("assets/image/home/bg_4.png") center top / 100% auto;
+  padding: 80px 0 65px;
+}
+:where([data-template="05"]) .craft-section .content {
+  width: 86%;
+}
+:where([data-template="05"]) .craft-section h2 {
+  font-size: clamp(17px, 4.3vw, 32px);
+  white-space: normal;
+  letter-spacing: .01em;
+}
+:where([data-template="05"]) .craft-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 48px;
+}
+:where([data-template="05"]) .craft-photos img {
+  width: 100%;
+}
+:where([data-template="05"]) .craft-caption {
+  margin-top: 60px;
+  font-size: clamp(17px, 4.2vw, 32px);
+  letter-spacing: .02em;
+}
+@media (min-width: 768px) {
+  :where([data-template="05"]) .craft-section {
+    padding: 9vw 0 6vw;
+  }
+  :where([data-template="05"]) .craft-section .content {
+    width: 80%;
+  }
+  :where([data-template="05"]) .craft-section h2, :where([data-template="05"]) .craft-caption {
+    font-size: clamp(22px, 1.7vw, 32px);
+    letter-spacing: .06em;
+  }
+  :where([data-template="05"]) .craft-photos {
+    margin-top: 5.5vw;
+    gap: 3.3%;
+  }
+  :where([data-template="05"]) .craft-caption {
+    margin-top: 5.5vw;
+  }
+}
+@media (min-width: 1440px) {
+  :where([data-template="05"]) .craft-section .content {
+    width: 62.5%;
+  }
+}
+</style>

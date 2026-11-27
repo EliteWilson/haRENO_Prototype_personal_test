@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HaRENO｜版本選擇</title>
+  <meta name="description" content="選擇 HaRENO 網站的 Beta 穩定版或 Dev 測試版進行檢視。">
+  <style>
+    :root { font-family: Arial, "Microsoft JhengHei", sans-serif; color: #50585c; background: #fffcf0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 48px 24px; }
+    main { width: 100%; max-width: 920px; }
+    .brand { margin: 0 0 32px; font-size: 29px; font-weight: 700; letter-spacing: .09em; }
+    .eyebrow { margin: 0 0 12px; color: #0079be; font-size: 13px; font-weight: 700; letter-spacing: .15em; }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); line-height: 1.4; }
+    .intro { margin: 14px 0 32px; line-height: 1.8; }
+    .versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card { display: flex; flex-direction: column; padding: 32px; border: 1px solid #e7dfbf; border-radius: 20px; background: white; }
+    .badge { align-self: flex-start; padding: 6px 12px; border-radius: 20px; color: #635314; background: #ffedaf; font-size: 13px; font-weight: 700; }
+    .dev .badge { color: #0079be; background: #e3f3fc; }
+    h2 { margin: 24px 0 12px; font-size: 28px; }
+    .description { flex: 1; margin: 0 0 28px; line-height: 1.8; }
+    .enter { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 13px 20px; border-radius: 28px; background: #ffda61; color: #41494d; text-decoration: none; font-weight: 700; }
+    .dev .enter { color: white; background: #0079be; }
+    .enter:hover { filter: brightness(.95); }
+    .enter:focus-visible { outline: 3px solid #50585c; outline-offset: 5px; }
+    footer { margin-top: 28px; font-size: 13px; line-height: 1.8; color: #747b7e; }
+    @media (max-width: 600px) { .versions { grid-template-columns: 1fr; } .card { padding: 26px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">HaRENO/</p>
+    <p class="eyebrow">WEBSITE PREVIEW</p>
+    <h1>選擇要檢視的版本</h1>
+    <p class="intro">穩定版用於驗收與版型檢視，測試版可查看目前開發中的調整。</p>
+    <div class="versions">
+      <article class="card">
+        <span class="badge">穩定版</span>
+        <h2>Beta</h2>
+        <p class="description">目前提供 Beta_v1，供內容、排版與各裝置顯示測試。</p>
+        <!-- Beta 更新版本時，修改此 href 與上方版本說明。 -->
+        <a class="enter" href="Demo/Beta_v1/index.html">進入 Beta 穩定版 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="card dev">
+        <span class="badge">測試版</span>
+        <h2>Dev</h2>
+        <p class="description">查看持續更新中的最新內容與功能，畫面可能隨開發進度調整。</p>
+        <a class="enter" href="CodexArea/Dev/_test_index.html">進入 Dev 測試版 <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <footer>測試版與穩定版的更新進度可能不同，請依本次檢視需求選擇。</footer>
+  </main>
+</body>
+</html>

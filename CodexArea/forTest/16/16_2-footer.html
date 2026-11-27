@@ -1,0 +1,114 @@
+<template>
+  <footer class="site-footer">
+    <div class="content footer-inner">
+      <div class="footer-contact">
+        <a href="#home" data-go="home">
+          <img class="footer-logo" src="assets/image/home/logo_white.png" alt="HaRENO/" width="1200" height="228"loading="lazy" decoding="async"/>
+        </a>
+        <address>
+          聯絡電話：
+          <a href="tel:0223661900">02-23661900</a>
+          <br/>
+          地址：台北市中正區羅斯福路二段102號5樓
+          <br/>
+          EMAIL：
+          <a href="mailto:service@asian-bridge.com.tw">service@asian-bridge.com.tw</a>
+        </address>
+      </div>
+      <div class="footer-meta">
+        <div class="social-icons">
+          <img src="assets/image/home/icon-fb.png" alt="Facebook" width="50" height="50"loading="lazy" decoding="async"/>
+          <img src="assets/image/home/icon-ig.png" alt="Instagram" width="50" height="51"loading="lazy" decoding="async"/>
+          <span class="line-icon" role="img" aria-label="LINE">LINE</span>
+        </div>
+        <p>
+          ※本網頁由優橋貿易股份有限公司代為管理
+          <br/>
+          ©Copyright HaRENO All right reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style>
+:where([data-template="16"]) .site-footer {
+  background: #ffda61;
+  padding: 26px 0 20px;
+  text-align: center;
+}
+:where([data-template="16"]) .footer-logo {
+  width: 170px;
+  margin: 0 auto 12px;
+}
+:where([data-template="16"]) address {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #898260;
+}
+:where([data-template="16"]) .footer-meta {
+  border-top: 1px solid #ad9f5d;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+:where([data-template="16"]) .social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+:where([data-template="16"]) .social-icons img {
+  width: 32px;
+  height: 32px;
+}
+:where([data-template="16"]) .line-icon {
+  display: none;
+}
+:where([data-template="16"]) .footer-meta p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #898260;
+}
+@media (min-width: 768px) {
+  :where([data-template="16"]) .site-footer {
+    padding: 3.6vw 0 3vw;
+    text-align: left;
+  }
+  :where([data-template="16"]) .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+  }
+  :where([data-template="16"]) .footer-logo {
+    width: 210px;
+    margin: 0 0 20px;
+  }
+  :where([data-template="16"]) .footer-meta {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+  }
+  :where([data-template="16"]) .social-icons {
+    justify-content: end;
+  }
+  :where([data-template="16"]) .social-icons img {
+    width: 40px;
+    height: 40px;
+  }
+  :where([data-template="16"]) .line-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: #ffce4e;
+    border-radius: 11px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+}
+</style>

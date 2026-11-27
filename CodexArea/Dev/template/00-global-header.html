@@ -1,14 +1,17 @@
 <template>
-  <header class="global-bar is-hidden" id="globalBar">
-    <a class="global-brand" href="#home" data-go="home">HaRENO/</a>
-    <nav class="global-links" aria-label="網站導覽">
-      <a href="#home" data-go="home">首頁</a
-      ><a href="#about" data-go="about">關於我們</a
-      ><a href="#products" data-go="products">了解商品</a
-      ><a href="#faq" data-go="faq">常見問題</a
-      ><a href="#channels" data-go="channels">銷售通路</a>
-    </nav>
-    <button
+  <header class="site-header">
+    <div class="content header-inner">
+      <a class="site-logo" href="#home" data-go="home" aria-label="HaRENO 首頁">
+        <img src="assets/image/home/logo_gray.png" alt="HaRENO/" width="600" height="114"/>
+      </a>
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <a href="#home" data-go="home">首頁</a>
+        <a href="#about" data-go="about">關於我們</a>
+        <a href="#products" data-go="products">了解商品</a>
+        <a href="#faq" data-go="faq">常見問題</a>
+        <a href="#channels" data-go="channels">銷售通路</a>
+      </nav>
+      <button
       id="menuToggle"
       type="button"
       class="menu-toggle"
@@ -20,5 +23,88 @@
       <span class="menu-label menu-label-closed">選單</span>
       <span class="menu-label menu-label-open">關閉</span>
     </button>
+    </div>
   </header>
 </template>
+
+<style>
+:where([data-template="00"]) .site-header {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: var(--header-height);
+  background: #fffefa;
+}
+:where([data-template="00"]) .header-inner {
+  height: 100%;
+  width: 86%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+:where([data-template="00"]) .site-logo {
+  width: clamp(124px,32vw,170px);
+  flex: 0 0 auto;
+}
+:where([data-template="00"]) .desktop-nav {
+  display: none;
+}
+:where([data-template="00"]) .menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 27px;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+}
+:where([data-template="00"]) .menu-toggle span {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: #6c7477;
+}
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(9px) rotate(45deg);
+}
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+:where([data-template="00"]) .menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-9px) rotate(-45deg);
+}
+@media (min-width: 1024px) {
+  :where([data-template="00"]) .header-inner {
+    width: 72%;
+  }
+  :where([data-template="00"]) .site-logo {
+    width: clamp(145px, 9.4vw, 180px);
+  }
+  :where([data-template="00"]) .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(26px, 3vw, 58px);
+    font-size: clamp(13px, .88vw, 17px);
+    font-weight: 700;
+    color: #404746;
+  }
+  :where([data-template="00"]) .desktop-nav a {
+    white-space: nowrap;
+  }
+  :where([data-template="00"]) .menu-toggle {
+    display: none;
+  }
+}
+@media (min-width: 1440px) {
+  :where([data-template="00"]) .header-inner {
+    width: 62.5%;
+  }
+}
+
+@media(max-width:1023px) {
+  body.menu-open :where([data-template="00"]) .site-header { background: linear-gradient(110deg,var(--blue) 0 48%,var(--yellow) 48% 100%); }
+  body.menu-open :where([data-template="00"]) .site-logo img { filter: brightness(0) invert(1); }
+}
+</style>

@@ -14,6 +14,8 @@
   <header class="masthead">
     <a class="wordmark" href="index.html">HaRENO/</a>
     <a href="index.html">五種原始效果 ←</a>
+    <a href="?contentBrush=true">啟用刷字效果</a>
+    <a href="?contentBrush=false">關閉刷字效果</a>
   </header>
   <main>
     <section class="intro">
@@ -63,6 +65,7 @@
 
   <template id="sample-controls">
     <div class="sample-controls">
+      <label>刷動款式<select name="effect"><option value="a">A · 來回刷洗</option><option value="b">B · 短距震動</option><option value="c">C · 環繞刷洗</option><option value="d">D · 鋸齒刷洗</option><option value="e">E · 自由刷洗</option></select></label>
       <label>刷動範圍<select name="scope"><option value="container">整個容器</option><option value="lines">逐行文字</option></select></label>
       <label>刷洗秒數<input name="duration" type="number" value="1.5" min="0.2" max="10" step="0.1" /></label>
       <label>延遲秒數<input name="delay" type="number" value="0" min="0" max="5" step="0.1" /></label>

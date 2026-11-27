@@ -7,6 +7,7 @@
     const target = card.querySelector("[data-brush]");
     const controls = document.getElementById("sample-controls").content.cloneNode(true);
     card.append(controls);
+    const effect = card.querySelector('[name="effect"]');
     const scope = card.querySelector('[name="scope"]');
     const duration = card.querySelector('[name="duration"]');
     const delay = card.querySelector('[name="delay"]');
@@ -15,7 +16,9 @@
     duration.value = target.dataset.brushDuration;
     delay.value = target.dataset.brushDelay || "0";
     repeat.value = target.dataset.brushRepeat;
+    effect.value = target.dataset.brush;
     function update() {
+      target.dataset.brush = effect.value;
       target.dataset.brushScope = scope.value;
       target.dataset.brushDuration = duration.value;
       target.dataset.brushDelay = delay.value;

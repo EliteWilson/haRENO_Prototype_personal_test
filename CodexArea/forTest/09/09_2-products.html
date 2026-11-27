@@ -1,0 +1,214 @@
+<template>
+  <section class="products-intro" id="products">
+    <h1 class="sr-only">HaRENO 金字塔潔淨牙刷</h1>
+    <div class="content product-choices">
+      <article class="product-choice soft" aria-label="柔軟款">
+        <div class="shop-links ">
+          <a class="shop-pill shop-shopee" href="https://shopee.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往Shopee">
+            <span class="shopee-word">Shopee</span>
+          </a>
+          <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
+            <img src="assets/image/product/LOGO_MOMO.png" alt="momo"loading="lazy" decoding="async"/>
+          </a>
+          <a class="shop-pill shop-poya" href="https://www.poyabuy.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往POYA 寶雅">
+            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅"loading="lazy" decoding="async"/>
+          </a>
+          <span class="shop-pill shop-japan">
+            <img src="assets/image/product/LOGO_9998.png" alt="日本好買"loading="lazy" decoding="async"/>
+          </span>
+        </div>
+        <img class="choice-package" src="assets/image/product/product_1.png" alt="HaRENO 柔軟款牙刷與包裝" width="244" height="620"loading="lazy" decoding="async"/>
+        <h2 class="choice-label">柔軟款</h2>
+        <ul class="choice-qualities">
+          <li>柔軟刷毛</li>
+          <li>偏好柔和刷牙</li>
+        </ul>
+      </article>
+      <article class="product-choice classic" aria-label="經典款">
+        <div class="shop-links ">
+          <a class="shop-pill shop-shopee" href="https://shopee.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往Shopee">
+            <span class="shopee-word">Shopee</span>
+          </a>
+          <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
+            <img src="assets/image/product/LOGO_MOMO.png" alt="momo"loading="lazy" decoding="async"/>
+          </a>
+          <a class="shop-pill shop-poya" href="https://www.poyabuy.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往POYA 寶雅">
+            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅"loading="lazy" decoding="async"/>
+          </a>
+          <span class="shop-pill shop-japan">
+            <img src="assets/image/product/LOGO_9998.png" alt="日本好買"loading="lazy" decoding="async"/>
+          </span>
+        </div>
+        <img class="choice-package" src="assets/image/product/product_2.png" alt="HaRENO 經典款牙刷與包裝" width="244" height="620"loading="lazy" decoding="async"/>
+        <h2 class="choice-label">經典款</h2>
+        <ul class="choice-qualities">
+          <li>一般刷毛</li>
+          <li>習慣一般手感</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</template>
+
+<style>
+:where([data-template="09"]) .products-intro {
+  padding: 38px 0;
+  background: var(--pale);
+}
+:where([data-template="09"]) .product-choices {
+  display: grid;
+  gap: 20px;
+  width: 85%;
+}
+:where([data-template="09"]) .product-choice {
+  position: relative;
+  aspect-ratio: 580 / 750;
+  background: url("assets/image/product/section-bg_1.png") center / 100% 100%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+:where([data-template="09"]) .classic {
+  background-image: url("assets/image/product/section-bg_2.png");
+}
+:where([data-template="09"]) .choice-package {
+  position: absolute;
+  right: 9%;
+  top: 8%;
+  width: 42%;
+  height: 84%;
+  object-fit: contain;
+}
+:where([data-template="09"]) .shop-links {
+  position: absolute;
+  left: 7.5%;
+  top: 15%;
+  width: 36%;
+  gap: 8px;
+}
+:where([data-template="09"]) .shop-pill {
+  width: 100%;
+  height: 30px;
+  min-height: 0;
+  padding: 4px 8px;
+}
+:where([data-template="09"]) .shop-pill img {
+  max-height: 21px;
+  width: auto;
+  max-width: 92%;
+}
+:where([data-template="09"]) .shop-momo img {
+  height: 20px;
+}
+:where([data-template="09"]) .shopee-word {
+  font-size: 19px;
+}
+:where([data-template="09"]) .choice-label {
+  position: absolute;
+  top: 60%;
+  left: 7%;
+  width: 36%;
+  height: 15%;
+  padding: 10% 2px 0;
+  background: #69b64d;
+  color: white;
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+  text-align: center;
+  font-size: clamp(17px, 4.2vw, 28px);
+}
+:where([data-template="09"]) .classic .choice-label {
+  background: #ff5100;
+}
+:where([data-template="09"]) .choice-qualities {
+  position: absolute;
+  left: 10%;
+  right: 45%;
+  top: 76%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+:where([data-template="09"]) .choice-qualities li {
+  position: relative;
+  margin-top: .55em;
+  font-size: clamp(12px, 3.1vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+  padding-left: 1.6em;
+}
+:where([data-template="09"]) .choice-qualities li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: -.15em;
+  color: #69b64d;
+  border: 1px solid #92988c;
+  border-radius: 2px;
+  width: 1em;
+  height: 1.1em;
+  line-height: .85;
+  font-size: 1.2em;
+  font-weight: 400;
+}
+:where([data-template="09"]) .classic li::before {
+  color: #ff5100;
+}
+@media (min-width: 768px) {
+  :where([data-template="09"]) .products-intro {
+    padding: 6vw 0;
+    background: var(--pale) url("assets/image/product/bg_1.png") center / cover;
+  }
+  :where([data-template="09"]) .product-choices {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.3%;
+    width: 80%;
+  }
+  :where([data-template="09"]) .shop-shopee {
+    display: none;
+  }
+  :where([data-template="09"]) .shop-links {
+    top: 19%;
+    left: 9%;
+    width: 33%;
+    gap: .8vw;
+  }
+  :where([data-template="09"]) .shop-pill {
+    height: 2.6vw;
+    max-height: 50px;
+  }
+  :where([data-template="09"]) .shop-pill img {
+    height: 1.4vw;
+    max-height: none;
+  }
+  :where([data-template="09"]) .shop-poya {
+    order: 0;
+  }
+  :where([data-template="09"]) .shop-momo {
+    order: 1;
+  }
+  :where([data-template="09"]) .shop-japan {
+    order: 2;
+  }
+  :where([data-template="09"]) .shop-momo img {
+    height: 1.6vw;
+  }
+  :where([data-template="09"]) .choice-label {
+    font-size: 1.7vw;
+  }
+  :where([data-template="09"]) .choice-qualities li {
+    font-size: 1.17vw;
+  }
+}
+@media (min-width: 1440px) {
+  :where([data-template="09"]) .product-choices {
+    width: 62.5%;
+  }
+}
+
+:where([data-template="09"]) .shop-pill img { width: 86%; height: auto; max-height: 22px; object-fit: contain; }
+:where([data-template="09"]) .shop-japan img { width: 90%; }
+@media(min-width:768px) {
+  :where([data-template="09"]) .shop-pill img { width: 90%; height: auto; max-height: 32px; }
+  :where([data-template="09"]) .shop-japan img { width: 94%; max-height: 36px; }
+}
+
+</style>
