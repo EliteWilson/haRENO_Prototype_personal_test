@@ -60,11 +60,13 @@ async function loadComponents() {
   // Start shared routing after every template has registered its listeners.
   const script = document.createElement("script");
   script.src = "main.js";
+  script.addEventListener("error", () => { window.haOpeningGate?.release(); });
   script.addEventListener("load", () => { document.body.dataset.ready = "true"; window.dispatchEvent(new Event("ha:ready")); });
   document.body.append(script);
 }
 
 loadComponents().catch((error) => {
+  window.haOpeningGate?.release();
   document.documentElement.classList.remove("opening-locked", "opening-pending");
   console.error(error);
   const message = document.createElement("p");

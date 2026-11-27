@@ -339,6 +339,7 @@
   let lastProgress = 0;
 
   function closeOpening() {
+    window.haOpeningGate?.release();
     openingLocked = false;
     opening.hidden = true;
     clearTimeout(openingTimer);
@@ -350,6 +351,7 @@
     const header = document.querySelector(".site-header").offsetHeight;
     if (
       hasSeenOpening() ||
+      window.haOpeningGate?.expired ||
       motion.matches ||
       document.body.dataset.page !== "home" ||
       scrollY > header
@@ -365,6 +367,7 @@
     opening.hidden = false;
     openingLocked = true;
     document.documentElement.classList.add("fv-opening-locked");
+    window.haOpeningGate?.release();
     openingTimer = setTimeout(closeOpening, 4300);
   }
   opening.addEventListener("animationend", (event) => {

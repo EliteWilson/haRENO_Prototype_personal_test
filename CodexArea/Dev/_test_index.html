@@ -6,6 +6,35 @@
   <meta name="description" content="HaRENO 日本口腔保養品牌，採用獨特金字塔形刷毛設計，貼合齒面與齒縫，細心清潔口腔死角。從每天的刷牙時光開始，讓平凡日常綻放精彩笑容。">
   <meta name="keywords" content="HaRENO, HaRENO牙刷, 日本牙刷, 齒縫清潔, 日本奇蹟牙刷,口腔清潔,預防牙周病,口腔保養,口腔護理,牙菌斑  ">
   <title>HaRENO台灣官網｜日本口腔保養品牌</title>
+  <style>
+    html.fv-opening-pending::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #ffda69;
+    }
+  </style>
+  <script>
+    (() => {
+      let seen = false;
+      try { seen = sessionStorage.getItem("hareno:opening-seen") === "1"; } catch {}
+      const route = location.hash.slice(1);
+      const restored = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      if (seen || restored || scrollY > 0 || !["", "home", "top"].includes(route) ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.documentElement.classList.add("fv-opening-pending");
+      const gate = window.haOpeningGate = {
+        expired: false,
+        release() {
+          clearTimeout(timer);
+          document.documentElement.classList.remove("fv-opening-pending");
+        }
+      };
+      // A failed network request must never leave the page covered indefinitely.
+      const timer = setTimeout(() => { gate.expired = true; gate.release(); }, 12000);
+    })();
+  </script>
   <link rel="stylesheet" href="main.css" />
   <link rel="stylesheet" href="brush-effects.css" />
   <script src="brush-effects.js" defer></script>
