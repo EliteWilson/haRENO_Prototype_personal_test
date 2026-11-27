@@ -67,3 +67,5 @@ Alpha 四款獨立展示頁：CodexArea/PlayGround/alpha-shine/index.html，可�
 id7 通路依新版設計：PC 左側為四個圖標2×2，置於商品標題上方；手機橫排。id9 PC與手機均顯示 Shopee、momo、POYA、日本好買四個通路，順序一致。
 
 id15 PC與手機皆顯示四個通路（Shopee、momo、POYA、日本好買）；PC為2×2。按鈕內通路標示置中、右側固定箭頭欄，箭頭每1.8秒輕移3px並回位；減少動態時停用循環動畫。
+
+刷字小牙刷素材：_test_index.html 以 link rel="preload" as="image" 提前載入 assets/images/hero-toothbrush.png。引擎共用已解碼的圖片快取，準備好才開始動畫；載入失敗或等待超過10秒時直接顯示內容，避免文字持續隱藏。

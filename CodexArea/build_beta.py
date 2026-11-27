@@ -1,9 +1,14 @@
 from pathlib import Path
 from html.parser import HTMLParser
-import re, shutil
+import re, shutil, argparse
 BASE=Path(__file__).resolve().parent
 DEV=BASE/'Dev'
-OUT=BASE.parent/'Demo'/'Beta_v1'
+arguments=argparse.ArgumentParser(description='Compile Dev templates into a static Beta package.')
+arguments.add_argument('--version', required=True, help='Output folder, e.g. Beta_v2')
+version=arguments.parse_args().version
+if not re.fullmatch(r'Beta_v\d+',version): raise SystemExit('Invalid version folder')
+OUT=BASE.parent/'Demo'/version
+if OUT.exists(): raise SystemExit('Output exists; refusing to overwrite: '+str(OUT))
 class Hosts(HTMLParser):
     def __init__(self):
         super().__init__(); self.roots=[]; self.stack=[]; self.order=[]
@@ -19,8 +24,15 @@ class Hosts(HTMLParser):
         if tag=='ha-template': self.stack.pop()
 entry=(DEV/'_test_index.html').read_text(encoding='utf-8')
 parser=Hosts(); parser.feed(entry)
-css=[(DEV/'main.css').read_text(encoding='utf-8')]
-js=['// Static Beta_v1: content is already present in index.html.\ndocument.body.classList.add("js-enabled");']
+head=entry.split('<body',1)[0]
+critical_styles=re.findall(r'<style\b[^>]*>(.*?)</style>',head,re.S)
+head=re.sub(r'<style\b[^>]*>.*?</style>','',head,flags=re.S)
+head=re.sub(r'\s*<link\b[^>]*href="brush-effects.css"[^>]*>','',head)
+head=re.sub(r'\s*<script\b[^>]*src="(?:brush-effects.js|template/components.js)"[^>]*>\s*</script>','',head)
+head=head.replace('</head>','  <script src="main.js" defer></script>\n</head>')
+css=[*critical_styles,(DEV/'main.css').read_text(encoding='utf-8'),(DEV/'brush-effects.css').read_text(encoding='utf-8')]
+js=['// Static '+version+': content is already present in index.html.\ndocument.body.classList.add("js-enabled");',
+    (DEV/'brush-effects.js').read_text(encoding='utf-8')]
 for node in parser.order:
     source=(DEV/node['src']).read_text(encoding='utf-8')
     node['html']=re.search(r'<template\b[^>]*>(.*?)</template>',source,re.S).group(1).strip()
@@ -37,7 +49,6 @@ def render(node):
         content=re.sub(r'<slot\b[^>]*>\s*</slot>',lambda _: '\n'.join(map(render,node['children'])),content)
     key=node['id'].zfill(2) if node['id'].isdigit() else node['id']
     return f'<ha-template id="{node["id"]}" data-template="{key}">\n{content}\n</ha-template>'
-head=entry.split('<body',1)[0].replace('src="template/components.js"','src="main.js"')
 html=head+'<body data-page="home">\n'+'\n'.join(map(render,parser.roots))+'\n</body>\n</html>\n'
 css.append('''
 /* Readable static fallback when JavaScript is unavailable. */
@@ -49,7 +60,7 @@ body:not(.js-enabled) .feature-pin { position: relative; top: auto; height: auto
 body:not(.js-enabled) .feature-viewport { overflow: visible; cursor: auto; user-select: auto; }
 body:not(.js-enabled) .feature-track { display: block; height: auto; }
 body:not(.js-enabled) .feature-panel { height: auto; padding-bottom: 50px; }
-body:not(.js-enabled) .feature-dots { display: none; }
+body:not(.js-enabled) .feature-pagination { display: none; }
 ''')
 js.append((DEV/'main.js').read_text(encoding='utf-8'))
 js.append('document.body.dataset.ready = "true";\nwindow.dispatchEvent(new Event("ha:ready"));\n')
@@ -60,4 +71,4 @@ OUT.mkdir(parents=True)
 (OUT/'main.js').write_text('\n'.join(js),encoding='utf-8')
 shutil.copytree(DEV/'assets',OUT/'assets')
 assert '<template' not in html and '<slot' not in html
-print('Built Demo/Beta_v1: '+str(len(parser.order))+' static templates')
+print('Built Demo/'+version+': '+str(len(parser.order))+' static templates')

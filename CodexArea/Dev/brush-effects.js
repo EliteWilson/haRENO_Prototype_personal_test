@@ -39,6 +39,19 @@
   const candidates = new Set();
   let debug = document.body?.hasAttribute("data-brush-debug") || false;
   let pending = 0;
+  const brushAsset = new Image();
+  brushAsset.decoding = "async";
+  brushAsset.fetchPriority = "high";
+  let brushAssetState = "loading";
+  function settleBrushAsset(ready) {
+    if (brushAssetState !== "loading") return;
+    clearTimeout(brushAssetTimer);
+    brushAssetState = ready ? "ready" : "failed";
+    if (!pending) pending = requestAnimationFrame(checkCandidates);
+  }
+  const brushAssetTimer = setTimeout(() => settleBrushAsset(false), 10000);
+  brushAsset.src = imageURL.href;
+  brushAsset.decode().then(() => settleBrushAsset(true), () => settleBrushAsset(false));
   function brushPath(effect, progress, bounds, repeat = 2) {
     const { left, right, center, amplitude } = bounds;
     const width = right - left;
@@ -120,8 +133,8 @@
       this.context = this.canvas.getContext("2d");
       this.brush = document.createElement("div");
       this.brush.className = "brush-effect-toothbrush";
-      const image = document.createElement("img");
-      image.src = imageURL.href;
+      const image = brushAsset.cloneNode(false);
+      this.brushImage = image;
       image.alt = "";
       image.draggable = false;
       this.brush.append(image);
@@ -274,7 +287,9 @@
     }
 
     start() {
+      if (!reducedMotion.matches && brushAssetState === "loading") return;
       this.started = true;
+      if (brushAssetState === "failed") { this.finish(); return; }
       this.effect = effects[this.text.dataset.brush] || "sweep";
       this.duration = durations[this.effect];
       const specified = Number(
@@ -402,6 +417,12 @@
         this.setVisible(false);
         return;
       }
+      if (!this.brushImage.complete) {
+        this.previousTime = null;
+        this.frame = requestAnimationFrame((time) => this.tick(time));
+        return;
+      }
+      if (!this.brushImage.naturalWidth) { this.finish(); return; }
       if (!this.measure()) return;
       const delta =
         this.previousTime === null ? 0 : Math.max(0, now - this.previousTime);
