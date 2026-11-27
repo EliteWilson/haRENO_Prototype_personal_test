@@ -9,7 +9,7 @@
 .brush-effect-layer {
   position: absolute;
   inset: 0 auto auto 0;
-  z-index: 500;
+  z-index: 50;
   pointer-events: none;
   overflow: visible;
   contain: layout style;

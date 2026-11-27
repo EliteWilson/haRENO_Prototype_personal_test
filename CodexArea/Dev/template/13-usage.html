@@ -5,21 +5,22 @@
       <p class="usage-lead">刷牙不費力，輕輕刷更乾淨</p>
       <div class="usage-grid">
         <figure class="usage-card">
-          <img src="assets/image/product/feature6_1.png" alt="手持牙刷示意" width="290" height="390" loading="lazy"/>
+          <img src="assets/image/product/feature6_1.png" alt="手持牙刷示意" width="290" height="390"/>
           <figcaption>
             <h3>手持牙刷</h3>
             <p>像握筆一樣輕握牙刷</p>
           </figcaption>
         </figure>
         <figure class="usage-card">
-          <img src="assets/image/product/feature6_2.png" alt="輕柔貼合示意" width="290" height="390" loading="lazy"/>
+          <img src="assets/image/product/feature6_2.png" alt="輕柔貼合示意" width="290" height="390"/>
           <figcaption>
             <h3>輕柔貼合</h3>
             <p>將刷毛輕柔貼合牙齒表面</p>
           </figcaption>
         </figure>
-        <figure class="usage-card">
-          <img src="assets/image/product/feature6_3.png" alt="小幅度輕刷示意" width="290" height="390" loading="lazy"/>
+        <div class="usage-step">
+<figure class="usage-card">
+          <img src="assets/image/product/feature6_3.png" alt="小幅度輕刷示意" width="290" height="390"/>
           <figcaption>
             <h3>小幅度輕刷</h3>
             <p>
@@ -29,15 +30,17 @@
             </p>
           </figcaption>
         </figure>
+<p class="fine-print usage-note">※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界</p>
+        </div>
         <figure class="usage-card">
-          <img src="assets/image/product/feature6_4.png" alt="留意每個區域示意" width="290" height="390" loading="lazy"/>
+          <img src="assets/image/product/feature6_4.png" alt="留意每個區域示意" width="290" height="390"/>
           <figcaption>
             <h3>留意每個區域</h3>
             <p>刷毛朝牙齦方向呈45度</p>
           </figcaption>
         </figure>
       </div>
-      <p class="fine-print usage-note">※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界</p>
+      
     </div>
   </section>
 </template>
@@ -56,6 +59,7 @@
 :where([data-template="13"]) .usage-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: 12px;
   margin-top: 32px;
 }
@@ -104,7 +108,7 @@
     font-size: clamp(10px,.9vw,17px);
   }
   :where([data-template="13"]) .usage-note {
-    text-align: right;
+    text-align: left;
   }
 }
 </style>

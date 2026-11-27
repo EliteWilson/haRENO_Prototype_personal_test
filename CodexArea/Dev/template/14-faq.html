@@ -6,7 +6,7 @@
         <h2 class="section-heading lined">常見問題</h2>
       </div>
       <div class="faq-panel">
-        <details class="faq-item" open="">
+        <details class="faq-item">
           <summary>
             <span class="q-mark">Q</span>
             <span>牙刷多久換一次？</span>
@@ -14,7 +14,7 @@
           </summary>
           <div class="faq-answer">建議定期檢查刷毛狀態。一般可每 3 個月更換；若刷毛提早外翻或磨損，就應提前更換。使用後也請沖淨刷毛，放在通風處晾乾避免細菌滋生。</div>
         </details>
-        <details class="faq-item" open="">
+        <details class="faq-item">
           <summary>
             <span class="q-mark">Q</span>
             <span>齒列不整或正在矯正，可以使用嗎？</span>
@@ -22,7 +22,7 @@
           </summary>
           <div class="faq-answer">可以作為日常刷牙使用。金字塔形刷毛設計有助於貼近牙齒間的細小角落；若正在配戴矯正器，仍需依牙醫師指示，搭配牙線或齒間刷清潔矯正器周圍。</div>
         </details>
-        <details class="faq-item" open="">
+        <details class="faq-item">
           <summary>
             <span class="q-mark">Q</span>
             <span>刷毛硬度如何選擇？</span>
@@ -109,6 +109,10 @@
 }
 :where([data-template="14"]) .faq-symbol {
   margin-left: auto;
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  line-height: 1;
 }
 :where([data-template="14"]) .faq-symbol::after {
   content: "+";
@@ -116,7 +120,11 @@
   font-weight: 400;
 }
 :where([data-template="14"]) details[open] .faq-symbol::after {
-  content: "−";
+  content: "";
+  display: block;
+  width: clamp(18px, 1.25vw, 24px);
+  height: 2px;
+  background: currentColor;
 }
 :where([data-template="14"]) .faq-answer {
   padding: 24px 25px;

@@ -2,7 +2,7 @@
   <section class="channels-section" id="channels" aria-label="銷售通路">
     <div class="channels-copy">
       <h2>
-        <img src="assets/image/product/text.png" alt="每日的清潔，從HaRENO開始" width="555" height="247"loading="lazy" decoding="async"/>
+        <img src="assets/image/product/text.png" alt="每日的清潔，從HaRENO開始" width="555" height="247" decoding="async"/>
       </h2>
       <div class="shop-links ">
         <a class="shop-pill shop-shopee" href="https://shopee.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往Shopee">
@@ -10,15 +10,15 @@
           <span class="shop-arrow" aria-hidden="true">⟶</span>
         </a>
         <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
-          <img src="assets/image/product/LOGO_MOMO.png" alt="momo"loading="lazy" decoding="async"/>
+          <img src="assets/image/product/LOGO_MOMO.png" alt="momo" decoding="async"/>
           <span class="shop-arrow" aria-hidden="true">⟶</span>
         </a>
         <a class="shop-pill shop-poya" href="https://www.poyabuy.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往POYA 寶雅">
-          <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅"loading="lazy" decoding="async"/>
+          <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅" decoding="async"/>
           <span class="shop-arrow" aria-hidden="true">⟶</span>
         </a>
         <span class="shop-pill shop-japan">
-          <img src="assets/image/product/LOGO_9998.png" alt="日本好買"loading="lazy" decoding="async"/>
+          <img src="assets/image/product/LOGO_9998.png" alt="日本好買" decoding="async"/>
           <span class="shop-arrow" aria-hidden="true">⟶</span>
         </span>
       </div>
@@ -83,18 +83,6 @@
     gap: 10px;
     margin-top: 2vw;
   }
-  :where([data-template="15"]) .shop-shopee {
-    display: none;
-  }
-  :where([data-template="15"]) .shop-poya {
-    order: 0;
-  }
-  :where([data-template="15"]) .shop-momo {
-    order: 1;
-  }
-  :where([data-template="15"]) .shop-japan {
-    order: 2;
-  }
   :where([data-template="15"]) .shop-pill {
     width: 45%;
     height: auto;
@@ -116,12 +104,46 @@
   }
 }
 
-:where([data-template="15"]) .shop-pill { justify-content: center; }
-:where([data-template="15"]) .shop-pill img { width: 96px; height: auto; max-height: 22px; }
-:where([data-template="15"]) .shop-arrow { margin-left: auto; }
+:where([data-template="15"]) .shop-pill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  align-items: center;
+  column-gap: 8px;
+}
+:where([data-template="15"]) .shop-pill img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 22px;
+  justify-self: center;
+}
+:where([data-template="15"]) .shopee-word {
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+}
+:where([data-template="15"]) .shop-arrow {
+  margin-left: 0;
+  justify-self: center;
+  text-align: center;
+  animation: channel-arrow-nudge 1.8s ease-in-out infinite;
+}
+@keyframes channel-arrow-nudge {
+  0%, 50%, 100% { transform: translateX(0); }
+  70% { transform: translateX(3px); }
+  85% { transform: translateX(0); }
+}
 @media(min-width:768px) {
-  :where([data-template="15"]) .shop-pill img { width: 78%; height: auto; max-height: 30px; }
+  :where([data-template="15"]) .shop-pill {
+    grid-template-columns: minmax(0, 1fr) clamp(16px, 2vw, 28px);
+    height: clamp(30px, 3.3vw, 62px);
+  }
+  :where([data-template="15"]) .shop-pill img { max-height: 30px; }
   :where([data-template="15"]) .shop-japan img { max-height: 35px; }
+  :where([data-template="15"]) .shopee-word { font-size: clamp(13px, 1.25vw, 24px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  :where([data-template="15"]) .shop-arrow { animation: none; }
 }
 
 </style>

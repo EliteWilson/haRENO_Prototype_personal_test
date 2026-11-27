@@ -8,16 +8,16 @@
             <span class="shopee-word">Shopee</span>
           </a>
           <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
-            <img src="assets/image/product/LOGO_MOMO.png" alt="momo"loading="lazy" decoding="async"/>
+            <img src="assets/image/product/LOGO_MOMO.png" alt="momo" decoding="async"/>
           </a>
           <a class="shop-pill shop-poya" href="https://www.poyabuy.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往POYA 寶雅">
-            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅"loading="lazy" decoding="async"/>
+            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅" decoding="async"/>
           </a>
           <span class="shop-pill shop-japan">
-            <img src="assets/image/product/LOGO_9998.png" alt="日本好買"loading="lazy" decoding="async"/>
+            <img src="assets/image/product/LOGO_9998.png" alt="日本好買" decoding="async"/>
           </span>
         </div>
-        <img class="choice-package" src="assets/image/product/product_1.png" alt="HaRENO 柔軟款牙刷與包裝" width="244" height="620"loading="lazy" decoding="async"/>
+        <img class="choice-package" src="assets/image/product/product_1.png" alt="HaRENO 柔軟款牙刷與包裝" width="244" height="620" decoding="async"/>
         <h2 class="choice-label">柔軟款</h2>
         <ul class="choice-qualities">
           <li>柔軟刷毛</li>
@@ -30,16 +30,16 @@
             <span class="shopee-word">Shopee</span>
           </a>
           <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
-            <img src="assets/image/product/LOGO_MOMO.png" alt="momo"loading="lazy" decoding="async"/>
+            <img src="assets/image/product/LOGO_MOMO.png" alt="momo" decoding="async"/>
           </a>
           <a class="shop-pill shop-poya" href="https://www.poyabuy.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往POYA 寶雅">
-            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅"loading="lazy" decoding="async"/>
+            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅" decoding="async"/>
           </a>
           <span class="shop-pill shop-japan">
-            <img src="assets/image/product/LOGO_9998.png" alt="日本好買"loading="lazy" decoding="async"/>
+            <img src="assets/image/product/LOGO_9998.png" alt="日本好買" decoding="async"/>
           </span>
         </div>
-        <img class="choice-package" src="assets/image/product/product_2.png" alt="HaRENO 經典款牙刷與包裝" width="244" height="620"loading="lazy" decoding="async"/>
+        <img class="choice-package" src="assets/image/product/product_2.png" alt="HaRENO 經典款牙刷與包裝" width="244" height="620" decoding="async"/>
         <h2 class="choice-label">經典款</h2>
         <ul class="choice-qualities">
           <li>一般刷毛</li>
@@ -162,14 +162,11 @@
     gap: 3.3%;
     width: 80%;
   }
-  :where([data-template="09"]) .shop-shopee {
-    display: none;
-  }
   :where([data-template="09"]) .shop-links {
-    top: 19%;
+    top: 16%;
     left: 9%;
     width: 33%;
-    gap: .8vw;
+    gap: .9vw;
   }
   :where([data-template="09"]) .shop-pill {
     height: 2.6vw;
@@ -179,14 +176,8 @@
     height: 1.4vw;
     max-height: none;
   }
-  :where([data-template="09"]) .shop-poya {
-    order: 0;
-  }
-  :where([data-template="09"]) .shop-momo {
-    order: 1;
-  }
-  :where([data-template="09"]) .shop-japan {
-    order: 2;
+  :where([data-template="09"]) .shopee-word {
+    font-size: clamp(16px, 1.67vw, 32px);
   }
   :where([data-template="09"]) .shop-momo img {
     height: 1.6vw;
@@ -211,4 +202,80 @@
   :where([data-template="09"]) .shop-japan img { width: 94%; max-height: 36px; }
 }
 
+
+:where([data-template="09"]) .products-intro.checks-sequence .choice-qualities li:not(.check-visible)::before {
+  color: transparent;
+}
+:where([data-template="09"]) .products-intro.checks-sequence .choice-qualities li.check-visible::before {
+  transform-origin: center;
+  animation: choice-check-bounce 420ms ease-out both;
+}
+@keyframes choice-check-bounce {
+  0% { transform: translateY(0) scale(.75); }
+  35% { transform: translateY(-.16em) scale(1.3); }
+  65% { transform: translateY(.03em) scale(.92); }
+  82% { transform: translateY(-.04em) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-template="09"]) .products-intro.checks-sequence .choice-qualities li.check-visible::before {
+    animation: none;
+  }
+}
 </style>
+
+<script>
+const section = root.querySelector(".products-intro");
+const items = [...section.querySelectorAll(".choice-qualities li")];
+const preference = matchMedia("(prefers-reduced-motion: reduce)");
+if (!preference.matches) {
+  section.classList.add("checks-sequence");
+  let index = 0;
+  let nextAt = 0;
+  let timer = 0;
+  function visible(item) {
+    if (document.hidden || document.body.dataset.page !== "product" || document.body.classList.contains("menu-open")) return false;
+    const rect = item.getBoundingClientRect();
+    const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    return rect.width > 0 && rect.top >= header && rect.bottom <= innerHeight;
+  }
+  function update() {
+    clearTimeout(timer);
+    if (index >= items.length || !visible(items[index])) return;
+    const remaining = nextAt - performance.now();
+    if (remaining > 0) { timer = setTimeout(update, remaining); return; }
+    items[index].classList.add("check-visible");
+    index++;
+    nextAt = performance.now() + 500;
+    if (index < items.length) timer = setTimeout(update, 500);
+    else cleanup();
+  }
+  const observer = new IntersectionObserver(update, { threshold: [0, 1] });
+  const menuObserver = new MutationObserver(update);
+  function cleanup() {
+    clearTimeout(timer);
+    observer.disconnect();
+    menuObserver.disconnect();
+    window.removeEventListener("scroll", update);
+    window.removeEventListener("resize", update);
+    window.removeEventListener("ha:route", update);
+    window.removeEventListener("ha:ready", update);
+    document.removeEventListener("visibilitychange", update);
+    preference.removeEventListener("change", reduce);
+  }
+  function reduce() {
+    if (!preference.matches) return;
+    section.classList.remove("checks-sequence");
+    cleanup();
+  }
+  items.forEach(item => observer.observe(item));
+  menuObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("ha:route", update);
+  window.addEventListener("ha:ready", update);
+  document.addEventListener("visibilitychange", update);
+  preference.addEventListener("change", reduce);
+  update();
+}
+</script>
