@@ -1,0 +1,522 @@
+[
+  {
+    "source": "template\\00-global-header.html",
+    "saved": "00\\00_6-global-header.html",
+    "sha256": "60d35eb17c4f8d65a778eb1a8576e3159b303a317688e4a3411d4f080e676b82"
+  },
+  {
+    "source": "template\\01-mobile-nav.html",
+    "saved": "01\\01_6-mobile-nav.html",
+    "sha256": "0081a08974b089908e29c0834d5778c0c74c1640b3f04e6ce628e610944e6e1a"
+  },
+  {
+    "source": "template\\02-home-view.html",
+    "saved": "02\\02_6-home-view.html",
+    "sha256": "053c6e835a22e25582c19c88573f36b681de9c113e769aa2bf65d050a2842344"
+  },
+  {
+    "source": "template\\03-story.html",
+    "saved": "03\\03_6-story.html",
+    "sha256": "07fc307be6f215e018a73540a7f5e21709008930a63fe2939a91d1cff0ee1d92"
+  },
+  {
+    "source": "template\\04-about.html",
+    "saved": "04\\04_6-about.html",
+    "sha256": "808da5829274237b7cf93fb2720b24bf1e97056be2bbc1d85de16b12c5120c0f"
+  },
+  {
+    "source": "template\\05-craft.html",
+    "saved": "05\\05_6-craft.html",
+    "sha256": "9ce269ce61b8388bc2cea55f41ca36654c3d47e3b5e8d1565400d9fccde774a7"
+  },
+  {
+    "source": "template\\06-life.html",
+    "saved": "06\\06_6-life.html",
+    "sha256": "1e500a13a2d7533eaddaf81de18819fa9ceb1ccb4575cacfaf0911d954ebb0a5"
+  },
+  {
+    "source": "template\\07-home-products.html",
+    "saved": "07\\07_6-home-products.html",
+    "sha256": "eb0529443ccac231ac12b5c6fe7c60b5be80b484e2575be3ec7954966a5d2c61"
+  },
+  {
+    "source": "template\\08-product-view.html",
+    "saved": "08\\08_6-product-view.html",
+    "sha256": "80a1c076679bc51bea68c52574f423864bcf3d056f5399eae8f165c9b90ab06c"
+  },
+  {
+    "source": "template\\09-products.html",
+    "saved": "09\\09_6-products.html",
+    "sha256": "f1d0183d4ff4ae940edefa439207ae744d35516d552c96bbc87714c2d99b609a"
+  },
+  {
+    "source": "template\\10-features.html",
+    "saved": "10\\10_6-features.html",
+    "sha256": "ddf7c58754e57f10debaee300bcb443230ac995ae0f65b8b88e2d083430c6111"
+  },
+  {
+    "source": "template\\11-comparison.html",
+    "saved": "11\\11_6-comparison.html",
+    "sha256": "d38751090b2980b6035deddce7e641fa4993ee67fd7aa0cfaaee327286d8f54e"
+  },
+  {
+    "source": "template\\12-voices.html",
+    "saved": "12\\12_6-voices.html",
+    "sha256": "cf71d32efe1a99058728d29f3d54dd7c25156b83a555ced2eb54747aad0b6635"
+  },
+  {
+    "source": "template\\13-usage.html",
+    "saved": "13\\13_6-usage.html",
+    "sha256": "f398e1bfa7e41b19ad4358414c22b0777b0f546ef524eee8b4a3a15b49e81394"
+  },
+  {
+    "source": "template\\14-faq.html",
+    "saved": "14\\14_6-faq.html",
+    "sha256": "131573ed4293d5a0142c320659bbafdf0d6c99acc752d30c99e6de784f19e58b"
+  },
+  {
+    "source": "template\\15-channels.html",
+    "saved": "15\\15_6-channels.html",
+    "sha256": "8a7be2ef0bd0cfa3fe30627474f79d425b5328560ec8897c485ae844326762f4"
+  },
+  {
+    "source": "template\\16-footer.html",
+    "saved": "16\\16_6-footer.html",
+    "sha256": "a67b41c20e4da8fa0da4d0ffd40a0792136a595b3e2ff478d1e9b765318afdaf"
+  },
+  {
+    "source": "template\\a-smile.html",
+    "saved": "a\\a_4-smile.html",
+    "sha256": "e3d3ba26cd74f0ce8268c0b673cfa751d197b6b1e5af017ab8e0802c55dd0e1e"
+  },
+  {
+    "source": "template\\b-brand-banner.html",
+    "saved": "b\\b_4-brand-banner.html",
+    "sha256": "77e4ce52032a755b3fca97cea9234b56afd6aa056cd724ee4dd630ccc5dae3cb"
+  },
+  {
+    "source": "brush-effects.css",
+    "saved": "shared\\save-20261130-095834\\brush-effects.css",
+    "sha256": "5a56b2e2f58687adc47ea77693c5847f40cae4f67c0d429de17fe15e67c8f240"
+  },
+  {
+    "source": "brush-effects.js",
+    "saved": "shared\\save-20261130-095834\\brush-effects.js",
+    "sha256": "584e47a55523dc7543acb6ad2295abfe8fc8f11e0f9954c870c88cd1a5ad121d"
+  },
+  {
+    "source": "main.css",
+    "saved": "shared\\save-20261130-095834\\main.css",
+    "sha256": "b01a01521fb3ecc7b372435e0f58667f0e8b87fcb8a256dd602abd7fb0ca395c"
+  },
+  {
+    "source": "main.js",
+    "saved": "shared\\save-20261130-095834\\main.js",
+    "sha256": "a20186b008292b8455ede85e8ae281163d963636b7f07720875699ac2a81f004"
+  },
+  {
+    "source": "_test_index.html",
+    "saved": "shared\\save-20261130-095834\\_test_index.html",
+    "sha256": "680c15efcd3fc5a61a3039a1ffe22fd9a75f84139ffd984eed79d2af180a2374"
+  },
+  {
+    "source": "template\\components.js",
+    "saved": "shared\\save-20261130-095834\\template\\components.js",
+    "sha256": "7b68e8a1e57199b60fd545b7437647f56cb94e7c378995035caec72ab727b228"
+  },
+  {
+    "source": "template\\README.md",
+    "saved": "shared\\save-20261130-095834\\template\\README.md",
+    "sha256": "b40baee40dc3a9f4fe01d94970cda453af991bfb503022cc8fb3065897eca7cd"
+  },
+  {
+    "source": "assets\\images\\bristle-fit-comparison.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\bristle-fit-comparison.webp",
+    "sha256": "035026070a29edcf8464169043e27e7ce50966de6bb1342c5369465e3fe5d572"
+  },
+  {
+    "source": "assets\\images\\bristle-length.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\bristle-length.webp",
+    "sha256": "98be8566463bda45425bd6e0f4400b973b283e8f1bf582fe6283b6290779f254"
+  },
+  {
+    "source": "assets\\images\\bristle-tip-comparison.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\bristle-tip-comparison.webp",
+    "sha256": "adeebb06df0ee10b0b895291d2cd7406d72c604d69fb4088f1dd060eedcdef0e"
+  },
+  {
+    "source": "assets\\images\\brush-test-comparison.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\brush-test-comparison.webp",
+    "sha256": "4a6748c3df46d1293ba9a164bd0ef4e6f9d615bc6b01f80fdc94f87beb623693"
+  },
+  {
+    "source": "assets\\images\\brushing-step-1.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\brushing-step-1.webp",
+    "sha256": "7b84740755f7171d74439d31efdc8eabcd5e7274a8adb6950fb36250ee852bf1"
+  },
+  {
+    "source": "assets\\images\\brushing-step-2.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\brushing-step-2.webp",
+    "sha256": "0b7d30396a9ecb4079a8dc49fec189e0465ca3f74e0219a206f6bb1f8220cb1f"
+  },
+  {
+    "source": "assets\\images\\brushing-step-3.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\brushing-step-3.webp",
+    "sha256": "287b153f2070b5e9e701a343155804fbd0f932f1179ae8ea5ad96341da050fc1"
+  },
+  {
+    "source": "assets\\images\\brushing-step-4.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\brushing-step-4.webp",
+    "sha256": "e3e8c740d91a98ddbe23578dd3d4270e84d6880435b9d57c1edbacd8512a365c"
+  },
+  {
+    "source": "assets\\images\\child-brushing.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\child-brushing.webp",
+    "sha256": "27fa0464fad9db74d6ba6ad87f9d4a71ff08309499e4729f9bc00a7f355cab76"
+  },
+  {
+    "source": "assets\\images\\classic-package.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\classic-package.webp",
+    "sha256": "e3d3a5f87f96def9e5cfafc9e577dacc2fcadd32e3bfd19abddaacb0558ae82b"
+  },
+  {
+    "source": "assets\\images\\cleaning-areas.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\cleaning-areas.webp",
+    "sha256": "cc1a123b9020c83dc5947ece7c222d625a0e975bc2b89dae43c8bd7d7118bc8b"
+  },
+  {
+    "source": "assets\\images\\conical-bristle-comparison.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\conical-bristle-comparison.webp",
+    "sha256": "8b5b5fe6414c770959d5791add0da3a709b65e127a50c61f54e6b1989711df4c"
+  },
+  {
+    "source": "assets\\images\\factory-craft-1.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\factory-craft-1.webp",
+    "sha256": "b08c7430e579640deb086ae6bcc7cc5dbcb2cb6b2b9a8a697e38649cc707cec9"
+  },
+  {
+    "source": "assets\\images\\factory-craft-2.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\factory-craft-2.webp",
+    "sha256": "45abcb2bb68bea0fa183bd7add350ff6e491899c5ebf45bdc44ec790976a95d9"
+  },
+  {
+    "source": "assets\\images\\family-moment-1.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\family-moment-1.webp",
+    "sha256": "db48ee8eca4b4eac5e03c1ccb788dd9ae18f318087e22830efec0abcd47ae896"
+  },
+  {
+    "source": "assets\\images\\family-moment-2.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\family-moment-2.webp",
+    "sha256": "5e2b39b8d6210a852b734955c43d7f0c32bbdeada435bd048d0c1c01c95e2050"
+  },
+  {
+    "source": "assets\\images\\family-moment-3.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\family-moment-3.webp",
+    "sha256": "d2c859f087facac516fc28fe62071baf24a70a7a948c25d9b97fc327479f006e"
+  },
+  {
+    "source": "assets\\images\\family-moment-4.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\family-moment-4.webp",
+    "sha256": "6e85e0c8e88b3af81aeb690e67e7cf0cf9e90706f8991fc4ac93daba5ebb54dc"
+  },
+  {
+    "source": "assets\\images\\hero-toothbrush.png",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\hero-toothbrush.png",
+    "sha256": "2b7e284663c2dc20bc52079535134e5619b062265c9ec92b0aee1c1e8965ae48"
+  },
+  {
+    "source": "assets\\images\\product-scene.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\product-scene.webp",
+    "sha256": "70df940d42340f779bab92fc6ee2eba623ae3e246293fc20cf5477d457107014"
+  },
+  {
+    "source": "assets\\images\\social-icons.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\social-icons.webp",
+    "sha256": "63fcc619ebef4035eecf6b9e22c57eb1e3d92d1fcd220572b7679cbbe063cf32"
+  },
+  {
+    "source": "assets\\images\\soft-package.webp",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\soft-package.webp",
+    "sha256": "8eb0067f9f13fe27281fdf076953fa250e61c9c7a1ec82c550e65fe54ac931ca"
+  },
+  {
+    "source": "assets\\images\\toothbrush-detail.png",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\toothbrush-detail.png",
+    "sha256": "6f557eb8c0d5fd803a1fcb09558a88e63801afbf08ffaef8bfbcc5cb6f844471"
+  },
+  {
+    "source": "assets\\images\\design\\voice-one.png",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\design\\voice-one.png",
+    "sha256": "3edbf0730b10efe09d8196af87ffd08b183dc65a713517950060d4e91499eaca"
+  },
+  {
+    "source": "assets\\images\\design\\voice-two.png",
+    "saved": "shared\\save-20261130-095834\\assets\\images\\design\\voice-two.png",
+    "sha256": "3e78bdc6063cdde1aaf3fcd005c984c9140725be1cccb7acf17687827b1c034a"
+  },
+  {
+    "source": "assets\\image\\home\\bg_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\bg_1.png",
+    "sha256": "84ee5f715491d2b648db1de0865522315b9fb20dcf87305450cb9aa05777dfe5"
+  },
+  {
+    "source": "assets\\image\\home\\bg_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\bg_2.png",
+    "sha256": "36685bcb68d29b976af0020dfe056a866deacf0392200f9076b49617d0f90fef"
+  },
+  {
+    "source": "assets\\image\\home\\bg_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\bg_3.png",
+    "sha256": "83aa110aae05f26a3cacfa4ff6d6153bd79d5f76d1152fedaadb465bff9b3ad1"
+  },
+  {
+    "source": "assets\\image\\home\\bg_4.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\bg_4.png",
+    "sha256": "65ffd8f5e66a005e0c81c85d837decfa32c2697e97cf9afbbe115a00936c5e25"
+  },
+  {
+    "source": "assets\\image\\home\\feature1_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\feature1_1.png",
+    "sha256": "c7c962a887e2d97fe89bd79298f4fbfeb4c5cfe0c749015e4b9da3141f8bb3c4"
+  },
+  {
+    "source": "assets\\image\\home\\feature1_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\feature1_2.png",
+    "sha256": "eeedf4e16bb11f6beb90dfcab8d6d0b8d7e981f02daa50bbd78aa71249687bb9"
+  },
+  {
+    "source": "assets\\image\\home\\feature2_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\feature2_1.png",
+    "sha256": "fd9093087ffc118fc441c7bc1345965e4308cce5aab93124050ab5d071fb46cf"
+  },
+  {
+    "source": "assets\\image\\home\\feature2_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\feature2_2.png",
+    "sha256": "7eabb4d8ca2c25bb3fdd06f8d0da56c212bdca027ba9d6a13e5d31fcce5daa77"
+  },
+  {
+    "source": "assets\\image\\home\\feature2_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\feature2_3.png",
+    "sha256": "ffb61e404a13f76ee78636d391df517233a0fba6375ba0ef6fb900f76cad3c3a"
+  },
+  {
+    "source": "assets\\image\\home\\feature2_4.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\feature2_4.png",
+    "sha256": "12982b9c3b99b4f94e60608aea6adf399b4ff3c96cd4190723c005469473d1fd"
+  },
+  {
+    "source": "assets\\image\\home\\hero-bg.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\hero-bg.png",
+    "sha256": "cfa6a2c9caf207f45e3d8a18ff44ef041b5f075f333c1dc27dd36b7b20d3ab9c"
+  },
+  {
+    "source": "assets\\image\\home\\hero_deco.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\hero_deco.png",
+    "sha256": "aed91b95fd9cce62d962e79a842f3e616107ea1540e6566531b5cb08cf2a27ed"
+  },
+  {
+    "source": "assets\\image\\home\\icon-fb.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\icon-fb.png",
+    "sha256": "a02f9359aaf08e28a1e043e9249e389a74254409cdd25efcf6661a1b0814d091"
+  },
+  {
+    "source": "assets\\image\\home\\icon-ig.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\icon-ig.png",
+    "sha256": "629e60a4d67987eaa136f43a4431794b684eafaafd5e22ee3a18e0686fbcfeaf"
+  },
+  {
+    "source": "assets\\image\\home\\logo_9998.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\logo_9998.png",
+    "sha256": "f2eccdcf1b1078147a748c89ab5d8dfdbfabb7ac7142a3d17a39a3ed5d40cf9e"
+  },
+  {
+    "source": "assets\\image\\home\\logo_gray.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\logo_gray.png",
+    "sha256": "64b9b05d5049a9db88d5ca72d251bb0a6ea091024e27335f7012e5190ba0dc52"
+  },
+  {
+    "source": "assets\\image\\home\\logo_momo.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\logo_momo.png",
+    "sha256": "8da1de88a1c46a9099faadc2a2abdd91cc576b616359f7e9e4abcbd61a3268b0"
+  },
+  {
+    "source": "assets\\image\\home\\logo_POYA.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\logo_POYA.png",
+    "sha256": "71068c031b1707f28f2a7ba2bd17b47b133aa877b63a01101ca264cfaa4cf28b"
+  },
+  {
+    "source": "assets\\image\\home\\logo_white.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\logo_white.png",
+    "sha256": "75acc457d3824d83f5baf28bdee94dae07a1a656ac75a5998b8f952f7da634c0"
+  },
+  {
+    "source": "assets\\image\\home\\product_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\product_1.png",
+    "sha256": "11064595d2d3ffc8e8fd44e4f20e5e65e1ed2b16e8ebab7ea265add79effc52a"
+  },
+  {
+    "source": "assets\\image\\home\\product_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\product_2.png",
+    "sha256": "40c396e2145500520b16f9a8f70965d68ff275ab41a2e0eaf5fdcc21a160bce5"
+  },
+  {
+    "source": "assets\\image\\home\\product_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\product_3.png",
+    "sha256": "bd14f8dbdae0009d4a7a5ba227cc637705645808d07b0cbedc5d195cf85ab233"
+  },
+  {
+    "source": "assets\\image\\home\\text.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\text.png",
+    "sha256": "9bb2ea914361bde82ed0553ceaeeb083d8eef5117fcc8a703d4b84d995b018ff"
+  },
+  {
+    "source": "assets\\image\\home\\toothbrush_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\toothbrush_1.png",
+    "sha256": "13fed3a376671512c84c7012bb426ffbe597a01a96f694b68340672fb3a7bda8"
+  },
+  {
+    "source": "assets\\image\\home\\toothbrush_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\home\\toothbrush_2.png",
+    "sha256": "6ff7a3c102f206f25801cd41f9d4cf72d5b003b3dfdfa895d7704983eb32e407"
+  },
+  {
+    "source": "assets\\image\\product\\bg_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\bg_1.png",
+    "sha256": "8a2b36202c3103d5e0b9fa3b4a44fe0de3c01c1298f6afb391091c6339cd7d2f"
+  },
+  {
+    "source": "assets\\image\\product\\bg_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\bg_2.png",
+    "sha256": "75b47c48dcfdb5fcfce9ca076436a3aa809ce5a0177be41c8219769c3ca741f7"
+  },
+  {
+    "source": "assets\\image\\product\\bg_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\bg_3.png",
+    "sha256": "5d62901f2a1bf853aa3de2c5f8e806dcd6ab81fb4368b81adab563c9e1ab93f7"
+  },
+  {
+    "source": "assets\\image\\product\\feature1_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature1_1.png",
+    "sha256": "b3fab2c7ebcf24d93b35e627d73b2d7fdcb9410bef7952ffdc4f832bfc3a2be7"
+  },
+  {
+    "source": "assets\\image\\product\\feature1_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature1_2.png",
+    "sha256": "e0626c38a7d4862455fb582a002f604f212cefb6d4e57226caae90419b2b2512"
+  },
+  {
+    "source": "assets\\image\\product\\feature2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature2.png",
+    "sha256": "db5c5e7e388b311cd97b7b22b04dc82e6c384f71ad2992848b00a60bb6df4b06"
+  },
+  {
+    "source": "assets\\image\\product\\feature3_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature3_1.png",
+    "sha256": "3b398b1839a620461aec3c9d3897f5332bef7a9b62ae4a415f13b87edef40154"
+  },
+  {
+    "source": "assets\\image\\product\\feature3_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature3_2.png",
+    "sha256": "08f051c7391e2b235894e9d403ec13d409bb75e74ed02f09a3b224f10ed66658"
+  },
+  {
+    "source": "assets\\image\\product\\feature3_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature3_3.png",
+    "sha256": "617c5d4b91fdbaf5bf1da9e1db9710914d3a7542d1dba114f1e6827e4751c8cb"
+  },
+  {
+    "source": "assets\\image\\product\\feature3_4.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature3_4.png",
+    "sha256": "47d8a5fe4ccd31e50ac8f83d1342d2abe480bb92fa4de48cecb9bbecc6f769ac"
+  },
+  {
+    "source": "assets\\image\\product\\feature4_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature4_1.png",
+    "sha256": "4ab83ce77cd8d69f6b59a02b165b022d6b23e4a6ffdab6707399f89072e67a7e"
+  },
+  {
+    "source": "assets\\image\\product\\feature4_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature4_2.png",
+    "sha256": "d1f3084317b111a7f516503d45cd7a0f517b240f820f1819b642952a35c9eed7"
+  },
+  {
+    "source": "assets\\image\\product\\feature4_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature4_3.png",
+    "sha256": "ae75f3c681b908ad13f81de2249333003c001efbd0d8f1fbd13473db6e2894e8"
+  },
+  {
+    "source": "assets\\image\\product\\feature5_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature5_3.png",
+    "sha256": "c4fcea60623c2fdc678e3158383bb7623ed237889a248e27ba2f41b3b7145983"
+  },
+  {
+    "source": "assets\\image\\product\\feature6_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature6_1.png",
+    "sha256": "faea9b1dfcf7a9cced8bc82bb6de026065281b70db5f52898ccf9996d117b5cc"
+  },
+  {
+    "source": "assets\\image\\product\\feature6_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature6_2.png",
+    "sha256": "949575d0bf9fb8b89084945644b4bca5a69661d80b31e0807ac9208248dbb7b6"
+  },
+  {
+    "source": "assets\\image\\product\\feature6_3.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature6_3.png",
+    "sha256": "ce8e8097b9d86a73abdd649804642d0ae777adce39a5191494478ea50eadda34"
+  },
+  {
+    "source": "assets\\image\\product\\feature6_4.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\feature6_4.png",
+    "sha256": "bc74cd7725c028de24edf39d86bbb92216eb2516596e144925dcd6015388ffe2"
+  },
+  {
+    "source": "assets\\image\\product\\LOGO_9998.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\LOGO_9998.png",
+    "sha256": "f03c797a94e5238bf2d7cea743666f6108c04932b742cba6f8b13c9c2283c5c1"
+  },
+  {
+    "source": "assets\\image\\product\\LOGO_MOMO.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\LOGO_MOMO.png",
+    "sha256": "1c634ad1d6323022aa400f0e367d513ac7e558f7f8af91a32dadda362ec23942"
+  },
+  {
+    "source": "assets\\image\\product\\LOGO_POYA.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\LOGO_POYA.png",
+    "sha256": "c911cab7117a4fc9dee1e72c80bb723b61151154852cc0a61a61ec8ca3eb4266"
+  },
+  {
+    "source": "assets\\image\\product\\product_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\product_1.png",
+    "sha256": "578d989d57d7966449bd4a09e4614ba15c3b0651ee558869a12d1768d7f53a7c"
+  },
+  {
+    "source": "assets\\image\\product\\product_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\product_2.png",
+    "sha256": "8d5a2241425d5549f106998a982842e6a93dc3d86a337bec30336800919ae312"
+  },
+  {
+    "source": "assets\\image\\product\\QA_deco.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\QA_deco.png",
+    "sha256": "87e19f8d8dcce777a3bc6e9c062c69494d2c414cd679b44b51e0f3c85fe3423f"
+  },
+  {
+    "source": "assets\\image\\product\\section-bg_1.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\section-bg_1.png",
+    "sha256": "7abd94e5ad3f6b3f6071d1c3e1c7850a21e52b85bc25f2bfee61ac36ecb82e78"
+  },
+  {
+    "source": "assets\\image\\product\\section-bg_2.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\section-bg_2.png",
+    "sha256": "cf708f32e5ce5785e06006921ea9c30f7cf9b1d52033b005f885ece816f44347"
+  },
+  {
+    "source": "assets\\image\\product\\text.png",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\text.png",
+    "sha256": "a7ec186ba8a85b202e87a1f973d13a7fae30c1154ad59f6e9fbf6dd660c5e3bf"
+  },
+  {
+    "source": "assets\\image\\product\\video.mp4",
+    "saved": "shared\\save-20261130-095834\\assets\\image\\product\\video.mp4",
+    "sha256": "e0343c0a0c84a5c71f232319558510344ef34fd9772fcaf3a0006589705a99c8"
+  }
+]

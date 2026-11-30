@@ -1,0 +1,27 @@
+[
+  {
+    "width": 393,
+    "result": "passed"
+  },
+  {
+    "width": 768,
+    "result": "passed"
+  },
+  {
+    "width": 1024,
+    "result": "passed"
+  },
+  {
+    "width": 1440,
+    "result": "passed"
+  },
+  {
+    "static_content_without_JS": "passed"
+  },
+  {
+    "opening": "passed"
+  },
+  {
+    "contentBrush": "passed"
+  }
+]
