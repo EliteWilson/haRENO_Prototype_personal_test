@@ -1,0 +1,311 @@
+<template>
+  <section class="home-products-section">
+    <div class="content home-products-inner">
+      <div class="home-products-info">
+        <div class="home-shops">
+          <a
+            href="https://shopee.tw/product/161245235/52418297287/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="shopee-tile">Shopee</span>
+          </a>
+          <a
+            href="https://www.momoshop.com.tw/search/HaRENO?searchType=1&amp;brand=HaRENO&amp;brandNo=20261006141048521&amp;isBrandPage=1&amp;serviceCode=MT04&amp;_isFuzzy=0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="assets/image/home/logo_momo.png"
+              alt="momo"
+              width="85"
+              height="85"
+              decoding="async"
+            />
+          </a>
+          <span>
+            <img
+              src="assets/image/home/logo_POYA.png"
+              alt="POYA 寶雅"
+              width="85"
+              height="85"
+              decoding="async"
+            />
+          </span>
+          <span>
+            <img
+              src="assets/image/home/logo_9998.png"
+              alt="日本好買"
+              width="85"
+              height="85"
+              decoding="async"
+            />
+          </span>
+        </div>
+        <div class="home-products-copy">
+          <h2>金字塔潔淨牙刷</h2>
+          <a class="product-cta" href="#products" data-go="products">
+            了解商品
+            <span class="product-cta-arrow" aria-hidden="true">
+              <svg
+                class="product-cta-arrow-icon"
+                viewBox="0 0 30 25"
+                focusable="false"
+              >
+                <path d="M3 15H27M20 8c0 4 3 6 7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class="home-products-list">
+        <figure class="home-product soft">
+          <div class="home-product-visual">
+            <img
+              src="assets/image/home/product_1.png"
+              alt="柔軟款"
+              width="237"
+              height="595"
+            />
+          </div>
+          <figcaption>柔軟款</figcaption>
+        </figure>
+        <figure class="home-product classic">
+          <div class="home-product-visual">
+            <img
+              src="assets/image/home/product_2.png"
+              alt="經典款"
+              width="240"
+              height="595"
+            />
+          </div>
+          <figcaption>經典款</figcaption>
+        </figure>
+        <figure class="home-product child">
+          <div class="home-product-visual">
+            <img
+              src="assets/image/home/product_3.png"
+              alt="兒童款"
+              width="63"
+              height="527"
+            />
+            <span class="coming-soon">
+              coming
+              <br />
+              soon
+            </span>
+          </div>
+          <figcaption>兒童款</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+  :where([data-template="07"]) .home-products-section {
+    background: var(--pale);
+    padding: 100px 0 105px;
+  }
+  :where([data-template="07"]) .home-products-info {
+    min-width: 0;
+  }
+  :where([data-template="07"]) .home-shops {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  :where([data-template="07"]) .home-shops > * {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 1;
+  }
+  :where([data-template="07"]) .home-shops img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  :where([data-template="07"]) .shopee-tile {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: white;
+    background: #ff5722;
+    font-size: clamp(14px, 4vw, 25px);
+  }
+  :where([data-template="07"]) .home-products-copy {
+    text-align: center;
+  }
+  :where([data-template="07"]) .home-products-copy h2 {
+    color: var(--blue);
+    font-size: clamp(25px, 6.5vw, 38px);
+    letter-spacing: 0.05em;
+  }
+  :where([data-template="07"]) .product-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 7px 20px;
+    background: #ffd54b;
+    border-radius: 100px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  :where([data-template="07"]) .home-products-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 18px;
+    margin-top: 72px;
+  }
+  :where([data-template="07"]) .product-cta-arrow {
+    display: block;
+    flex: 0 0 1.25em;
+    width: 1.25em;
+    aspect-ratio: 30 / 25;
+    overflow: hidden;
+  }
+  :where([data-template="07"]) .product-cta-arrow-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: home-cta-arrow-spring 2.4s ease infinite;
+  }
+  @keyframes home-cta-arrow-spring {
+    0%,
+    32% {
+      transform: translateX(0);
+      animation-timing-function: ease-in-out;
+    }
+    42% {
+      transform: translateX(-4px);
+      animation-timing-function: ease-in;
+    }
+    60% {
+      transform: translateX(120%);
+      opacity: 1;
+    }
+    60.01% {
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+    62% {
+      transform: translateX(-120%);
+      opacity: 1;
+      animation-timing-function: ease-out;
+    }
+    81% {
+      transform: translateX(3px);
+    }
+    89% {
+      transform: translateX(-1px);
+    }
+    96%,
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-template="07"]) .product-cta-arrow-icon {
+      animation: none;
+    }
+  }
+  :where([data-template="07"]) .home-product-visual {
+    position: relative;
+    height: clamp(190px, 54vw, 350px);
+  }
+  :where([data-template="07"]) .home-product-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  :where([data-template="07"]) .child .home-product-visual img {
+    opacity: 0.25;
+    padding-bottom: 0;
+    height: 90%;
+    position: absolute;
+    bottom: 0;
+  }
+  :where([data-template="07"]) .coming-soon {
+    position: absolute;
+    inset: 48% -10% auto;
+    text-align: center;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: clamp(20px, 5vw, 36px);
+    line-height: 1.15;
+  }
+  :where([data-template="07"]) figcaption {
+    color: white;
+    text-align: center;
+    font-weight: 700;
+    padding: 8px 3px 24px;
+    margin-top: clamp(0.75rem, 0.5588rem + 0.7843vw, 1.5rem);
+    font-size: clamp(16px, 4vw, 26px);
+    background: #66b24c;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  :where([data-template="07"]) .classic figcaption {
+    background: #ff5400;
+  }
+  :where([data-template="07"]) .child figcaption {
+    background: #b9b8a5;
+  }
+  @media (min-width: 768px) {
+    :where([data-template="07"]) .home-products-section {
+      padding: 9vw 0;
+    }
+    :where([data-template="07"]) .home-products-inner {
+      display: grid;
+      grid-template-columns: 27% 67%;
+      gap: 6%;
+      align-items: center;
+    }
+    :where([data-template="07"]) .home-shops {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: clamp(100px, 10.4vw, 200px);
+      gap: clamp(10px, 1.4vw, 28px);
+      margin: 0 auto clamp(24px, 2.1vw, 40px);
+    }
+    :where([data-template="07"]) .shopee-tile {
+      font-size: clamp(12px, 1.04vw, 20px);
+    }
+    :where([data-template="07"]) .home-products-copy {
+      text-align: center;
+    }
+    :where([data-template="07"]) .home-products-copy h2 {
+      font-size: clamp(23px, 2.1vw, 40px);
+      white-space: nowrap;
+    }
+    :where([data-template="07"]) .product-cta {
+      font-size: clamp(18px, 1.7vw, 32px);
+      padding: 0.35em 1em;
+    }
+    :where([data-template="07"]) .home-products-list {
+      margin: 0;
+      gap: 10%;
+    }
+    :where([data-template="07"]) .home-product-visual {
+      height: 31vw;
+      max-height: 595px;
+    }
+    :where([data-template="07"]) figcaption {
+      padding-bottom: 3vw;
+      font-size: 1.7vw;
+    }
+    :where([data-template="07"]) .coming-soon {
+      font-size: 2.2vw;
+    }
+  }
+</style>

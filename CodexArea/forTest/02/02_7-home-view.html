@@ -1,0 +1,11 @@
+<template>
+  <main id="homeView" class="page-view">
+    <slot></slot>
+  </main>
+</template>
+
+<style>
+body[data-page="product"] :where([data-template="02"]) #homeView {
+  display: none;
+}
+</style>

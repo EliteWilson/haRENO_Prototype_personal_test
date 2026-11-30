@@ -325,7 +325,7 @@
     color: var(--blue);
     font-size: 27px;
     margin-top: 8px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }
   :where([data-template="10"]) .feature-title-band h2::before,
   :where([data-template="10"]) .feature-title-band h2::after {
@@ -406,7 +406,7 @@
     line-height: 1.75;
     margin-top: 15px;
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.05em;
   }
   :where([data-template="10"]) .feature-media {
     margin-top: 28px;
@@ -428,7 +428,7 @@
   }
   :where([data-template="10"]) .fit-pair figcaption {
     position: absolute;
-    top: 1%;
+    top: 3%;
     left: 0;
     width: 100%;
     height: 10%;
@@ -603,7 +603,7 @@
       font-size: clamp(11px, 1.03vw, 19px);
     }
     :where([data-template="10"]) .areas-diagram figcaption {
-      font-size: clamp(10px, 1vw, 18px);
+      font-size: clamp(12.5px, 1.25vw, 22.5px);
     }
     :where([data-template="10"]) .conical-pair figcaption {
       font-size: clamp(14px, 1.15vw, 22px);
@@ -767,9 +767,17 @@
   function pinned() {
     const { top, travel } = geometry();
     const rect = pin.getBoundingClientRect();
-    const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
-    return enabled() && scrollY >= top - 2 && scrollY <= top + travel + 2
-      && rect.top >= header - 2 && rect.top <= header + 2 && rect.bottom <= innerHeight + 2;
+    const header = document
+      .querySelector(".site-header")
+      .getBoundingClientRect().bottom;
+    return (
+      enabled() &&
+      scrollY >= top - 2 &&
+      scrollY <= top + travel + 2 &&
+      rect.top >= header - 2 &&
+      rect.top <= header + 2 &&
+      rect.bottom <= innerHeight + 2
+    );
   }
   buttons.forEach((button, index) =>
     button.addEventListener("click", () => go(index)),
