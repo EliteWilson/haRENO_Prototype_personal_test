@@ -284,7 +284,7 @@
   }
   :where([data-template="10"]) .feature-pin {
     position: sticky;
-    touch-action: pinch-zoom;
+    touch-action: pan-y pinch-zoom;
     top: var(--header-height);
     height: calc(100svh - var(--header-height));
     min-height: 470px;
@@ -339,11 +339,15 @@
     min-height: 0;
     overflow: hidden;
     cursor: grab;
-    touch-action: pinch-zoom;
+    touch-action: pan-y pinch-zoom;
     user-select: none;
   }
   :where([data-template="10"]) .feature-viewport.dragging {
     cursor: grabbing;
+  }
+  :where([data-template="10"]) .feature-pin.touch-locked,
+  :where([data-template="10"]) .feature-pin.touch-locked .feature-viewport {
+    touch-action: pinch-zoom;
   }
   :where([data-template="10"]) .feature-track {
     display: flex;
@@ -684,7 +688,11 @@
   }
   function render() {
     frame = 0;
-    if (document.body.dataset.page !== "product") return;
+    if (document.body.dataset.page !== "product") {
+      pin.classList.remove("touch-locked");
+      return;
+    }
+    pin.classList.toggle("touch-locked", pinned());
     fitConicalMedia();
     const { top, travel } = geometry();
     const position = clamp((scrollY - top) / travel) * (panels.length - 1);
@@ -758,7 +766,10 @@
   }
   function pinned() {
     const { top, travel } = geometry();
-    return enabled() && scrollY >= top - 2 && scrollY <= top + travel + 2;
+    const rect = pin.getBoundingClientRect();
+    const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
+    return enabled() && scrollY >= top - 2 && scrollY <= top + travel + 2
+      && rect.top >= header - 2 && rect.top <= header + 2 && rect.bottom <= innerHeight + 2;
   }
   buttons.forEach((button, index) =>
     button.addEventListener("click", () => go(index)),
@@ -826,11 +837,12 @@
     if (
       event.button !== 0 ||
       !event.isPrimary ||
-      !enabled() ||
+      !pinned() ||
       event.target.closest("button,a")
     )
       return;
     stopSnap();
+    const { top, travel } = geometry();
     drag = {
       id: event.pointerId,
       x: event.clientX,
@@ -838,6 +850,7 @@
       dx: 0,
       dy: 0,
       index: currentIndex(),
+      position: clamp((scrollY - top) / travel) * (panels.length - 1),
       axis: null,
       touch: event.pointerType !== "mouse",
     };
@@ -863,7 +876,7 @@
         ? -drag.dx / viewport.clientWidth
         : -drag.dy / viewport.clientHeight;
     const position = clamp(
-      (drag.index + Math.max(-1, Math.min(1, displacement))) /
+      (drag.position + Math.max(-1, Math.min(1, displacement))) /
         (panels.length - 1),
     );
     window.scrollTo({ top: top + position * travel, behavior: "instant" });
@@ -896,9 +909,6 @@
   pin.addEventListener("pointerup", endDrag);
   pin.addEventListener("pointercancel", endDrag);
   window.addEventListener("pointerup", endDrag);
-  window.addEventListener("scrollend", () => {
-    if (!drag && !snapFrame && pinned()) go(currentIndex());
-  });
   window.addEventListener("ha:route", () => {
     stopSnap();
     drag = null;
