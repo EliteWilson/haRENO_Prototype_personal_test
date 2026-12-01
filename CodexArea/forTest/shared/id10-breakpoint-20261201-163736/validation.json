@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "page": "CodexArea/Dev/_test_index.html",
+      "width": 766,
+      "state": {
+        "desktop": false,
+        "mobile": true,
+        "mobileDisplay": "block",
+        "desktopDisplay": "none"
+      },
+      "position": 2.0004
+    },
+    {
+      "page": "CodexArea/Dev/_test_index.html",
+      "width": 767,
+      "state": {
+        "desktop": false,
+        "mobile": true,
+        "mobileDisplay": "block",
+        "desktopDisplay": "none"
+      },
+      "position": 2.0002
+    },
+    {
+      "page": "CodexArea/Dev/_test_index.html",
+      "width": 768,
+      "state": {
+        "desktop": true,
+        "mobile": false,
+        "mobileDisplay": "none",
+        "desktopDisplay": "block"
+      },
+      "position": -767.752
+    },
+    {
+      "page": "Demo/Beta_v7/index.html",
+      "width": 766,
+      "state": {
+        "desktop": false,
+        "mobile": true,
+        "mobileDisplay": "block",
+        "desktopDisplay": "none"
+      },
+      "position": 2.0004
+    },
+    {
+      "page": "Demo/Beta_v7/index.html",
+      "width": 767,
+      "state": {
+        "desktop": false,
+        "mobile": true,
+        "mobileDisplay": "block",
+        "desktopDisplay": "none"
+      },
+      "position": 2.0002
+    },
+    {
+      "page": "Demo/Beta_v7/index.html",
+      "width": 768,
+      "state": {
+        "desktop": true,
+        "mobile": false,
+        "mobileDisplay": "none",
+        "desktopDisplay": "block"
+      },
+      "position": -767.752
+    }
+  ],
+  "errors": []
+}

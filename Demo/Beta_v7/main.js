@@ -1456,6 +1456,7 @@ const root = document.getElementById('10');
 const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
 (() => {
 
+  const desktopLayout = matchMedia("(min-width: 768px)");
   const section = root.querySelector("#features-desktop");
   const pin = root.querySelector(".feature-pin");
   const viewport = root.querySelector(".feature-viewport");
@@ -1466,7 +1467,7 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const conicalMedia = root.querySelector(".conical-media");
   let conicalFitKey = "";
   function fitConicalMedia() {
-    if (innerWidth < 768) {
+    if (!desktopLayout.matches) {
       conicalMedia.style.width = "";
       conicalFitKey = "";
       return;
@@ -1508,7 +1509,7 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   }
   function render() {
     frame = 0;
-    if (innerWidth < 768 || document.body.dataset.page !== "product") {
+    if (!desktopLayout.matches || document.body.dataset.page !== "product") {
       pin.classList.remove("touch-locked");
       return;
     }
@@ -1580,7 +1581,7 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   }
   function enabled() {
     return (
-      innerWidth >= 768 &&
+      desktopLayout.matches &&
       document.body.dataset.page === "product" &&
       !document.body.classList.contains("menu-open")
     );
@@ -1765,7 +1766,7 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const panels = [...mobile.querySelectorAll('.m-panel')];
   const buttons = [...mobile.querySelectorAll('[data-mobile-slide]')];
   const pagination = mobile.querySelector('.m-pagination');
-  const preference = matchMedia('(max-width:767px)');
+  const preference = matchMedia('not all and (min-width: 768px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
   const smooth = v => { v=clamp(v); return v*v*(3-2*v); };

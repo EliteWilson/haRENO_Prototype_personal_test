@@ -2106,7 +2106,7 @@ body.js-enabled[data-page="home"] :where([data-template="08"]) #productView {
 
 /* Approved mobile feature layout; desktop rules above remain unchanged. */
 :where([data-template="10"]) .m-feature-scroll { display: none; }
-@media (max-width: 767px) {
+@media not all and (min-width: 768px) {
   :where([data-template="10"]) .desktop-features { display: none; }
   .site-header {
     transform: translate3d(0, calc(-100% * var(--feature-nav-hide, 0)), 0);
