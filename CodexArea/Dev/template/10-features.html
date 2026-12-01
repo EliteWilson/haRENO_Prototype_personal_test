@@ -1298,7 +1298,7 @@
   const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
   const smooth = v => { v=clamp(v); return v*v*(3-2*v); };
   let frame=0, lastY=scrollY, up=0, down=0, hideRequested=false;
-  let introShown=false, introTimer=0, active=-1, drag=null, navigationFrame=0;
+  let introShown=false, active=-1, drag=null, navigationFrame=0;
   let wheelUsed=false, wheelDirection=0, wheelDistance=0, wheelTimer=0;
   let displayedNavHide=0, previousNavFrame=null;
   function geometry() {
@@ -1336,7 +1336,7 @@
   }
   function render(now) {
     frame=0;
-    if(!preference.matches || document.body.dataset.page!=='product') { showHeader();pin.classList.remove('m-touch-locked'); clearTimeout(introTimer);introTimer=0;return; }
+    if(!preference.matches || document.body.dataset.page!=='product') { showHeader();pin.classList.remove('m-touch-locked');return; }
     const g=geometry();
     const distance=scrollY-g.start;
     const inside=distance>=-1 && distance<=g.travel+g.headerHeight+1;
@@ -1376,14 +1376,11 @@
       buttons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
       mobile.querySelector('.m-live').textContent=index===0?'刷頭前導，第1張，共4張':`亮點0${index}，第${index+1}張，共4張`;
     }
-    if(inside && position<.15 && !introShown && !introTimer){
-      introTimer=setTimeout(()=>{
-        introTimer=0;
-        const now=geometry();
-        if(scrollY>=now.start-2 && scrollY<now.start+now.hold+now.step*.15){
-          introShown=true;mobile.querySelector('.m-intro-art').classList.add('revealed');
-        }
-      },reduced.matches?0:160);
+    if(position<.15 && !introShown){
+      const brush=mobile.querySelector('.m-intro-brush').getBoundingClientRect();
+      if(brush.top<innerHeight && brush.bottom>Math.max(0,header.getBoundingClientRect().bottom)){
+        introShown=true;mobile.querySelector('.m-intro-art').classList.add('revealed');
+      }
     }
     pin.classList.toggle('m-touch-locked',fullyPinned());
     fitMedia();

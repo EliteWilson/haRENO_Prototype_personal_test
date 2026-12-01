@@ -89,12 +89,6 @@ body.at-intro :where([data-template="01"]) .mobile-nav.open { top: 70px; }
     width: 100%; min-height: 100%; padding: 12px var(--menu-gutter) max(26px, env(safe-area-inset-bottom));
     display: flex; flex-direction: column; position: relative; isolation: isolate;
   }
-:where([data-template="01"]) .menu-surface::before,
-:where([data-template="01"]) .menu-surface::after {
-    content: ""; position: absolute; border: 1px solid rgba(5,110,186,.27); border-radius: 50%;
-    width: 360px; aspect-ratio: 1; right: -190px; top: 80px; pointer-events: none;
-  }
-:where([data-template="01"]) .menu-surface::after { width: 500px; right: -260px; top: 10px; }
 :where([data-template="01"]) .menu-intro,
 :where([data-template="01"]) .menu-feature { position: relative; z-index: 1; display: flex; flex-direction: column; }
 :where([data-template="01"]) .menu-intro { gap: 5px; margin-bottom: 17px; }
@@ -258,11 +252,6 @@ body.menu-locked { overflow: hidden; }
     width: 100%; min-height: 100%; padding: 12px var(--menu-gutter) max(26px, env(safe-area-inset-bottom));
     display: flex; flex-direction: column; position: relative; isolation: isolate;
   }
-  .menu-surface::before, .menu-surface::after {
-    content: ""; position: absolute; border: 1px solid rgba(5,110,186,.27); border-radius: 50%;
-    width: 360px; aspect-ratio: 1; right: -190px; top: 80px; pointer-events: none;
-  }
-  .menu-surface::after { width: 500px; right: -260px; top: 10px; }
   .menu-intro, .menu-feature { position: relative; z-index: 1; display: flex; flex-direction: column; }
   .menu-intro { gap: 5px; margin-bottom: 17px; }
   .menu-intro strong { display: block; font-size: clamp(16px, 5vw, 24px); line-height: 1.4; letter-spacing: -.035em; }
