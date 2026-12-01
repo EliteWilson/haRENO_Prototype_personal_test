@@ -1,0 +1,183 @@
+.m-feature-scroll { display: none; }
+.demo-footer { padding: 24px 16px; text-align: center; font-size: 12px; line-height: 1.9; background: #ffe18b; }
+.demo-footer a { text-decoration: underline; }
+@media (max-width: 767px) {
+  .desktop-feature-demo { display: none; }
+  .site-header {
+    transform: translate3d(0, calc(-100% * var(--demo-nav-hide, 0)), 0);
+    will-change: transform;
+  }
+  body.demo-nav-hidden .site-header { pointer-events: none; }
+  :where([data-template="10"]) .m-feature-scroll {
+    display: block;
+    position: relative;
+    height: 450svh;
+    background: #fffbeb;
+    overflow-anchor: none;
+  }
+  :where([data-template="10"]) .m-feature-pin {
+    --nav-space: var(--header-height);
+    --roof-height: 190px;
+    --roof-shoulder: 40%;
+    --roof-label-top: 24px;
+    --roof-title-opacity: 1;
+    position: sticky;
+    top: var(--nav-space);
+    height: calc(100svh - var(--nav-space));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fffbeb;
+    isolation: isolate;
+  }
+  :where([data-template="10"]) .m-feature-pin[data-group="1"] { background: #f7fbfd; }
+  :where([data-template="10"]) .m-feature-pin[data-group="2"] { background: #fff8ed; }
+  :where([data-template="10"]) .m-roof {
+    height: var(--roof-height);
+    padding: var(--roof-label-top) 0 0;
+    background: #ffe18b;
+    clip-path: polygon(0 0, 100% 0, 100% var(--roof-shoulder), 50% 100%, 0 var(--roof-shoulder));
+    overflow: hidden;
+    z-index: 3;
+  }
+  :where([data-template="10"]) .m-roof h2 {
+    opacity: var(--roof-title-opacity);
+    transform: translateY(calc(14px * (1 - var(--roof-title-opacity))));
+  }
+  :where([data-template="10"]) .m-roof p {
+    transform: translateY(calc(35% * (1 - var(--roof-title-opacity))));
+  }
+  :where([data-template="10"]) .m-viewport {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    user-select: none;
+  }
+  :where([data-template="10"]) .m-feature-pin.m-touch-locked,
+  :where([data-template="10"]) .m-feature-pin.m-touch-locked .m-viewport { touch-action: pinch-zoom; }
+  :where([data-template="10"]) .m-viewport.dragging { cursor: grabbing; }
+  :where([data-template="10"]) .m-track {
+    display: flex;
+    height: 100%;
+    will-change: transform;
+  }
+  :where([data-template="10"]) .m-panel { flex: 0 0 100%; min-width: 0; height: 100%; }
+  :where([data-template="10"]) .m-intro-panel { display: grid; align-items: center; overflow: hidden; }
+  :where([data-template="10"]) .m-intro-art {
+    position: relative;
+    width: 100%;
+    height: min(70vw, 330px);
+    transform: translateY(-10svh);
+    overflow: visible;
+  }
+  :where([data-template="10"]) .m-intro-brush {
+    position: absolute;
+    top: calc(50% - 11vw);
+    right: 26.25%;
+    width: 380%;
+    max-width: none;
+    height: auto;
+    transform: scaleX(-1);
+    z-index: 2;
+    pointer-events: none;
+  }
+  :where([data-template="10"]) .m-intro-chevron {
+    position: absolute;
+    top: calc(50% - 18vw);
+    left: 28%;
+    width: 44%;
+    height: auto;
+    opacity: 0;
+    transform: translateY(20vw);
+    transition: transform 650ms cubic-bezier(.22, 1, .36, 1), opacity 200ms;
+    z-index: 1;
+    pointer-events: none;
+  }
+  :where([data-template="10"]) .m-intro-art.revealed .m-intro-chevron { opacity: 1; transform: translateY(0); }
+  :where([data-template="10"]) .m-card {
+    --spacing-height: calc(100dvh - var(--nav-space, var(--header-height)));
+    height: 100%;
+    padding: clamp(28px, 10vw, 46px) 7.5% 8px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, calc(20px + (var(--spacing-height) - 680px) * .10), 48px);
+  }
+  :where([data-template="10"]) .m-copy {
+    flex: 0 0 auto;
+    padding: 0 0 clamp(10px, calc(10px + (var(--spacing-height) - 680px) * .06), 24px);
+    gap: clamp(12px, 4.6vw, 20px);
+    min-height: 0;
+  }
+  :where([data-template="10"]) .m-copy .feature-number {
+    font-size: clamp(72px, 25vw, 118px);
+  }
+  :where([data-template="10"]) .m-copy > div { min-width: 0; flex: 1; }
+  :where([data-template="10"]) .m-copy h3 {
+    font-size: clamp(20px, 5.6vw, 26px);
+    padding-left: 12px;
+  }
+  :where([data-template="10"]) .m-copy p {
+    font-size: clamp(11px, 3.2vw, 15px);
+    margin-top: 12px;
+  }
+  :where([data-template="10"]) .m-media {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    place-items: start center;
+  }
+  :where([data-template="10"]) .m-stack {
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    gap: clamp(12px, calc(12px + (var(--spacing-height) - 680px) * .08), 32px);
+  }
+  :where([data-template="10"]) .m-stack img { width: 100%; height: auto; pointer-events: none; }
+  :where([data-template="10"]) .m-stack .fit-pair { gap: 10px; }
+  :where([data-template="10"]) .m-stack .child-photo figcaption::before,
+  :where([data-template="10"]) .m-stack .child-photo figcaption::after {
+    content: "";
+    position: absolute;
+    top: 65%;
+    width: 2em;
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+  }
+  :where([data-template="10"]) .m-stack .child-photo figcaption::before {
+    left: -1.65em;
+    transform: rotate(55deg);
+  }
+  :where([data-template="10"]) .m-stack .child-photo figcaption::after {
+    right: -1.65em;
+    transform: rotate(-55deg);
+  }
+  :where([data-template="10"]) .m-stack .areas-diagram { gap: 8px; }
+  :where([data-template="10"]) .m-stack .conical-pair { gap: 10%; padding-inline: 9%; }
+  :where([data-template="10"]) .m-pagination {
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+    z-index: 4;
+  }
+  :where([data-template="10"]) .m-pagination[hidden] { display: none; }
+  :where([data-template="10"]) .m-pagination button {
+    position: relative;
+    width: 24px;
+    height: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: #c8cbc6;
+  }
+  :where([data-template="10"]) .m-pagination button::before { content: ""; position: absolute; inset: -12px -2px; }
+  :where([data-template="10"]) .m-pagination button[aria-current="true"] { background: #0079be; }
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-template="10"]) .m-intro-chevron { transition: none; }
+  }
+}

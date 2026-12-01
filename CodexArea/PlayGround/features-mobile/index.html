@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>HaRENO｜手機三亮點改版測試</title>
+<base href="../../Dev/">
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="../PlayGround/features-mobile/reference.css">
+<link rel="stylesheet" href="../PlayGround/features-mobile/prototype.css">
+<script src="../PlayGround/features-mobile/reference.js" defer></script>
+<script src="../PlayGround/features-mobile/prototype.js" defer></script>
+</head><body data-page="product">
+<ha-template id="0" data-template="00"><header class="site-header">
+    <div class="content header-inner">
+      <a class="site-logo" href="#home" data-go="home" aria-label="HaRENO 首頁">
+        <img src="assets/image/home/logo_gray.png" alt="HaRENO/" width="600" height="114"/>
+      </a>
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <a href="#home" data-go="home">首頁</a>
+        <a href="#about" data-go="about">關於我們</a>
+        <a href="#products" data-go="products">了解商品</a>
+        <a href="#faq" data-go="faq">常見問題</a>
+        <a href="#channels" data-go="channels">銷售通路</a>
+      </nav>
+      <button
+      id="menuToggle"
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobileNav"
+      aria-label="開啟選單"
+    >
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-label menu-label-closed">選單</span>
+      <span class="menu-label menu-label-open">關閉</span>
+    </button>
+    </div>
+  </header></ha-template>
+<ha-template id="1" data-template="01"><nav class="mobile-nav" id="mobileNav" hidden aria-label="行動版選單" inert>
+    <div class="menu-surface">
+      <div class="menu-intro">
+        <strong>每道細節，都為潔淨設計。</strong>
+      </div>
+
+      <div class="menu-links">
+        <a class="menu-link" href="#home" data-go="home"><span class="menu-number">01</span><span class="menu-link-title">首頁<small>HOME</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a class="menu-link" href="#about" data-go="about"><span class="menu-number">02</span><span class="menu-link-title">關於我們<small>ABOUT</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a class="menu-link" href="#products" data-go="products"><span class="menu-number">03</span><span class="menu-link-title">了解商品<small>PRODUCT</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a class="menu-link" href="#faq" data-go="faq"><span class="menu-number">04</span><span class="menu-link-title">常見問題<small>FAQ</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a class="menu-link" href="#channels" data-go="channels"><span class="menu-number">05</span><span class="menu-link-title">銷售通路<small>STORES</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="menu-feature">
+        <div><span>FIND YOUR HARENO</span><strong>找到適合你的潔淨手感。</strong><small>經典款與柔軟款，從喜歡的手感開始</small></div>
+        <a href="#products" data-go="products">了解商品 <b aria-hidden="true">↗</b></a>
+      </div>
+    </div>
+  </nav></ha-template>
+<ha-template id="9" data-template="09"><section class="products-intro" id="products">
+    <h1 class="sr-only">HaRENO 金字塔潔淨牙刷</h1>
+    <div class="content product-choices">
+      <article class="product-choice soft" aria-label="柔軟款">
+        <div class="shop-links ">
+          <a class="shop-pill shop-shopee" href="https://shopee.tw/product/161245235/52418297287/" target="_blank" rel="noopener noreferrer" aria-label="前往Shopee">
+            <span class="shopee-word">Shopee</span>
+          </a>
+          <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461?Area=search&amp;mdiv=403&amp;oid=1_2&amp;cid=index&amp;kw=HaRENO&amp;ecTagNos=" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
+            <img src="assets/image/product/LOGO_MOMO.png" alt="momo" decoding="async"/>
+          </a>
+          <span class="shop-pill shop-poya">
+            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅" decoding="async"/>
+          </span>
+          <span class="shop-pill shop-japan">
+            <img src="assets/image/product/LOGO_9998.png" alt="日本好買" decoding="async"/>
+          </span>
+        </div>
+        <img class="choice-package" src="assets/image/product/product_1.png" alt="HaRENO 柔軟款牙刷與包裝" width="244" height="620" decoding="async"/>
+        <h2 class="choice-label">柔軟款</h2>
+        <ul class="choice-qualities">
+          <li>柔軟刷毛</li>
+          <li>偏好柔和刷牙</li>
+        </ul>
+      </article>
+      <article class="product-choice classic" aria-label="經典款">
+        <div class="shop-links ">
+          <a class="shop-pill shop-shopee" href="https://shopee.tw/product/161245235/52418297287/" target="_blank" rel="noopener noreferrer" aria-label="前往Shopee">
+            <span class="shopee-word">Shopee</span>
+          </a>
+          <a class="shop-pill shop-momo" href="https://www.momoshop.com.tw/product/15704461?Area=search&amp;mdiv=403&amp;oid=1_2&amp;cid=index&amp;kw=HaRENO&amp;ecTagNos=" target="_blank" rel="noopener noreferrer" aria-label="前往momo">
+            <img src="assets/image/product/LOGO_MOMO.png" alt="momo" decoding="async"/>
+          </a>
+          <span class="shop-pill shop-poya">
+            <img src="assets/image/product/LOGO_POYA.png" alt="POYA 寶雅" decoding="async"/>
+          </span>
+          <span class="shop-pill shop-japan">
+            <img src="assets/image/product/LOGO_9998.png" alt="日本好買" decoding="async"/>
+          </span>
+        </div>
+        <img class="choice-package" src="assets/image/product/product_2.png" alt="HaRENO 經典款牙刷與包裝" width="244" height="620" decoding="async"/>
+        <h2 class="choice-label">經典款</h2>
+        <ul class="choice-qualities">
+          <li>一般刷毛</li>
+          <li>習慣一般手感</li>
+        </ul>
+      </article>
+    </div>
+  </section></ha-template>
+<ha-template id="10" data-template="10"><div class="desktop-feature-demo"><section class="feature-scroll" id="features" aria-label="獨家刷毛設計三亮點">
+    <div class="feature-pin" data-group="0">
+      <div class="feature-title-band">
+        <p>獨家刷毛設計</p>
+        <h2>3亮點</h2>
+      </div>
+      <div
+        class="feature-viewport"
+        tabindex="0"
+        role="region"
+        aria-label="刷毛亮點，左右拖曳或使用方向鍵切換"
+      >
+        <div class="feature-track">
+          <article
+            class="feature-panel"
+            data-group="0"
+            aria-label="金字塔形刷毛，第1張，共5張"
+          >
+            <div class="content feature-inner">
+              <div class="feature-copy">
+                <span class="feature-number">01</span>
+                <div>
+                  <h3>金字塔形刷毛</h3>
+                  <p>
+                    獨家金字塔形立體刷毛設計，
+                    <br />
+                    深入難以清潔齒縫，提升貼合度！
+                  </p>
+                </div>
+              </div>
+              <div class="feature-media">
+                <div class="fit-pair">
+                  <figure>
+                    <img
+                      src="assets/image/product/feature1_1.png"
+                      alt="一般牙刷貼合牙面示意"
+                      width="350"
+                      height="345"
+                      decoding="async"
+                    />
+                    <figcaption>一般牙刷</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature1_2.png"
+                      alt="金字塔潔淨牙刷貼合牙面示意"
+                      width="350"
+                      height="345"
+                      decoding="async"
+                    />
+                    <figcaption>金字塔潔淨牙刷</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article
+            class="feature-panel"
+            data-group="0"
+            aria-label="金字塔形刷毛，第2張，共5張"
+          >
+            <div class="content feature-inner">
+              <div class="feature-copy">
+                <span class="feature-number">01</span>
+                <div>
+                  <h3>金字塔形刷毛</h3>
+                  <p>
+                    獨家金字塔形立體刷毛設計，
+                    <br />
+                    深入難以清潔齒縫，提升貼合度！
+                  </p>
+                </div>
+              </div>
+              <div class="feature-media">
+                <figure class="child-photo">
+                  <img
+                    src="assets/image/product/feature2.png"
+                    alt="孩子使用牙刷，金字塔刷毛貼合孩童牙齒"
+                    width="723"
+                    height="449"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    孩童的牙齒
+                    <br />
+                    也能貼合
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article
+            class="feature-panel"
+            data-group="1"
+            aria-label="長短刷毛剪裁，第3張，共5張"
+          >
+            <div class="content feature-inner">
+              <div class="feature-copy">
+                <span class="feature-number">02</span>
+                <div>
+                  <h3>長短刷毛剪裁</h3>
+                  <p>
+                    1.9 mm 長短差雙層刷毛裁切，
+                    <br />
+                    更貼合牙面，提升清潔細緻度。
+                  </p>
+                </div>
+              </div>
+              <div class="feature-media">
+                <figure class="length-diagram">
+                  <img
+                    src="assets/image/product/feature3_1.png"
+                    alt="雙層刷毛長短差 1.9 毫米"
+                    width="723"
+                    height="437"
+                    decoding="async"
+                  />
+                  <figcaption class="long-bristle">
+                    <strong>長刷毛</strong>
+                    <span>
+                      接觸較難刷到的
+                      <br />
+                      齒縫與牙面凹陷處
+                    </span>
+                  </figcaption>
+                  <figcaption class="short-bristle">
+                    <strong>短刷毛</strong>
+                    <span>
+                      貼合牙面，照顧較
+                      <br />
+                      大範圍的日常清潔
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article
+            class="feature-panel"
+            data-group="1"
+            aria-label="長短刷毛剪裁，第4張，共5張"
+          >
+            <div class="content feature-inner">
+              <div class="feature-copy">
+                <span class="feature-number">02</span>
+                <div>
+                  <h3>長短刷毛剪裁</h3>
+                  <p>
+                    1.9 mm 長短差雙層刷毛裁切，
+                    <br />
+                    更貼合牙面，提升清潔細緻度。
+                  </p>
+                </div>
+              </div>
+              <div class="feature-media">
+                <div class="areas-diagram">
+                  <figure>
+                    <img
+                      src="assets/image/product/feature3_2.png"
+                      alt="牙齒間清潔示意"
+                      width="223"
+                      height="287"
+                      decoding="async"
+                    />
+                    <figcaption>牙齒間</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature3_3.png"
+                      alt="牙齦邊界清潔示意"
+                      width="223"
+                      height="287"
+                      decoding="async"
+                    />
+                    <figcaption>牙齦邊界</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature3_4.png"
+                      alt="牙齒表面的深溝清潔示意"
+                      width="223"
+                      height="287"
+                      decoding="async"
+                    />
+                    <figcaption>牙齒表面的深溝</figcaption>
+                  </figure>
+                </div>
+                <p class="fine-print areas-note">
+                  ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
+                </p>
+              </div>
+            </div>
+          </article>
+          <article
+            class="feature-panel"
+            data-group="2"
+            aria-label="錐形刷毛加工，第5張，共5張"
+          >
+            <div class="content feature-inner">
+              <div class="feature-copy">
+                <span class="feature-number">03</span>
+                <div>
+                  <h3>錐形刷毛加工</h3>
+                  <p>
+                    根部較粗、末端纖細，
+                    <br />
+                    幫助清潔齒縫與牙面凹陷處。
+                  </p>
+                </div>
+              </div>
+              <div class="feature-media conical-media">
+                <img
+                  class="micro-photo"
+                  src="assets/image/product/feature4_1.png"
+                  alt="末端纖細的錐形刷毛放大特寫"
+                  width="723"
+                  height="270"
+                  decoding="async"
+                />
+                <div class="conical-pair">
+                  <figure>
+                    <img
+                      src="assets/image/product/feature4_2.png"
+                      alt="傳統牙刷刷毛形狀"
+                      width="260"
+                      height="260"
+                      decoding="async"
+                    />
+                    <figcaption>傳統牙刷</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature4_3.png"
+                      alt="金字塔潔淨牙刷刷毛形狀"
+                      width="260"
+                      height="260"
+                      decoding="async"
+                    />
+                    <figcaption>金字塔潔淨牙刷</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="feature-pagination" aria-label="亮點內容切換">
+        <button
+          type="button"
+          data-slide="0"
+          aria-label="查看第1張：金字塔形刷毛"
+        ></button>
+        <button
+          type="button"
+          data-slide="1"
+          aria-label="查看第2張：金字塔形刷毛"
+        ></button>
+        <button
+          type="button"
+          data-slide="2"
+          aria-label="查看第3張：長短刷毛剪裁"
+        ></button>
+        <button
+          type="button"
+          data-slide="3"
+          aria-label="查看第4張：長短刷毛剪裁"
+        ></button>
+        <button
+          type="button"
+          data-slide="4"
+          aria-label="查看第5張：錐形刷毛加工"
+        ></button>
+      </div>
+      <span class="sr-only feature-live" aria-live="polite"></span>
+    </div>
+  </section></div><section class="m-feature-scroll" id="features-sp" aria-label="手機版獨家刷毛設計三亮點">
+  <div class="m-feature-pin" data-group="0">
+    <div class="feature-title-band m-roof"><p>獨家刷毛設計</p><h2>3亮點</h2></div>
+    <div class="m-viewport" tabindex="0" role="region" aria-label="手機刷毛亮點，可上下捲動、左右拖曳或點選下方頁碼切換">
+      <div class="m-track">
+        <article class="m-panel m-intro-panel" data-group="0" data-panel="0" aria-label="0-1 刷頭前導">
+          <div class="m-intro-art">
+            <img class="m-intro-chevron" src="assets/image/home/hero_deco.png" alt="" width="590" height="165">
+            <img class="m-intro-brush" src="assets/image/home/toothbrush_2.png" alt="金字塔形刷毛牙刷" width="1200" height="136">
+          </div>
+        </article>
+<article class="m-panel" data-group="0" data-panel="1" aria-label="亮點01"><div class="m-card"><div class="feature-copy m-copy"><span class="feature-number">01</span><div><h3>金字塔形刷毛</h3><p>
+                    獨家金字塔形立體刷毛設計，
+                    <br />
+                    深入難以清潔齒縫，提升貼合度！
+                  </p></div></div><div class="m-media m-media-one"><div class="m-stack m-stack-one"><div class="fit-pair">
+                  <figure>
+                    <img
+                      src="assets/image/product/feature1_1.png"
+                      alt="一般牙刷貼合牙面示意"
+                      width="350"
+                      height="345"
+                      decoding="async"
+                    />
+                    <figcaption>一般牙刷</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature1_2.png"
+                      alt="金字塔潔淨牙刷貼合牙面示意"
+                      width="350"
+                      height="345"
+                      decoding="async"
+                    />
+                    <figcaption>金字塔潔淨牙刷</figcaption>
+                  </figure>
+                </div><figure class="child-photo">
+                  <img
+                    src="assets/image/product/feature2.png"
+                    alt="孩子使用牙刷，金字塔刷毛貼合孩童牙齒"
+                    width="723"
+                    height="449"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    孩童的牙齒
+                    <br />
+                    也能貼合
+                  </figcaption>
+                </figure></div></div></div></article>
+<article class="m-panel" data-group="1" data-panel="2" aria-label="亮點02"><div class="m-card"><div class="feature-copy m-copy"><span class="feature-number">02</span><div><h3>長短刷毛剪裁</h3><p>
+                    1.9 mm 長短差雙層刷毛裁切，
+                    <br />
+                    更貼合牙面，提升清潔細緻度。
+                  </p></div></div><div class="m-media m-media-two"><div class="m-stack m-stack-two"><figure class="length-diagram">
+                  <img
+                    src="assets/image/product/feature3_1.png"
+                    alt="雙層刷毛長短差 1.9 毫米"
+                    width="723"
+                    height="437"
+                    decoding="async"
+                  />
+                  <figcaption class="long-bristle">
+                    <strong>長刷毛</strong>
+                    <span>
+                      接觸較難刷到的
+                      <br />
+                      齒縫與牙面凹陷處
+                    </span>
+                  </figcaption>
+                  <figcaption class="short-bristle">
+                    <strong>短刷毛</strong>
+                    <span>
+                      貼合牙面，照顧較
+                      <br />
+                      大範圍的日常清潔
+                    </span>
+                  </figcaption>
+                </figure><div class="areas-diagram">
+                  <figure>
+                    <img
+                      src="assets/image/product/feature3_2.png"
+                      alt="牙齒間清潔示意"
+                      width="223"
+                      height="287"
+                      decoding="async"
+                    />
+                    <figcaption>牙齒間</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature3_3.png"
+                      alt="牙齦邊界清潔示意"
+                      width="223"
+                      height="287"
+                      decoding="async"
+                    />
+                    <figcaption>牙齦邊界</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature3_4.png"
+                      alt="牙齒表面的深溝清潔示意"
+                      width="223"
+                      height="287"
+                      decoding="async"
+                    />
+                    <figcaption>牙齒表面的深溝</figcaption>
+                  </figure>
+                </div>
+                <p class="fine-print areas-note">
+                  ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
+                </p></div></div></div></article>
+<article class="m-panel" data-group="2" data-panel="3" aria-label="亮點03"><div class="m-card"><div class="feature-copy m-copy"><span class="feature-number">03</span><div><h3>錐形刷毛加工</h3><p>
+                    根部較粗、末端纖細，
+                    <br />
+                    幫助清潔齒縫與牙面凹陷處。
+                  </p></div></div><div class="m-media m-media-three"><div class="m-stack m-stack-three"><img
+                  class="micro-photo"
+                  src="assets/image/product/feature4_1.png"
+                  alt="末端纖細的錐形刷毛放大特寫"
+                  width="723"
+                  height="270"
+                  decoding="async"
+                />
+                <div class="conical-pair">
+                  <figure>
+                    <img
+                      src="assets/image/product/feature4_2.png"
+                      alt="傳統牙刷刷毛形狀"
+                      width="260"
+                      height="260"
+                      decoding="async"
+                    />
+                    <figcaption>傳統牙刷</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src="assets/image/product/feature4_3.png"
+                      alt="金字塔潔淨牙刷刷毛形狀"
+                      width="260"
+                      height="260"
+                      decoding="async"
+                    />
+                    <figcaption>金字塔潔淨牙刷</figcaption>
+                  </figure>
+                </div></div></div></div></article>
+      </div>
+    </div>
+    <div class="m-pagination" aria-label="手機亮點切換">
+      <button type="button" data-mobile-slide="0" aria-label="查看刷頭前導" aria-current="true"></button>
+      <button type="button" data-mobile-slide="1" aria-label="查看亮點01 金字塔形刷毛"></button>
+      <button type="button" data-mobile-slide="2" aria-label="查看亮點02 長短刷毛剪裁"></button>
+      <button type="button" data-mobile-slide="3" aria-label="查看亮點03 錐形刷毛加工"></button>
+    </div>
+    <span class="sr-only m-live" aria-live="polite"></span>
+  </div>
+</section></ha-template>
+<ha-template id="11" data-template="11"><section class="comparison-section" id="comparison">
+    <div class="content">
+      <h2 class="section-heading lined">輕輕一刷，牙齒的清潔差異明顯可見</h2>
+      <figure class="comparison-frame">
+        <div class="comparison-labels">
+          <span>一般平面牙刷</span>
+          <span>金字塔潔淨牙刷</span>
+        </div>
+        <video
+          autoplay=""
+          muted=""
+          loop=""
+          playsinline=""
+          preload="metadata"
+          poster="assets/images/brush-test-comparison.webp"
+          aria-label="一般牙刷與金字塔潔淨牙刷的清潔比較影片"
+        >
+          <source src="assets/image/product/video.mp4" type="video/mp4" />
+          您的瀏覽器不支援影片播放。
+        </video>
+        <figcaption class="fine-print">
+          ※日本原廠於2021年12月進行測試：將牙齒模型塗色後，分別使用本產品與市售一般產品，以相同力道來回刷洗。
+        </figcaption>
+      </figure>
+    </div>
+  </section></ha-template>
+<footer class="demo-footer">手機三亮點改版測試 · 僅包含 ID9–11 · PC 保留五張內容<br><a href="../PlayGround/features-mobile/index.html#features">回到三亮點</a> · <a href="_test_index.html#products">返回 Dev</a></footer></body></html>

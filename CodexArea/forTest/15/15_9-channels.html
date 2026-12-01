@@ -1,0 +1,237 @@
+<template>
+  <section class="channels-section" id="channels" aria-label="銷售通路">
+    <div class="channels-copy">
+      <h2>
+        <img
+          src="assets/image/product/text.png"
+          alt="每日的清潔，從HaRENO開始"
+          width="555"
+          height="247"
+          decoding="async"
+        />
+      </h2>
+      <div class="shop-links">
+        <a
+          class="shop-pill shop-shopee"
+          href="https://shopee.tw/product/161245235/52418297287/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="前往Shopee"
+        >
+          <span class="shopee-word">Shopee</span>
+          <span class="shop-arrow" aria-hidden="true">
+            <span class="shop-arrow-icon"></span>
+          </span>
+        </a>
+        <a
+          class="shop-pill shop-momo"
+          href="https://www.momoshop.com.tw/product/15831382?Area=search&amp;mdiv=403&amp;oid=1_1&amp;cid=index&amp;kw=HaRENO&amp;ecTagNos="
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="前往momo"
+        >
+          <img
+            src="assets/image/product/LOGO_MOMO.png"
+            alt="momo"
+            decoding="async"
+          />
+          <span class="shop-arrow" aria-hidden="true">
+            <span class="shop-arrow-icon"></span>
+          </span>
+        </a>
+        <span class="shop-pill shop-poya">
+          <img
+            src="assets/image/product/LOGO_POYA.png"
+            alt="POYA 寶雅"
+            decoding="async"
+          />
+          <span class="shop-arrow" aria-hidden="true">
+            <span class="shop-arrow-icon"></span>
+          </span>
+        </span>
+        <span class="shop-pill shop-japan">
+          <img
+            src="assets/image/product/LOGO_9998.png"
+            alt="日本好買"
+            decoding="async"
+          />
+          <span class="shop-arrow" aria-hidden="true">
+            <span class="shop-arrow-icon"></span>
+          </span>
+        </span>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+  :where([data-template="15"]) .channels-section {
+    position: relative;
+    aspect-ratio: 1;
+    background: #ffcf70 url("assets/image/product/bg_3.png") center / cover;
+  }
+  :where([data-template="15"]) .channels-copy {
+    position: absolute;
+    top: 10%;
+    left: 7.5%;
+    width: 55%;
+  }
+  :where([data-template="15"]) .channels-copy h2 {
+    width: 100%;
+  }
+  :where([data-template="15"]) .shop-links {
+    margin-top: 18px;
+    gap: 8px;
+  }
+  :where([data-template="15"]) .shop-pill {
+    width: 145px;
+    min-height: 29px;
+    height: 29px;
+    padding: 4px 10px;
+    justify-content: space-between;
+    border: 0;
+  }
+  :where([data-template="15"]) .shop-pill img {
+    max-width: 96px;
+    height: 17px;
+  }
+  :where([data-template="15"]) .shop-momo img {
+    height: 20px;
+  }
+  :where([data-template="15"]) .shop-japan img {
+    height: 21px;
+  }
+  :where([data-template="15"]) .shopee-word {
+    font-size: 19px;
+  }
+  @media (min-width: 768px) {
+    :where([data-template="15"]) .channels-section {
+      aspect-ratio: 1920 / 820;
+      background-image: url("assets/image/product/bg_2.png");
+    }
+    :where([data-template="15"]) .channels-copy {
+      top: 22%;
+      left: 21.5%;
+      width: 28%;
+    }
+    :where([data-template="15"]) .shop-links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2vw;
+    }
+    :where([data-template="15"]) .shop-pill {
+      width: 45%;
+      height: auto;
+      min-height: 0;
+      padding: 0.7vw 1.2vw;
+    }
+    :where([data-template="15"]) .shop-pill img {
+      height: 1.4vw;
+      max-width: calc(100% - 26px);
+    }
+    :where([data-template="15"]) .shop-momo img {
+      height: 1.6vw;
+    }
+    :where([data-template="15"]) .shop-japan img {
+      height: 1.8vw;
+    }
+    :where([data-template="15"]) .shop-arrow {
+      font-size: 2vw;
+    }
+  }
+
+  :where([data-template="15"]) .shop-pill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22px;
+    align-items: center;
+    column-gap: 8px;
+  }
+  :where([data-template="15"]) .shop-pill img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 22px;
+    justify-self: center;
+  }
+  :where([data-template="15"]) .shopee-word {
+    width: 100%;
+    text-align: center;
+    line-height: 1;
+  }
+  :where([data-template="15"]) .shop-arrow {
+    margin-left: 0;
+    justify-self: center;
+    display: block;
+    width: 100%;
+    aspect-ratio: 30 / 25;
+    overflow: hidden;
+  }
+  :where([data-template="15"]) .shop-arrow-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+    /* Encoded SVG keeps Live Server from injecting scripts inside each arrow. */
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2025%22%3E%3Cpath%20d%3D%22M3%2015H27M20%208c0%204%203%206%207%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2025%22%3E%3Cpath%20d%3D%22M3%2015H27M20%208c0%204%203%206%207%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    animation: channel-arrow-spring 2.4s ease infinite;
+  }
+  @keyframes channel-arrow-spring {
+    0%,
+    32% {
+      transform: translateX(0);
+      animation-timing-function: ease-in-out;
+    }
+    42% {
+      transform: translateX(-4px);
+      animation-timing-function: ease-in;
+    }
+    60% {
+      transform: translateX(120%);
+      opacity: 1;
+    }
+    60.01% {
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+    62% {
+      transform: translateX(-120%);
+      opacity: 1;
+      animation-timing-function: ease-out;
+    }
+    81% {
+      transform: translateX(3px);
+    }
+    89% {
+      transform: translateX(-1px);
+    }
+    96%,
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @media (min-width: 768px) {
+    :where([data-template="15"]) .shop-pill {
+      grid-template-columns: minmax(0, 1fr) clamp(16px, 2vw, 28px);
+      height: clamp(30px, 3.3vw, 62px);
+    }
+    :where([data-template="15"]) .shop-pill img {
+      max-height: 30px;
+    }
+    :where([data-template="15"]) .shop-japan img {
+      max-height: 35px;
+    }
+    :where([data-template="15"]) .shopee-word {
+      font-size: clamp(16px, 1.9vw, 32px);
+      font-weight: 500;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-template="15"]) .shop-arrow-icon {
+      animation: none;
+    }
+  }
+</style>

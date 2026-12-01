@@ -81,9 +81,20 @@
       background-position: center;
     }
     :where([data-template="a"]) .smile-blue {
-      width: 51.6%;
-      object-fit: fill;
-      clip-path: none;
+      /* Match the upright brush tip from ID3, with a small responsive gap. */
+      --upright-brush-length: min(420dvh, 236.25vw);
+      --blue-tip-gap: clamp(64px, 9.1vw, 175px);
+      width: calc(18.5vw + var(--upright-brush-length) * 0.1122219955 + var(--blue-tip-gap));
+      object-fit: cover;
+      object-position: left center;
+      /* Keep the edges parallel to the brush, regardless of screen aspect ratio. */
+      clip-path: polygon(
+        0 0,
+        max(0px, calc(100% - 24.4691dvh)) 0,
+        100% 50%,
+        max(0px, calc(100% - 24.1132dvh)) 100%,
+        0 100%
+      );
     }
     :where([data-template="a"]) .smile-brush {
       height: min(420%, 236.25vw);
@@ -105,19 +116,6 @@
   @media (min-width: 768px) and (max-width: 1439px) {
     :where([data-template="a"]) .smile-scene {
       background-position: 82% center;
-    }
-    :where([data-template="a"]) .smile-blue {
-      object-fit: cover;
-      object-position: left center;
-      /* Brush PNG alpha edge fit: upper 63.924deg, lower 64.254deg.
-         With a 100dvh scene, each edge rises 50dvh; run = rise * measured dx/dy. */
-      clip-path: polygon(
-        0 0,
-        max(0px, calc(100% - 24.4691dvh)) 0,
-        100% 50%,
-        max(0px, calc(100% - 24.1132dvh)) 100%,
-        0 100%
-      );
     }
   }
 
