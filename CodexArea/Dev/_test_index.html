@@ -55,6 +55,7 @@
     </style>
     <script>
       (() => {
+        const replayAnimations = new URLSearchParams(location.search).get("ani") === "true";
         let seen = false;
         try {
           seen = sessionStorage.getItem("hareno:opening-seen") === "1";
@@ -64,7 +65,7 @@
           performance.getEntriesByType("navigation")[0]?.type ===
           "back_forward";
         if (
-          seen ||
+          (seen && !replayAnimations) ||
           restored ||
           scrollY > 0 ||
           !["", "home", "top"].includes(route) ||
@@ -121,9 +122,6 @@
       <ha-template id="7"
         ><template data-src="template/07-home-products.html"></template
       ></ha-template>
-      <ha-template id="16"
-        ><template data-src="template/16-footer.html"></template
-      ></ha-template>
     </ha-template>
     <ha-template id="8"
       ><template data-src="template/08-product-view.html"></template>
@@ -149,5 +147,8 @@
         ><template data-src="template/15-channels.html"></template
       ></ha-template>
     </ha-template>
+    <ha-template id="16"
+      ><template data-src="template/16-footer.html"></template
+    ></ha-template>
   </body>
 </html>

@@ -1,0 +1,602 @@
+<template>
+  <section class="home-hero" aria-label="HaRENO 日本製金字塔潔淨牙刷">
+    <div class="hero-title">
+      <h1>
+        <img
+          src="assets/image/home/logo_gray.png"
+          alt="HaRENO/"
+          width="600"
+          height="114"
+        />
+      </h1>
+      <p>
+        <span>日本製</span>
+        <strong>金字塔潔淨牙刷</strong>
+      </p>
+    </div>
+    <img
+      class="hero-chevron"
+      src="assets/image/home/hero_deco.png"
+      alt=""
+      width="590"
+      height="165"
+    />
+    <img
+      class="hero-brush"
+      src="assets/image/home/toothbrush_2.png"
+      alt="金字塔形立體刷毛牙刷"
+      width="1200"
+      height="136"
+      fetchpriority="high"
+    />
+    <div class="fv-opening" id="fv-opening" hidden="">
+      <div class="fv-opening-logo">HaRENO/</div>
+      <div class="fv-opening-triangle"></div>
+      <svg
+        class="fv-opening-cover"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <mask id="fvOpeningCutout" maskContentUnits="userSpaceOnUse">
+            <rect width="1000" height="1000" fill="white" />
+            <path
+              class="fv-opening-hole"
+              d="M500 390 L570 580 L430 580 Z"
+              fill="black"
+            />
+          </mask>
+        </defs>
+        <rect
+          width="1000"
+          height="1000"
+          fill="#ffda69"
+          mask="url(#fvOpeningCutout)"
+        /></svg
+      ><span class="fv-opening-unlock-cue" aria-hidden="true"></span>
+    </div>
+  </section>
+</template>
+
+<style>
+  :where([data-template="03"]) .home-hero {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1000 / 1900;
+    background: #ffda69 url("assets/image/home/hero-bg.png") center / auto 100%;
+  }
+  :where([data-template="03"]) .hero-title {
+    position: absolute;
+    top: 18%;
+    left: 13%;
+    width: 74%;
+    z-index: 1;
+  }
+  :where([data-template="03"]) .hero-title p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin-top: 18px;
+    white-space: nowrap;
+    font-size: clamp(17px, 5.4vw, 38px);
+    font-weight: 700;
+    letter-spacing: 0.035em;
+  }
+  :where([data-template="03"]) .hero-title strong {
+    border-left: 1px solid #8f885c;
+    padding-left: 0.5em;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  :where([data-template="03"]) .hero-chevron {
+    position: absolute;
+    left: 18%;
+    top: 39%;
+    width: 64%;
+  }
+  :where([data-template="03"]) .hero-brush {
+    position: absolute;
+    left: 18%;
+    top: 45%;
+    width: 435%;
+    max-width: none;
+  }
+  @media (min-width: 768px) {
+    :where([data-template="03"]) .home-hero {
+      aspect-ratio: 1920 / 980;
+      background-size: cover;
+    }
+    :where([data-template="03"]) .hero-title {
+      top: 32%;
+      left: 49.5%;
+      width: 32%;
+    }
+    :where([data-template="03"]) .hero-title p {
+      justify-content: start;
+      margin-top: 2.5vw;
+      font-size: 2.55vw;
+      letter-spacing: 0.07em;
+    }
+    :where([data-template="03"]) .hero-chevron {
+      left: 13.9%;
+      top: 18.5%;
+      width: 30.8%;
+    }
+    :where([data-template="03"]) .hero-brush {
+      left: 14.5%;
+      top: 30%;
+      width: 230%;
+    }
+  }
+
+  body.fv-ready :where([data-template="03"]) .hero-brush {
+    visibility: hidden;
+  }
+  .fv-travel-window {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .fv-travel-brush {
+    position: absolute;
+    max-width: none;
+    transform-origin: 0 0;
+  }
+
+  :where([data-template="03"]) .fv-opening {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: transparent;
+    pointer-events: none;
+    animation: openingOff 4s linear both;
+  }
+
+  :where([data-template="03"]) .fv-opening-logo {
+    z-index: 2;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(46px, 8vw, 108px);
+    font-weight: 850;
+    color: white;
+    animation: logoIntro 4s ease both;
+  }
+
+  :where([data-template="03"]) .fv-opening-triangle {
+    z-index: 2;
+    position: absolute;
+    width: clamp(155px, 19vw, 310px);
+    aspect-ratio: 1/0.9;
+    background: white;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    left: 50%;
+    top: 50%;
+    animation: triangleIntro 4s both;
+  }
+
+  :where([data-template="03"]) .fv-opening-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  :where([data-template="03"]) .fv-opening-hole {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: openingHole 4s linear both;
+  }
+
+  @keyframes openingHole {
+    0%,
+    53% {
+      transform: scale(0);
+    }
+    54% {
+      transform: scale(0.85);
+    }
+    77%,
+    100% {
+      transform: scale(35);
+    }
+  }
+
+  @keyframes openingOff {
+    0%,
+    76% {
+      opacity: 1;
+      visibility: visible;
+    }
+    77%,
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes logoIntro {
+    0% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    12%,
+    29% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    45%,
+    100% {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  @keyframes triangleIntro {
+    0%,
+    14% {
+      opacity: 0;
+      left: 13%;
+      top: 75%;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+    20% {
+      opacity: 1;
+      left: 18%;
+      top: 60%;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    32%,
+    38% {
+      left: 67%;
+      top: 35%;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    48%,
+    54% {
+      opacity: 1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(1.2);
+      animation-timing-function: linear;
+    }
+    62% {
+      opacity: 0.35;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(13);
+      animation-timing-function: linear;
+    }
+    70% {
+      opacity: 0.08;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(25);
+      animation-timing-function: linear;
+    }
+    77%,
+    100% {
+      opacity: 0;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(35);
+    }
+  }
+
+  :where([data-template="03"]) .fv-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+  }
+  :where([data-template="03"]) .fv-opening[hidden] {
+    display: none;
+  }
+  :where([data-template="03"]) .fv-opening-unlock-cue {
+    position: absolute;
+    animation: fvUnlock 3.08s linear both;
+  }
+  @keyframes fvUnlock {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  html.fv-opening-locked,
+  html.fv-opening-locked body {
+    overscroll-behavior: none;
+  }
+</style>
+
+<script>
+  const hero = root.querySelector(".home-hero");
+  const smile = document.querySelector(".smile-scene");
+  const blue = smile.querySelector(".smile-blue");
+  blue.loading = "eager";
+  const opening = root.querySelector("#fv-opening");
+  let openingLocked = false;
+  let openingInitialized = false;
+  const openingSessionKey = "hareno:opening-seen";
+  function hasSeenOpening() {
+    try {
+      return sessionStorage.getItem(openingSessionKey) === "1";
+    } catch {
+      return false;
+    }
+  }
+  let openingTimer = 0;
+  let revealState = "waiting";
+  let blueAnimation = null;
+  let lastProgress = 0;
+  function closeOpening() {
+    window.haOpeningGate?.release();
+    openingLocked = false;
+    opening.hidden = true;
+    clearTimeout(openingTimer);
+    document.documentElement.classList.remove("fv-opening-locked");
+  }
+  function initializeOpening() {
+    if (openingInitialized) return;
+    openingInitialized = true;
+    const header = document.querySelector(".site-header").offsetHeight;
+    if (
+      hasSeenOpening() ||
+      window.haOpeningGate?.expired ||
+      motion.matches ||
+      document.body.dataset.page !== "home" ||
+      scrollY > header
+    ) {
+      closeOpening();
+      return;
+    }
+    try {
+      sessionStorage.setItem(openingSessionKey, "1");
+    } catch {
+      /* Storage may be blocked. */
+    }
+    opening.hidden = false;
+    openingLocked = true;
+    document.documentElement.classList.add("fv-opening-locked");
+    window.haOpeningGate?.release();
+    openingTimer = setTimeout(closeOpening, 4300);
+  }
+  opening.addEventListener("animationend", (event) => {
+    if (
+      event.animationName === "fvUnlock" ||
+      event.animationName === "openingOff"
+    )
+      closeOpening();
+  });
+  window.addEventListener(
+    "wheel",
+    (event) => {
+      if (openingLocked) event.preventDefault();
+    },
+    { passive: false },
+  );
+  window.addEventListener(
+    "touchmove",
+    (event) => {
+      if (openingLocked) event.preventDefault();
+    },
+    { passive: false },
+  );
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if (
+        openingLocked &&
+        [
+          "ArrowDown",
+          "ArrowUp",
+          "PageDown",
+          "PageUp",
+          "Home",
+          "End",
+          " ",
+        ].includes(event.key)
+      )
+        event.preventDefault();
+    },
+    { passive: false },
+  );
+
+  let bluePrepared = false;
+  // Prepare the arrow while the user is still in the hero, not after brush arrival.
+  blue.decode().catch(() => {}).then(() => {
+    bluePrepared = true;
+    schedule();
+  });
+  function revealBlue() {
+    if (revealState !== "waiting" || !bluePrepared || lastProgress < 1 ||
+        document.body.dataset.page !== "home") return;
+    revealState = "entering";
+    smile.dataset.blueState = "entering";
+    blueAnimation = blue.animate(
+      [
+        { transform: "translate3d(-105%,0,0)" },
+        { transform: "translate3d(0,0,0)" },
+      ],
+      {
+        duration: motion.matches ? 0 : 720,
+        easing: "cubic-bezier(.22,1,.36,1)",
+        fill: "forwards",
+      },
+    );
+    blueAnimation.onfinish = () => {
+      blue.style.transform = "translate3d(0,0,0)";
+      blueAnimation.cancel();
+      blueAnimation = null;
+      revealState = "shown";
+      smile.dataset.blueState = "shown";
+      schedule();
+    };
+  }
+  const windowLayer = document.createElement("div");
+  windowLayer.className = "fv-travel-window";
+  windowLayer.setAttribute("aria-hidden", "true");
+  const brush = document.createElement("img");
+  brush.className = "fv-travel-brush";
+  brush.src = "assets/image/home/toothbrush_1.png";
+  brush.alt = "";
+  // Keep one raster size; translate/rotate/scale on the compositor instead of resizing each frame.
+  brush.style.width = "554px";
+  brush.style.height = "4901px";
+  brush.style.willChange = "transform";
+  windowLayer.append(brush);
+  document.body.append(windowLayer);
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  let displayedMove = null;
+  let previousFrameTime = null;
+  const followTimeMs = 150;
+  function render(now) {
+    frame = 0;
+    if (document.body.dataset.page !== "home") {
+      displayedMove = null;
+      previousFrameTime = null;
+      windowLayer.hidden = true;
+      closeOpening();
+      return;
+    }
+    windowLayer.hidden = false;
+    const first = hero.getBoundingClientRect();
+    const second = smile.getBoundingClientRect();
+    const header = document.querySelector(".site-header").offsetHeight;
+    const mobile = innerWidth < 768;
+    const clamp = (value) => Math.min(1, Math.max(0, value));
+    const raw = clamp((header - first.top) / first.height);
+    const progress = raw >= 1 - 1e-6 ? 1 : clamp((raw - 0.04) / 0.96);
+    const smooth = (value) => value * value * (3 - 2 * value);
+    const targetMove = motion.matches
+      ? Number(progress >= 0.5)
+      : smooth(progress);
+    const frameDelta = previousFrameTime === null
+      ? 1000 / 60
+      : Math.min(50, Math.max(0, now - previousFrameTime));
+    if (displayedMove === null || motion.matches) {
+      displayedMove = targetMove;
+    } else {
+      const follow = 1 - Math.exp(-frameDelta / followTimeMs);
+      displayedMove += (targetMove - displayedMove) * follow;
+      if (Math.abs(targetMove - displayedMove) < 0.001)
+        displayedMove = targetMove;
+    }
+    previousFrameTime = now;
+    const startLength = innerWidth * (mobile ? 4.35 : 2.3);
+    const endLength = mobile
+      ? second.height * 2.5
+      : Math.min(second.height * 4.2, innerWidth * 2.3625);
+    const endWidth = (endLength * 554) / 4901;
+    const chevron = hero.querySelector(".hero-chevron").getBoundingClientRect();
+    const tipX = 550 / 554;
+    const tipY = 305.5 / 4901;
+    // Preserve Dev's original endpoints, image lengths and head anchors.
+    const startX =
+      chevron.left + chevron.width / 2 - (mobile ? innerWidth * 0.012 : 5);
+    const startY =
+      chevron.top - first.top + chevron.height * 0.35 +
+      (mobile ? innerWidth * 0.025 : 30);
+    const endX = innerWidth * (mobile ? 0.04 : 0.185) + endWidth * tipX;
+    const endLocalY = second.height * 0.5;
+    // Finish imperceptible easing residue instead of waiting for a long asymptotic tail.
+    // Only snap at the final scroll target, within 0.75px / 0.15deg of the endpoint.
+    if (!motion.matches && targetMove === 1 && displayedMove < 1) {
+      const value = displayedMove;
+      const lateral = smooth(clamp((value - 0.25) / 0.75));
+      const remainingX = Math.abs(endX - startX) * (1 - lateral);
+      const remainingY = Math.abs(endLocalY - startY) * (1 - smooth(value));
+      const remainingHeadSize = Math.abs(endLength - startLength) * (1 - value) * 620 / 4901;
+      const remainingAngle = 90 * (1 - smooth(value));
+      if (Math.max(remainingX, remainingY, remainingHeadSize) <= 0.75 && remainingAngle <= 0.15)
+        displayedMove = 1;
+    }
+    const move = displayedMove;
+    function positionBrush(image, x, y, length, angle) {
+      const width = (length * 554) / 4901;
+      const radians = (angle * Math.PI) / 180;
+      const dx = width * tipX;
+      const dy = length * tipY;
+      image.style.transform =
+        "translate3d(" + (x - dx * Math.cos(radians) + dy * Math.sin(radians)) +
+        "px," + (y - dx * Math.sin(radians) - dy * Math.cos(radians)) +
+        "px,0) rotate(" + angle + "deg) scale(" + (length / 4901) + ")";
+      image.dataset.tipX = String(x);
+      image.dataset.tipY = String(y);
+      image.dataset.angle = String(angle);
+      image.dataset.length = String(length);
+    }
+    // One continuous take. Follow the same smooth phase on PC and SP.
+    // Hold horizontal movement at the start, then stay between the two endpoint columns.
+    const lateral = smooth(clamp((move - 0.25) / 0.75));
+    const x = startX + (endX - startX) * lateral;
+    // Compensate actual page scroll so the tip stays in a narrow viewport focus corridor.
+    // Compensation ends at the scene boundary; the upright brush then scrolls away normally.
+    const scrollCompensation = Math.min(first.height, Math.max(0, header - first.top));
+    const focus = smooth(move);
+    const y = scrollCompensation + startY + (endLocalY - startY) * focus;
+    const length = startLength + (endLength - startLength) * move;
+    const angle = -90 + 90 * smooth(move);
+    windowLayer.style.top = first.top + scrollY + "px";
+    windowLayer.style.height = first.height + second.height + "px";
+    positionBrush(brush, x, y, length, angle);
+    windowLayer.dataset.progress = String(move);
+    windowLayer.dataset.targetProgress = String(progress);
+    windowLayer.dataset.path = "continuous-focus";
+    windowLayer.dataset.angle = String(angle);
+    windowLayer.dataset.tipX = String(x);
+    windowLayer.dataset.tipY = String(y);
+    windowLayer.dataset.viewportTipY = String(first.top + y);
+    windowLayer.dataset.focusStartY = String(header + startY);
+    windowLayer.dataset.focusEndY = String(header + endLocalY);
+    // Reveal only after the brush itself has settled; keep the blue entrance one-shot.
+    lastProgress = move === 1 && progress === 1 ? 1 : 0;
+    if (lastProgress === 1) revealBlue();
+    if (displayedMove !== targetMove) schedule();
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  brush.addEventListener("load", () => {
+    document.body.classList.add("fv-ready");
+    schedule();
+  });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", () => {
+    displayedMove = null;
+    previousFrameTime = null;
+    schedule();
+  });
+  document.addEventListener("visibilitychange", () => {
+    previousFrameTime = null;
+    if (!document.hidden) schedule();
+  });
+  window.addEventListener("ha:route", schedule);
+  motion.addEventListener("change", () => {
+    if (motion.matches) closeOpening();
+    schedule();
+  });
+  window.addEventListener("ha:ready", () => {
+    brush
+      .decode()
+      .catch(() => {})
+      .then(() =>
+        requestAnimationFrame(() => requestAnimationFrame(initializeOpening)),
+      );
+  });
+  new ResizeObserver(schedule).observe(hero);
+  new ResizeObserver(schedule).observe(smile);
+  if (brush.complete && brush.naturalWidth)
+    document.body.classList.add("fv-ready");
+  schedule();
+</script>

@@ -45,9 +45,6 @@
               </p>
             </figcaption>
           </figure>
-          <p class="fine-print usage-note">
-            ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
-          </p>
         </div>
         <figure class="usage-card">
           <img
@@ -62,6 +59,9 @@
           </figcaption>
         </figure>
       </div>
+      <p class="fine-print usage-note">
+        ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
+      </p>
     </div>
   </section>
 </template>
@@ -98,6 +98,15 @@
     width: 90%;
     text-align: center;
   }
+
+  :where([data-template="13"])
+    .usage-grid
+    > :nth-child(3)
+    .usage-card
+    figcaption {
+    top: 70%;
+  }
+
   :where([data-template="13"]) .usage-card h3 {
     letter-spacing: 0.06em;
     font-size: clamp(14px, 3.5vw, 22px);
@@ -112,7 +121,8 @@
   :where([data-template="13"]) .usage-note {
     letter-spacing: 0.03em;
     margin-top: 10px;
-    font-size: clamp(8px, 2vw, 11px);
+    font-size: clamp(10px, 2vw, 12px);
+    text-align: left;
   }
   @media (min-width: 768px) {
     :where([data-template="13"]) .usage-section {
@@ -134,6 +144,7 @@
     }
     :where([data-template="13"]) .usage-note {
       text-align: left;
+      margin-left: calc(50% + 12px);
     }
   }
 </style>

@@ -1,0 +1,144 @@
+<template>
+  <section class="smile-scene" aria-label="刷對形狀，齒縫更好刷">
+    <img
+      class="smile-blue"
+      src="assets/image/home/bg_2.png"
+      alt=""
+      width="991"
+      height="1080"
+      decoding="async"
+    />
+    <img
+      class="smile-brush"
+      src="assets/image/home/toothbrush_1.png"
+      alt="金字塔刷毛的牙刷特寫"
+      width="554"
+      height="4901"
+      decoding="async"
+    />
+    <div class="smile-copy">
+      <h2>
+        <img
+          src="assets/image/home/text.png"
+          alt="刷對形狀"
+          width="484"
+          height="148"
+          decoding="async"
+        />
+      </h2>
+      <p>齒縫更好刷，潔牙更細緻</p>
+    </div>
+  </section>
+</template>
+
+<style>
+  :where([data-template="a"]) .smile-scene {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1000 / 2060;
+    background: #f7efe8 url("assets/image/home/bg_1.png") 75% center / auto 100%
+      no-repeat;
+  }
+  :where([data-template="a"]) .smile-blue {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left;
+    clip-path: polygon(0 0, 20% 0, 70.4% 50%, 20% 100%, 0 100%);
+  }
+  :where([data-template="a"]) .smile-brush {
+    position: absolute;
+    top: 34%;
+    left: 4%;
+    height: 250%;
+    width: auto;
+    max-width: none;
+  }
+  :where([data-template="a"]) .smile-copy {
+    position: absolute;
+    bottom: 8%;
+    left: 34%;
+    width: 60%;
+    text-align: center;
+  }
+  :where([data-template="a"]) .smile-copy h2 {
+    width: 95%;
+    margin-inline: auto;
+  }
+  :where([data-template="a"]) .smile-copy p {
+    /* margin-top: 10px; */
+    font-size: clamp(14px, 3.9vw, 28px);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    :where([data-template="a"]) .smile-scene {
+      aspect-ratio: auto;
+      height: 100dvh;
+      background-size: cover;
+      background-position: center;
+    }
+    :where([data-template="a"]) .smile-blue {
+      /* Match the upright brush tip from ID3, with a small responsive gap. */
+      --upright-brush-length: min(420dvh, 236.25vw);
+      --blue-tip-gap: clamp(64px, 9.1vw, 175px);
+      width: calc(18.5vw + var(--upright-brush-length) * 0.1122219955 + var(--blue-tip-gap));
+      object-fit: cover;
+      object-position: left center;
+      /* Keep the edges parallel to the brush, regardless of screen aspect ratio. */
+      clip-path: polygon(
+        0 0,
+        max(0px, calc(100% - 24.4691dvh)) 0,
+        100% 50%,
+        max(0px, calc(100% - 24.1132dvh)) 100%,
+        0 100%
+      );
+    }
+    :where([data-template="a"]) .smile-brush {
+      height: min(420%, 236.25vw);
+      top: 25%;
+      left: 18.5%;
+    }
+    :where([data-template="a"]) .smile-copy {
+      top: 45%;
+      bottom: auto;
+      left: 57%;
+      width: 25.5%;
+    }
+    :where([data-template="a"]) .smile-copy p {
+      font-size: 1.55vw;
+      /* margin-top: 1vw; */
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1439px) {
+    :where([data-template="a"]) .smile-scene {
+      background-position: 82% center;
+    }
+  }
+
+  body.fv-ready :where([data-template="a"]) .smile-brush {
+    visibility: hidden;
+  }
+  @media (max-width: 767px) {
+    :where([data-template="a"]) .smile-scene {
+      background-image:
+        linear-gradient(to bottom, transparent 48%, #f7efe8 70%),
+        url("assets/image/home/bg_1.png");
+      background-size:
+        100% 100%,
+        auto 70%;
+      background-position:
+        center,
+        calc(82% + 16.5vw) 0;
+      background-repeat: no-repeat;
+    }
+  }
+
+  body.fv-ready :where([data-template="a"]) .smile-blue {
+    transform: translate3d(-105%, 0, 0);
+    will-change: transform;
+  }
+</style>

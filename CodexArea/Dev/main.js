@@ -28,6 +28,7 @@
     const link = event.target.closest("a[data-go]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    if (link.dataset.go === "products") window.haOpening?.playProducts();
     const hash = "#" + link.dataset.go;
     if (location.hash !== hash) history.pushState(null,"",hash);
     route(hash);

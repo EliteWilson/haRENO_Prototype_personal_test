@@ -1,6 +1,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import re, shutil, argparse
+from beta_assets import referenced_assets
 BASE=Path(__file__).resolve().parent
 DEV=BASE/'Dev'
 arguments=argparse.ArgumentParser(description='Compile Dev templates into a static Beta package.')
@@ -61,14 +62,21 @@ body:not(.js-enabled) .feature-viewport { overflow: visible; cursor: auto; user-
 body:not(.js-enabled) .feature-track { display: block; height: auto; }
 body:not(.js-enabled) .feature-panel { height: auto; padding-bottom: 50px; }
 body:not(.js-enabled) .feature-pagination { display: none; }
+body:not(.js-enabled) .desktop-features { display: block; }
+body:not(.js-enabled) .m-feature-scroll { display: none; }
 ''')
 js.append((DEV/'main.js').read_text(encoding='utf-8'))
 js.append('document.body.dataset.ready = "true";\nwindow.dispatchEvent(new Event("ha:ready"));\n')
+documents={'index.html':html, 'main.css':'\n'.join(css), 'main.js':'\n'.join(js)}
+assets=referenced_assets(DEV,documents)
 if OUT.exists(): raise SystemExit('Output exists; refusing to overwrite: '+str(OUT))
 OUT.mkdir(parents=True)
 (OUT/'index.html').write_text(html,encoding='utf-8')
 (OUT/'main.css').write_text('\n'.join(css),encoding='utf-8')
 (OUT/'main.js').write_text('\n'.join(js),encoding='utf-8')
-shutil.copytree(DEV/'assets',OUT/'assets')
+for relative in sorted(assets):
+    target=OUT/relative
+    target.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(DEV/relative,target)
 assert '<template' not in html and '<slot' not in html
-print('Built Demo/'+version+': '+str(len(parser.order))+' static templates')
+print('Built Demo/'+version+': '+str(len(parser.order))+' static templates, '+str(len(assets))+' referenced assets')

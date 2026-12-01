@@ -30,7 +30,10 @@
       fetchpriority="high"
     />
     <div class="fv-opening" id="fv-opening" hidden="">
-      <div class="fv-opening-logo">HaRENO/</div>
+      <div class="fv-opening-logo">
+        <img class="fv-opening-home-logo" src="assets/image/home/logo_white.png" alt="HaRENO/" width="1200" height="228" decoding="async" />
+        <img class="fv-opening-product-logo" src="assets/image/home/logo_gray.png" alt="HaRENO/" width="600" height="114" decoding="async" />
+      </div>
       <div class="fv-opening-triangle"></div>
       <svg
         class="fv-opening-cover"
@@ -303,6 +306,41 @@
     position: absolute;
     animation: fvUnlock 3.08s linear both;
   }
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] {
+    background: #ffda69;
+    animation: productOpeningOff 2s linear both;
+  }
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-logo {
+    color: var(--ink);
+    animation: productLogoIntro 2s ease both;
+  }
+  :where([data-template="03"]) .fv-opening-product-logo { display: none; }
+  :where([data-template="03"]) .fv-opening-home-logo {
+    width: 4.6em;
+    max-width: 80vw;
+    height: auto;
+  }
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-home-logo { display: none; }
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-product-logo {
+    display: block;
+    width: 4.6em;
+    max-width: 80vw;
+    height: auto;
+  }
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-triangle,
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-cover,
+  :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-unlock-cue {
+    display: none;
+  }
+  @keyframes productLogoIntro {
+    0% { opacity: 0; transform: scale(.96); }
+    22%, 48% { opacity: 1; transform: scale(1); }
+    72%, 100% { opacity: 0; transform: scale(1); }
+  }
+  @keyframes productOpeningOff {
+    0%, 72% { opacity: 1; }
+    100% { opacity: 0; }
+  }
   @keyframes fvUnlock {
     from {
       opacity: 0;
@@ -323,10 +361,18 @@
   const blue = smile.querySelector(".smile-blue");
   blue.loading = "eager";
   const opening = root.querySelector("#fv-opening");
+  // Share the same overlay across home and product routes without duplicating SVG IDs.
+  const openingHost = document.createElement("div");
+  openingHost.dataset.template = "03";
+  openingHost.append(opening);
+  document.body.append(openingHost);
   let openingLocked = false;
+  let openingRoute = "home";
   let openingInitialized = false;
   const openingSessionKey = "hareno:opening-seen";
+  const replayAnimations = new URLSearchParams(location.search).get("ani") === "true";
   function hasSeenOpening() {
+    if (replayAnimations) return false;
     try {
       return sessionStorage.getItem(openingSessionKey) === "1";
     } catch {
@@ -338,15 +384,33 @@
   let blueAnimation = null;
   let lastProgress = 0;
   function closeOpening() {
+    const wasActive = openingLocked;
     window.haOpeningGate?.release();
     openingLocked = false;
     opening.hidden = true;
     clearTimeout(openingTimer);
     document.documentElement.classList.remove("fv-opening-locked");
+    if (wasActive) window.dispatchEvent(new Event("ha:opening-end"));
+  }
+  function playOpening(route = "home") {
+    if (motion.matches || openingLocked) return false;
+    opening.hidden = true;
+    // Flush the hidden state so the original CSS animations restart on entry.
+    void opening.offsetWidth;
+    opening.dataset.openingRoute = route;
+    opening.hidden = false;
+    openingRoute = route;
+    openingLocked = true;
+    document.documentElement.classList.add("fv-opening-locked");
+    window.haOpeningGate?.release();
+    window.dispatchEvent(new Event("ha:opening-start"));
+    openingTimer = setTimeout(closeOpening, route === "products" ? 2300 : 4300);
+    return true;
   }
   function initializeOpening() {
     if (openingInitialized) return;
     openingInitialized = true;
+    if (openingLocked) return;
     const header = document.querySelector(".site-header").offsetHeight;
     if (
       hasSeenOpening() ||
@@ -359,20 +423,31 @@
       return;
     }
     try {
-      sessionStorage.setItem(openingSessionKey, "1");
+      if (!replayAnimations) sessionStorage.setItem(openingSessionKey, "1");
     } catch {
       /* Storage may be blocked. */
     }
-    opening.hidden = false;
-    openingLocked = true;
-    document.documentElement.classList.add("fv-opening-locked");
-    window.haOpeningGate?.release();
-    openingTimer = setTimeout(closeOpening, 4300);
+    playOpening();
   }
+  let productsOpeningSeen = false;
+  try {
+    productsOpeningSeen = sessionStorage.getItem("hareno:products-opening-seen") === "1";
+  } catch {}
+  window.haOpening = {
+    get active() { return openingLocked; },
+    playProducts() {
+      if ((productsOpeningSeen && !replayAnimations) || motion.matches) return;
+      productsOpeningSeen = true;
+      openingInitialized = true;
+      try { if (!replayAnimations) sessionStorage.setItem("hareno:products-opening-seen", "1"); } catch {}
+      playOpening("products");
+    },
+  };
   opening.addEventListener("animationend", (event) => {
     if (
       event.animationName === "fvUnlock" ||
-      event.animationName === "openingOff"
+      event.animationName === "openingOff" ||
+      (event.target === opening && event.animationName === "productOpeningOff")
     )
       closeOpening();
   });
@@ -465,10 +540,11 @@
       displayedMove = null;
       previousFrameTime = null;
       windowLayer.hidden = true;
-      closeOpening();
+      if (openingRoute === "home") closeOpening();
       return;
     }
     windowLayer.hidden = false;
+    if (openingRoute === "products" && openingLocked) closeOpening();
     const first = hero.getBoundingClientRect();
     const second = smile.getBoundingClientRect();
     const header = document.querySelector(".site-header").offsetHeight;

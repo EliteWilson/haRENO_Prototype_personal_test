@@ -287,7 +287,9 @@
         <article class="m-panel m-intro-panel" data-group="0" data-panel="0" aria-label="0-1 刷頭前導">
           <div class="m-intro-art">
             <img class="m-intro-chevron" src="assets/image/home/hero_deco.png" alt="" width="590" height="165">
-            <img class="m-intro-brush" src="assets/image/home/toothbrush_2.png" alt="金字塔形刷毛牙刷" width="1200" height="136">
+            <div class="m-intro-brush-motion">
+              <img class="m-intro-brush" src="assets/image/home/toothbrush_2.png" alt="金字塔形刷毛牙刷" width="1200" height="136">
+            </div>
           </div>
         </article>
 <article class="m-panel" data-group="0" data-panel="1" aria-label="亮點01"><div class="m-card"><div class="feature-copy m-copy"><span class="feature-number">01</span><div><h3>金字塔形刷毛</h3><p>
@@ -881,6 +883,15 @@
     z-index: 2;
     pointer-events: none;
   }
+  :where([data-template="10"]) .m-intro-brush-motion {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform-origin: 50% calc(50% + 10.533333vw);
+    transform: translate3d(var(--intro-enter-x, 100vw), 0, 0) rotate(var(--intro-turn-angle, -90deg));
+    will-change: transform;
+    pointer-events: none;
+  }
   :where([data-template="10"]) .m-intro-chevron {
     position: absolute;
     top: calc(50% - 18vw);
@@ -1297,15 +1308,17 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
   const smooth = v => { v=clamp(v); return v*v*(3-2*v); };
-  let frame=0, lastY=scrollY, up=0, down=0, hideRequested=false;
-  let introShown=false, active=-1, drag=null, navigationFrame=0;
+  let frame=0, lastY=scrollY, down=0, hideRequested=false, lastSettledSlide=-1;
+  let introShown=false, introReady=false, introRevealTimer=0, active=-1, drag=null, navigationFrame=0;
+  const introArt=mobile.querySelector('.m-intro-art');
   let wheelUsed=false, wheelDirection=0, wheelDistance=0, wheelTimer=0;
   let displayedNavHide=0, previousNavFrame=null;
   function geometry() {
     const headerHeight=header.offsetHeight;
     const step=innerHeight;
-    const hold=step*.28;
-    return {headerHeight,step,hold,start:mobile.getBoundingClientRect().top+scrollY-headerHeight,travel:hold+step*3};
+    const turnEnd=step*.45;
+    const hold=step*.7;
+    return {headerHeight,step,hold,turnEnd,entry:step*.55,start:mobile.getBoundingClientRect().top+scrollY-headerHeight,travel:hold+step*3};
   }
   function fullyPinned(){
     if(!preference.matches || document.body.dataset.page!=='product' || document.body.classList.contains('menu-open'))return false;
@@ -1341,7 +1354,14 @@
     const distance=scrollY-g.start;
     const inside=distance>=-1 && distance<=g.travel+g.headerHeight+1;
     const position=clamp((distance-g.hold)/g.step,0,3);
+    const index=Math.round(position);
     const collapse=smooth(position/.85);
+    // Reveal only after returning to a previous card, not during small reverse drags.
+    if(!inside)lastSettledSlide=-1;
+    else if(!drag && Math.abs(position-index)<.002){
+      if(lastSettledSlide>=0 && index<lastSettledSlide)hideRequested=false;
+      lastSettledSlide=index;
+    }
     if(!inside || position<.025)hideRequested=false;
     if(document.body.classList.contains('menu-open'))hideRequested=false;
     const targetHidden=inside && hideRequested ? collapse : 0;
@@ -1364,7 +1384,6 @@
     pin.style.setProperty('--roof-title-opacity',1-collapse);
     roof.querySelector('h2').setAttribute('aria-hidden',String(collapse>.99));
     track.style.transform=`translate3d(${-position*viewport.clientWidth}px,0,0)`;
-    const index=Math.round(position);
     pagination.hidden=inside && index>0 && hidden<.995;
     pin.dataset.group=panels[index].dataset.group;
     mobile.dataset.slidePosition=position.toFixed(4);
@@ -1376,12 +1395,24 @@
       buttons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
       mobile.querySelector('.m-live').textContent=index===0?'刷頭前導，第1張，共4張':`亮點0${index}，第${index+1}張，共4張`;
     }
-    if(position<.15 && !introShown){
-      const brush=mobile.querySelector('.m-intro-brush').getBoundingClientRect();
-      if(brush.top<innerHeight && brush.bottom>Math.max(0,header.getBoundingClientRect().bottom)){
-        introShown=true;mobile.querySelector('.m-intro-art').classList.add('revealed');
-      }
+    // Once the chevron has finished entering, keep the final pose on return visits.
+    const entry=introReady?1:smooth((distance+g.entry)/g.entry);
+    const turn=introReady?1:smooth(distance/g.turnEnd);
+    introArt.style.setProperty('--intro-enter-x',(innerWidth*(1-entry))+'px');
+    introArt.style.setProperty('--intro-turn-angle',(-90*(1-turn))+'deg');
+    mobile.dataset.introEntry=entry.toFixed(4);
+    mobile.dataset.introTurn=turn.toFixed(4);
+    if(turn>=.9999 && !introShown){
+      introShown=true;
+      introArt.classList.add('revealed');
+      if(reduced.matches)introReady=true;
+      else introRevealTimer=setTimeout(()=>{introReady=true;schedule();},700);
+    }else if(turn<.9999 && introShown){
+      introShown=false;introReady=false;
+      clearTimeout(introRevealTimer);
+      introArt.classList.remove('revealed');
     }
+    mobile.dataset.introReady=String(introReady);
     pin.classList.toggle('m-touch-locked',fullyPinned());
     fitMedia();
     if(navAnimating)schedule();
@@ -1402,6 +1433,11 @@
   }
   function navigate(index){
     const g=geometry();
+    // Complete the intro turn and chevron before a forward gesture can change cards.
+    if(index>0 && scrollY<g.start+g.hold && !introReady){
+      if(scrollY<g.start+g.turnEnd-1)animateTo(g.start+g.turnEnd);
+      return;
+    }
     if(index<0){animateTo(Math.max(0,g.start-90));return;}
     if(index>3){animateTo(g.start+g.travel+g.headerHeight+90);return;}
     animateTo(g.start+(index===0?0:g.hold+index*g.step));
@@ -1412,7 +1448,6 @@
     const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
     if(!delta)return;
     const direction=Math.sign(delta),index=Math.max(0,active);
-    if(direction<0){hideRequested=false;schedule();}
     if((index===0 && direction<0)||(index===3 && direction>0)){
       if(!wheelUsed){stopNavigation();return;}
     }
@@ -1450,7 +1485,8 @@
     }
     if(drag.axis){
       event.preventDefault();const g=geometry(),distance=drag.axis==='x'?dx/viewport.clientWidth:dy/pin.clientHeight;
-      scrollTo({top:clamp(drag.scroll-distance*(g.step+(drag.index===0?g.hold:0)),g.start,g.start+g.travel),behavior:'instant'});
+      const max=drag.index===0 && !introReady?g.start+g.turnEnd:g.start+g.travel;
+      scrollTo({top:clamp(drag.scroll-distance*(g.step+(drag.index===0?g.hold:0)),g.start,max),behavior:'instant'});
     }
   });
   function endDrag(event){
@@ -1466,8 +1502,8 @@
   pin.addEventListener('pointerup',endDrag);pin.addEventListener('pointercancel',endDrag);
   window.addEventListener('scroll',()=>{
     const delta=scrollY-lastY;lastY=scrollY;
-    if(delta<0){up-=delta;down=0;if(up>=5)hideRequested=false;}
-    if(delta>0){down+=delta;up=0;if(down>=8)hideRequested=true;}
+    if(delta<0)down=0;
+    if(delta>0){down+=delta;if(down>=8)hideRequested=true;}
     schedule();
   },{passive:true});
   window.addEventListener('resize',resize);preference.addEventListener('change',resize);
@@ -1477,7 +1513,7 @@
     stopNavigation();
     drag=null;
     viewport.classList.remove('dragging');
-    hideRequested=false;up=0;down=0;lastY=scrollY;
+    hideRequested=false;down=0;lastY=scrollY;lastSettledSlide=-1;
     wheelUsed=false;wheelDirection=0;wheelDistance=0;
     clearTimeout(wheelTimer);
     schedule();
