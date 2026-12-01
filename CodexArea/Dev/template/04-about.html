@@ -54,7 +54,7 @@
   content: "";
   position: absolute;
   inset: 0 0 6%;
-  background: #ffffff25;
+  background: #ffffff26;
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
   z-index: -1;
 }
@@ -103,7 +103,7 @@
   margin-top: 28px;
   font-size: 9px;
   line-height: 1.7;
-  color: #c1e4f5;
+  color: #ffffff;
 }
 @media (min-width: 768px) {
   :where([data-template="04"]) .about-section {
@@ -138,6 +138,9 @@
     font-size: clamp(9px, .65vw, 12px);
   }
 }
+
+/* Designer typography: preserve existing sizes and spacing. */
+:where([data-template="04"]) .about-notes { font-weight: 400; }
 </style>
 
 <script>

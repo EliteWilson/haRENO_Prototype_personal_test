@@ -175,14 +175,14 @@
     width: 36%;
     height: 15%;
     padding: 10% 2px 0;
-    background: #69b64d;
+    background: #65b251;
     color: white;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
     text-align: center;
     font-size: clamp(17px, 4.2vw, 28px);
   }
   :where([data-template="09"]) .classic .choice-label {
-    background: #ff5100;
+    background: #fd4b00;
   }
   :where([data-template="09"]) .choice-qualities {
     position: absolute;
@@ -206,8 +206,8 @@
     position: absolute;
     left: 0;
     top: -0.15em;
-    color: #69b64d;
-    border: 1px solid #92988c;
+    color: #65b251;
+    border: 1px solid #4d5357;
     border-radius: 2px;
     width: 1em;
     height: 1.1em;
@@ -216,7 +216,7 @@
     font-weight: 400;
   }
   :where([data-template="09"]) .classic li::before {
-    color: #ff5100;
+    color: #fd4b00;
   }
   @media (min-width: 768px) {
     :where([data-template="09"]) .products-intro {
@@ -347,6 +347,10 @@
       animation: none;
     }
   }
+
+/* Designer typography: preserve existing sizes and spacing. */
+:where([data-template="09"]) .choice-qualities li,
+:where([data-template="09"]) .choice-qualities li::before { font-weight: 500; }
 </style>
 
 <script>

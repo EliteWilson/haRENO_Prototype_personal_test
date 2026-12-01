@@ -68,7 +68,7 @@
 
 <style>
   :where([data-template="16"]) .site-footer {
-    background: #fed04f;
+    background: var(--footer-yellow);
     padding: 26px 0 20px;
     text-align: center;
   }
@@ -80,10 +80,10 @@
     font-style: normal;
     font-size: 11px;
     line-height: 1.7;
-    color: #898260;
+    color: #4d5357;
   }
   :where([data-template="16"]) .footer-meta {
-    border-top: 1px solid #ad9f5d;
+    border-top: 1px solid #6f6f6f;
     margin-top: 14px;
     padding-top: 12px;
   }
@@ -104,7 +104,7 @@
   :where([data-template="16"]) .footer-meta p {
     font-size: 11px;
     line-height: 1.7;
-    color: #898260;
+    color: #4d5357;
   }
   @media (min-width: 768px) {
     :where([data-template="16"]) .site-footer {
@@ -135,12 +135,12 @@
       height: 40px;
     }
     :where([data-template="16"]) .line-icon {
-      display: grid;
+      display: none;
       place-items: center;
       width: 40px;
       height: 40px;
       background: white;
-      color: #ffce4e;
+      color: #fed04f;
       border-radius: 11px;
       font-size: 10px;
       font-weight: 700;

@@ -33,7 +33,7 @@
   z-index: 100;
   inset: 0 0 auto;
   height: var(--header-height);
-  background: #fffefa;
+  background: #ffffff;
 }
 :where([data-template="00"]) .header-inner {
   height: 100%;
@@ -64,7 +64,7 @@
   display: block;
   height: 1px;
   width: 100%;
-  background: #6c7477;
+  background: #4d5357;
 }
 :where([data-template="00"]) .menu-toggle[aria-expanded="true"] span:first-child {
   transform: translateY(9px) rotate(45deg);
@@ -87,11 +87,31 @@
     align-items: center;
     gap: clamp(26px, 3vw, 58px);
     font-size: clamp(13px, .88vw, 17px);
-    font-weight: 700;
-    color: #404746;
+    font-weight: 400;
+    color: #4d5357;
   }
   :where([data-template="00"]) .desktop-nav a {
     white-space: nowrap;
+    position: relative;
+  }
+  :where([data-template="00"]) .site-header {
+    background: rgba(255, 255, 255, .9);
+  }
+  :where([data-template="00"]) .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .2s ease;
+  }
+  :where([data-template="00"]) .desktop-nav a:hover::after,
+  :where([data-template="00"]) .desktop-nav a.active::after {
+    transform: scaleX(1);
   }
   :where([data-template="00"]) .menu-toggle {
     display: none;
@@ -104,7 +124,7 @@
 }
 
 @media(max-width:1023px) {
-  body.menu-open :where([data-template="00"]) .site-header { background: linear-gradient(110deg,var(--blue) 0 48%,var(--yellow) 48% 100%); }
+  body.menu-open :where([data-template="00"]) .site-header { background: linear-gradient(110deg,var(--blue) 0 48%,var(--footer-yellow) 48% 100%); }
   body.menu-open :where([data-template="00"]) .site-logo img { filter: brightness(0) invert(1); }
 }
 </style>

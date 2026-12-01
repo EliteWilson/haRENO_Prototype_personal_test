@@ -1,0 +1,596 @@
+{
+  "font": {
+    "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "noto": true,
+    "outfit": false
+  },
+  "layouts": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -38.671875,
+          "width": 261.890625,
+          "content": 262
+        },
+        {
+          "overflow": -38.671875,
+          "width": 261.890625,
+          "content": 262
+        },
+        {
+          "overflow": -16.75,
+          "width": 261.890625,
+          "content": 262
+        },
+        {
+          "overflow": -38.671875,
+          "width": 261.890625,
+          "content": 262
+        }
+      ],
+      "shop": [
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        },
+        {
+          "width": 189,
+          "content": 189
+        }
+      ],
+      "heroFont": "50px",
+      "heading": "40px"
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -26.9375,
+          "width": 194.390625,
+          "content": 194
+        },
+        {
+          "overflow": -26.9375,
+          "width": 194.390625,
+          "content": 194
+        },
+        {
+          "overflow": -10.140625,
+          "width": 194.390625,
+          "content": 194
+        },
+        {
+          "overflow": -26.9375,
+          "width": 194.390625,
+          "content": 194
+        }
+      ],
+      "shop": [
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        },
+        {
+          "width": 142,
+          "content": 142
+        }
+      ],
+      "heroFont": "37.5px",
+      "heading": "30px"
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -36.671875,
+          "width": 213.1875,
+          "content": 213
+        },
+        {
+          "overflow": -36.671875,
+          "width": 213.1875,
+          "content": 213
+        },
+        {
+          "overflow": -21.15625,
+          "width": 213.1875,
+          "content": 213
+        },
+        {
+          "overflow": -36.671875,
+          "width": 213.1875,
+          "content": 213
+        }
+      ],
+      "shop": [
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        },
+        {
+          "width": 172,
+          "content": 172
+        }
+      ],
+      "heroFont": "35.5729px",
+      "heading": "28.4583px"
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -22.15625,
+          "width": 157.78125,
+          "content": 158
+        },
+        {
+          "overflow": -22.15625,
+          "width": 157.78125,
+          "content": 158
+        },
+        {
+          "overflow": -11.078125,
+          "width": 157.78125,
+          "content": 158
+        },
+        {
+          "overflow": -22.171875,
+          "width": 157.78125,
+          "content": 158
+        }
+      ],
+      "shop": [
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        },
+        {
+          "width": 129,
+          "content": 129
+        }
+      ],
+      "heroFont": "26.6667px",
+      "heading": "22px"
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -11.015625,
+          "width": 130.125,
+          "content": 130
+        },
+        {
+          "overflow": -11.015625,
+          "width": 130.125,
+          "content": 130
+        },
+        {
+          "overflow": 1.3125,
+          "width": 130.125,
+          "content": 130
+        },
+        {
+          "overflow": -11.015625,
+          "width": 130.140625,
+          "content": 130
+        }
+      ],
+      "shop": [
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        }
+      ],
+      "heroFont": "22px",
+      "heading": "22px"
+    },
+    {
+      "size": [
+        767,
+        944
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -51.203125,
+          "width": 284.5,
+          "content": 285
+        },
+        {
+          "overflow": -51.203125,
+          "width": 284.515625,
+          "content": 285
+        },
+        {
+          "overflow": -34.03125,
+          "width": 284.5,
+          "content": 285
+        },
+        {
+          "overflow": -51.203125,
+          "width": 284.515625,
+          "content": 285
+        }
+      ],
+      "shop": [
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        },
+        {
+          "width": 233,
+          "content": 233
+        }
+      ],
+      "heroFont": "38px",
+      "heading": "19px"
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -20.546875,
+          "width": 157.125,
+          "content": 157
+        },
+        {
+          "overflow": -20.546875,
+          "width": 157.125,
+          "content": 157
+        },
+        {
+          "overflow": -7.71875,
+          "width": 157.125,
+          "content": 157
+        },
+        {
+          "overflow": -20.546875,
+          "width": 157.125,
+          "content": 157
+        }
+      ],
+      "shop": [
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        },
+        {
+          "width": 130,
+          "content": 130
+        }
+      ],
+      "heroFont": "23.22px",
+      "heading": "19px"
+    },
+    {
+      "size": [
+        393,
+        852
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -17.375,
+          "width": 143.140625,
+          "content": 143
+        },
+        {
+          "overflow": -17.375,
+          "width": 143.15625,
+          "content": 143
+        },
+        {
+          "overflow": -5.734375,
+          "width": 143.140625,
+          "content": 143
+        },
+        {
+          "overflow": -17.375,
+          "width": 143.15625,
+          "content": 143
+        }
+      ],
+      "shop": [
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        },
+        {
+          "width": 118,
+          "content": 118
+        }
+      ],
+      "heroFont": "21.222px",
+      "heading": "19px"
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "overflow": 0,
+      "usage": [
+        {
+          "overflow": -6.234375,
+          "width": 115.546875,
+          "content": 116
+        },
+        {
+          "overflow": 9.15625,
+          "width": 115.5625,
+          "content": 116
+        },
+        {
+          "overflow": 6.640625,
+          "width": 115.546875,
+          "content": 116
+        },
+        {
+          "overflow": 9.15625,
+          "width": 115.5625,
+          "content": 116
+        }
+      ],
+      "shop": [
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        },
+        {
+          "width": 96,
+          "content": 96
+        }
+      ],
+      "heroFont": "17.28px",
+      "heading": "19px"
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

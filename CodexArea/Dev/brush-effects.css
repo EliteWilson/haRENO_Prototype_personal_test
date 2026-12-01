@@ -42,7 +42,7 @@
   max-width: none;
   left: calc(var(--brush-width) * -0.3636363636);
   top: calc(var(--brush-length) * -0.064453125);
-  filter: drop-shadow(2px 4px 3px #13364835);
+  filter: drop-shadow(2px 4px 3px #4d535735);
 }
 .brush-test-controls {
   position: fixed;
@@ -55,19 +55,19 @@
   gap: 8px;
   max-width: calc(100vw - 28px);
   padding: 10px 12px;
-  border: 1px solid #c4d9df;
+  border: 1px solid #0073bd33;
   border-radius: 10px;
   background: #ffffffed;
-  color: #173d4e;
-  box-shadow: 0 4px 24px #173d4e20;
+  color: #4d5357;
+  box-shadow: 0 4px 24px #4d535720;
   font: 12px/1.5 "Segoe UI", "Microsoft JhengHei", sans-serif;
 }
 .brush-test-controls span { flex-basis: 100%; font-size: 11px; }
 .brush-test-controls button {
-  border: 1px solid #b9d3dc;
+  border: 1px solid #0073bd4d;
   border-radius: 5px;
-  background: #edf6f8;
-  color: #173d4e;
+  background: #f8fbfd;
+  color: #4d5357;
   padding: 5px 10px;
   font: inherit;
   cursor: pointer;

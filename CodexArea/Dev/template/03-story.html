@@ -54,7 +54,7 @@
         <rect
           width="1000"
           height="1000"
-          fill="#ffda69"
+          fill="#fed04f"
           mask="url(#fvOpeningCutout)"
         /></svg
       ><span class="fv-opening-unlock-cue" aria-hidden="true"></span>
@@ -67,7 +67,7 @@
     position: relative;
     overflow: hidden;
     aspect-ratio: 1000 / 1900;
-    background: #ffda69 url("assets/image/home/hero-bg.png") center / auto 100%;
+    background: #fed04f url("assets/image/home/hero-bg.png") center / auto 100%;
   }
   :where([data-template="03"]) .hero-title {
     position: absolute;
@@ -88,7 +88,7 @@
     letter-spacing: 0.035em;
   }
   :where([data-template="03"]) .hero-title strong {
-    border-left: 1px solid #8f885c;
+    border-left: 1px solid #4d5357;
     padding-left: 0.5em;
     color: var(--blue);
     font-weight: 600;
@@ -307,7 +307,7 @@
     animation: fvUnlock 3.08s linear both;
   }
   :where([data-template="03"]) .fv-opening[data-opening-route="products"] {
-    background: #ffda69;
+    background: #fed04f;
     animation: productOpeningOff 2s linear both;
   }
   :where([data-template="03"]) .fv-opening[data-opening-route="products"] .fv-opening-logo {
@@ -353,6 +353,9 @@
   html.fv-opening-locked body {
     overscroll-behavior: none;
   }
+
+/* Designer typography: preserve existing sizes and spacing. */
+:where([data-template="03"]) .hero-title strong { font-weight: 700; }
 </style>
 
 <script>

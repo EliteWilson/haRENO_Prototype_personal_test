@@ -6,16 +6,16 @@
       </div>
 
       <div class="menu-links">
-        <a class="menu-link" href="#home" data-go="home"><span class="menu-number">01</span><span class="menu-link-title">首頁<small>HOME</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-        <a class="menu-link" href="#about" data-go="about"><span class="menu-number">02</span><span class="menu-link-title">關於我們<small>ABOUT</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-        <a class="menu-link" href="#products" data-go="products"><span class="menu-number">03</span><span class="menu-link-title">了解商品<small>PRODUCT</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-        <a class="menu-link" href="#faq" data-go="faq"><span class="menu-number">04</span><span class="menu-link-title">常見問題<small>FAQ</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-        <a class="menu-link" href="#channels" data-go="channels"><span class="menu-number">05</span><span class="menu-link-title">銷售通路<small>STORES</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a class="menu-link" href="#home" data-go="home"><span class="menu-number">01</span><span class="menu-link-title">首頁<small>HOME</small></span><span class="menu-arrow" aria-hidden="true"><span class="menu-arrow-icon"></span></span></a>
+        <a class="menu-link" href="#about" data-go="about"><span class="menu-number">02</span><span class="menu-link-title">關於我們<small>ABOUT</small></span><span class="menu-arrow" aria-hidden="true"><span class="menu-arrow-icon"></span></span></a>
+        <a class="menu-link" href="#products" data-go="products"><span class="menu-number">03</span><span class="menu-link-title">了解商品<small>PRODUCT</small></span><span class="menu-arrow" aria-hidden="true"><span class="menu-arrow-icon"></span></span></a>
+        <a class="menu-link" href="#faq" data-go="faq"><span class="menu-number">04</span><span class="menu-link-title">常見問題<small>FAQ</small></span><span class="menu-arrow" aria-hidden="true"><span class="menu-arrow-icon"></span></span></a>
+        <a class="menu-link" href="#channels" data-go="channels"><span class="menu-number">05</span><span class="menu-link-title">銷售通路<small>STORES</small></span><span class="menu-arrow" aria-hidden="true"><span class="menu-arrow-icon"></span></span></a>
       </div>
 
       <div class="menu-feature">
         <div><span>FIND YOUR HARENO</span><strong>找到適合你的潔淨手感。</strong><small>經典款與柔軟款，從喜歡的手感開始</small></div>
-        <a href="#products" data-go="products">了解商品 <b aria-hidden="true">↗</b></a>
+        <a href="#products" data-go="products">了解商品 <span class="menu-feature-arrow" aria-hidden="true"><span class="menu-arrow-icon"></span></span></a>
       </div>
     </div>
   </nav>
@@ -29,8 +29,8 @@
   left: 14px;
   top: 77px;
   background: var(--cream);
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow: 0 10px 35px rgba(77, 83, 87, 0.16);
+  border: 1px solid rgba(77, 83, 87, 0.08);
   padding: 20px;
   border-radius: 12px;
   display: none;
@@ -46,7 +46,7 @@
   font-size: 18px;
   padding: 12px 10px;
   font-weight: 700;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(77, 83, 87, 0.07);
 }
 
 :where([data-template="01"]) .mobile-nav a:last-child {
@@ -65,7 +65,7 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    background: var(--yellow);
+    background: var(--footer-yellow);
     color: var(--dark);
     overflow-x: hidden;
     overflow-y: auto;
@@ -96,7 +96,7 @@ body.at-intro :where([data-template="01"]) .mobile-nav.open { top: 70px; }
 :where([data-template="01"]) .menu-links { position: relative; z-index: 1; display: flex; flex-direction: column; }
 :where([data-template="01"]) .mobile-nav .menu-link {
     display: grid; grid-template-columns: minmax(0, 1fr) 24px 24px; align-items: center; gap: 8px;
-    padding: 10px 0; min-height: 66px; border: 0; border-bottom: 1px solid rgba(5,110,186,.3);
+    padding: 10px 0; min-height: 66px; border: 0; border-bottom: 1px solid rgba(0,115,189,.3);
     font-size: inherit; font-weight: 400; transform: translateY(26px); opacity: 0;
     transition: transform .55s var(--ease), opacity .45s, color .25s, padding .25s;
   }
@@ -112,7 +112,7 @@ body.at-intro :where([data-template="01"]) .mobile-nav.open { top: 70px; }
 :where([data-template="01"]) .menu-link-title small { color: var(--blue); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
 :where([data-template="01"]) .menu-link.active .menu-link-title { color: var(--blue); }
 :where([data-template="01"]) .menu-arrow { grid-column: 3; grid-row: 1; justify-self: end; color: var(--blue); font-size: 22px; font-weight: 300; transition: transform .3s; }
-:where([data-template="01"]) .menu-link:hover .menu-arrow { transform: translate(3px, -3px); }
+:where([data-template="01"]) .menu-link:hover .menu-arrow { transform: translateX(2px); }
 :where([data-template="01"]) .menu-feature { gap: 14px; margin-top: auto; margin-inline: calc(-1 * var(--menu-gutter)); padding: 18px var(--menu-gutter); background: var(--blue); color: white; }
 :where([data-template="01"]) .menu-feature div { display: flex; flex-direction: column; gap: 4px; }
 :where([data-template="01"]) .menu-feature div span { font-size: 10px; letter-spacing: .17em; font-weight: 900; }
@@ -160,7 +160,7 @@ body.menu-locked { overflow: hidden; }
   }
   body:not(.at-intro) .story .nav { opacity: 0; pointer-events: none; }
   body.menu-locked:not(.at-intro) .global-bar {
-    background: var(--yellow);
+    background: var(--footer-yellow);
     border: 0;
     box-shadow: none;
     backdrop-filter: none;
@@ -228,7 +228,7 @@ body.menu-locked { overflow: hidden; }
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    background: var(--yellow);
+    background: var(--footer-yellow);
     color: var(--dark);
     overflow-x: hidden;
     overflow-y: auto;
@@ -258,7 +258,7 @@ body.menu-locked { overflow: hidden; }
   .menu-links { position: relative; z-index: 1; display: flex; flex-direction: column; }
   .mobile-nav .menu-link {
     display: grid; grid-template-columns: minmax(0, 1fr) 24px 24px; align-items: center; gap: 8px;
-    padding: 10px 0; min-height: 66px; border: 0; border-bottom: 1px solid rgba(5,110,186,.3);
+    padding: 10px 0; min-height: 66px; border: 0; border-bottom: 1px solid rgba(0,115,189,.3);
     font-size: inherit; font-weight: 400; transform: translateY(26px); opacity: 0;
     transition: transform .55s var(--ease), opacity .45s, color .25s, padding .25s;
   }
@@ -274,7 +274,7 @@ body.menu-locked { overflow: hidden; }
   .menu-link-title small { color: var(--blue); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
   .menu-link.active .menu-link-title { color: var(--blue); }
   .menu-arrow { grid-column: 3; grid-row: 1; justify-self: end; color: var(--blue); font-size: 22px; font-weight: 300; transition: transform .3s; }
-  .menu-link:hover .menu-arrow { transform: translate(3px, -3px); }
+  .menu-link:hover .menu-arrow { transform: translateX(2px); }
   .menu-feature { gap: 14px; margin-top: auto; margin-inline: calc(-1 * var(--menu-gutter)); padding: 18px var(--menu-gutter); background: var(--blue); color: white; }
   .menu-feature div { display: flex; flex-direction: column; gap: 4px; }
   .menu-feature div span { font-size: 10px; letter-spacing: .17em; font-weight: 900; }
@@ -308,6 +308,66 @@ body.menu-locked { overflow: hidden; }
   .site-header .menu-toggle[aria-expanded="true"] .menu-label-open { display:inline; }
   .site-header .menu-toggle[aria-expanded="true"] .menu-label-closed { display:none; }
   .site-header .menu-toggle .menu-icon { display:flex; flex-direction:column; justify-content:space-between; width:21px; height:17px; }
+}
+
+
+/* Same encoded SVG and loop as channel buttons, with the menu's existing color. */
+@media (max-width: 1023px) {
+  :where([data-template="01"]) .menu-arrow,
+  :where([data-template="01"]) .menu-feature-arrow {
+    display: block;
+    width: 24px;
+    height: 20px;
+    overflow: hidden;
+    flex: 0 0 24px;
+  }
+  :where([data-template="01"]) .menu-arrow-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2025%22%3E%3Cpath%20d%3D%22M3%2015H27M20%208c0%204%203%206%207%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2025%22%3E%3Cpath%20d%3D%22M3%2015H27M20%208c0%204%203%206%207%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    animation: menu-arrow-spring 2.4s ease infinite;
+  }
+}
+@keyframes menu-arrow-spring {
+    0%,
+    32% {
+      transform: translateX(0);
+      animation-timing-function: ease-in-out;
+    }
+    42% {
+      transform: translateX(-4px);
+      animation-timing-function: ease-in;
+    }
+    60% {
+      transform: translateX(120%);
+      opacity: 1;
+    }
+    60.01% {
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+    62% {
+      transform: translateX(-120%);
+      opacity: 1;
+      animation-timing-function: ease-out;
+    }
+    81% {
+      transform: translateX(3px);
+    }
+    89% {
+      transform: translateX(-1px);
+    }
+    96%,
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-template="01"]) .menu-arrow-icon { animation: none; }
 }
 
 </style>

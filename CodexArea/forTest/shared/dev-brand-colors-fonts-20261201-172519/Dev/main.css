@@ -1,0 +1,175 @@
+:root {
+  --blue: #0079be;
+  --yellow: #ffda61;
+  --footer-yellow: #fed04f;
+  --cream: #fffcf0;
+  --pale: #fdf6db;
+  --ink: #50585c;
+  --orange: #ff720d;
+  --header-height: 62px;
+  font-family: Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: var(--header-height);
+}
+body {
+  margin: 0;
+  padding-top: var(--header-height);
+  overflow-x: clip;
+}
+body.menu-open {
+  overflow: hidden;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+figure,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+ha-template {
+  display: contents;
+}
+.content {
+  width: 84%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.section-heading {
+  color: var(--blue);
+  text-align: center;
+  font-size: clamp(19px, 2.1vw, 40px);
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.section-heading.lined {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+}
+.section-heading.lined::before,
+.section-heading.lined::after {
+  content: "";
+  height: 1px;
+  width: 1em;
+  flex: 0 0 1em;
+  background: currentColor;
+}
+.fine-print {
+  font-size: clamp(9px, 0.65vw, 12px);
+  line-height: 1.65;
+  font-weight: 400;
+  color: #92948c;
+}
+.shop-links {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 9px;
+}
+.shop-pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ffc858;
+  background: white;
+  border-radius: 99px;
+  width: 138px;
+  min-height: 35px;
+  padding: 5px 12px;
+}
+.shop-pill img {
+  width: auto;
+  height: 18px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.shop-momo img {
+  height: 22px;
+}
+.shop-pill.shop-momo img,
+.shop-pill.shop-poya img {
+  transform: scale(0.8);
+  transform-origin: center;
+}
+.shop-japan img {
+  height: 23px;
+}
+.shop-arrow {
+  color: #ff790e;
+  font-size: 22px;
+  line-height: 0.7;
+}
+.shopee-word {
+  color: #ff5722;
+  font-size: 21px;
+  line-height: 1;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (min-width: 768px) {
+  :root {
+    --header-height: 72px;
+  }
+  .content {
+    width: 80%;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-height: clamp(72px, 5.2083vw, 100px);
+  }
+  .content {
+    width: 72%;
+  }
+}
+@media (min-width: 1440px) {
+  .content {
+    width: 62.5%;
+  }
+}

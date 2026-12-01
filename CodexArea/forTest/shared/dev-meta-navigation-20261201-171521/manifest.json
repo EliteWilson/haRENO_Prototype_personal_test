@@ -1,0 +1,12 @@
+{
+  "purpose": "Before OG/favicon, FAQ motion and navigation updates",
+  "files": {
+    "_test_index.html": "b01ad16dd1d3f7b9235a4b335990646c884be376aabc9eb94e8370acc8aabf50",
+    "main.js": "3ec244b88c2f208da5d8aff62d1da94f39111582ee22d5c03b18d79f5d80049c",
+    "main.css": "b01a01521fb3ecc7b372435e0f58667f0e8b87fcb8a256dd602abd7fb0ca395c",
+    "template/00-global-header.html": "60d35eb17c4f8d65a778eb1a8576e3159b303a317688e4a3411d4f080e676b82",
+    "template/01-mobile-nav.html": "c01614bd018c8a5fc5153d3b44d8b6b9a60f5d2e020e36243ca0ab7e1b389631",
+    "template/14-faq.html": "d8b0ca03eff3a222e6807f73d0ee43aa675085393b58a03f482c5a924153a68b",
+    "template/16-footer.html": "f3cdba34401a5676bd2b0bedb0c0bfae5f446563832e0430fb59b969e5dd3c3f"
+  }
+}

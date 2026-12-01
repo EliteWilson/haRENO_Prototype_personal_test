@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="HaRENO 日本口腔保養品牌，採用獨特金字塔形刷毛設計，貼合齒面與齒縫，細心清潔口腔死角。從每天的刷牙時光開始，讓平凡日常綻放精彩笑容。"
+    />
+    <meta
+      name="keywords"
+      content="HaRENO, HaRENO牙刷, 日本牙刷, 齒縫清潔, 日本奇蹟牙刷,口腔清潔,預防牙周病,口腔保養,口腔護理,牙菌斑  "
+    />
+    <title>HaRENO台灣官網｜日本口腔保養品牌</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="HaRENO台灣官網" />
+    <meta property="og:url" content="https://www.hareno.tw/" />
+    <meta property="og:title" content="HaRENO台灣官網｜日本口腔保養品牌" />
+    <meta property="og:description" content="HaRENO 日本口腔保養品牌，採用獨特金字塔形刷毛設計，貼合齒面與齒縫，細心清潔口腔死角。從每天的刷牙時光開始，讓平凡日常綻放精彩笑容。" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="HaRENO台灣官網｜日本口腔保養品牌" />
+    <meta name="twitter:description" content="HaRENO 日本口腔保養品牌，採用獨特金字塔形刷毛設計，貼合齒面與齒縫，細心清潔口腔死角。從每天的刷牙時光開始，讓平凡日常綻放精彩笑容。" />
+    <link rel="icon" href="assets/image/favicon.ico" type="image/x-icon" />
+    <!-- Images shared by templates 00, a and b; templates 01 and 02 contain no images. -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/image/home/logo_gray.png"
+      fetchpriority="high"
+    />
+    <link rel="preload" as="image" href="assets/image/home/bg_1.png" />
+    <link rel="preload" as="image" href="assets/image/home/bg_2.png" />
+    <link rel="preload" as="image" href="assets/image/home/toothbrush_1.png" />
+    <link rel="preload" as="image" href="assets/image/home/text.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/image/home/logo_white.png"
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/image/home/bg_3.png"
+      fetchpriority="low"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/hero-toothbrush.png"
+      fetchpriority="high"
+    />
+    <style>
+      html.fv-opening-pending::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: #ffda69;
+      }
+    </style>
+    <script>
+      (() => {
+        const replayAnimations = new URLSearchParams(location.search).get("ani") === "true";
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("hareno:opening-seen") === "1";
+        } catch {}
+        const route = location.hash.slice(1);
+        const restored =
+          performance.getEntriesByType("navigation")[0]?.type ===
+          "back_forward";
+        if (
+          (seen && !replayAnimations) ||
+          restored ||
+          scrollY > 0 ||
+          !["", "home", "top"].includes(route) ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        document.documentElement.classList.add("fv-opening-pending");
+        const gate = (window.haOpeningGate = {
+          expired: false,
+          release() {
+            clearTimeout(timer);
+            document.documentElement.classList.remove("fv-opening-pending");
+          },
+        });
+        // A failed network request must never leave the page covered indefinitely.
+        const timer = setTimeout(() => {
+          gate.expired = true;
+          gate.release();
+        }, 12000);
+      })();
+    </script>
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="brush-effects.css" />
+    <script src="brush-effects.js" defer></script>
+    <script src="template/components.js" defer></script>
+  </head>
+  <body data-page="home">
+    <ha-template id="0"
+      ><template data-src="template/00-global-header.html"></template
+    ></ha-template>
+    <ha-template id="1"
+      ><template data-src="template/01-mobile-nav.html"></template
+    ></ha-template>
+    <ha-template id="2"
+      ><template data-src="template/02-home-view.html"></template>
+      <ha-template id="3"
+        ><template data-src="template/03-story.html"></template
+      ></ha-template>
+      <ha-template id="a"
+        ><template data-src="template/a-smile.html"></template
+      ></ha-template>
+      <ha-template id="b"
+        ><template data-src="template/b-brand-banner.html"></template
+      ></ha-template>
+      <ha-template id="4"
+        ><template data-src="template/04-about.html"></template
+      ></ha-template>
+      <ha-template id="5"
+        ><template data-src="template/05-craft.html"></template
+      ></ha-template>
+      <ha-template id="6"
+        ><template data-src="template/06-life.html"></template
+      ></ha-template>
+      <ha-template id="7"
+        ><template data-src="template/07-home-products.html"></template
+      ></ha-template>
+    </ha-template>
+    <ha-template id="8"
+      ><template data-src="template/08-product-view.html"></template>
+      <ha-template id="9"
+        ><template data-src="template/09-products.html"></template
+      ></ha-template>
+      <ha-template id="10"
+        ><template data-src="template/10-features.html"></template
+      ></ha-template>
+      <ha-template id="11"
+        ><template data-src="template/11-comparison.html"></template
+      ></ha-template>
+      <ha-template id="12"
+        ><template data-src="template/12-voices.html"></template
+      ></ha-template>
+      <ha-template id="13"
+        ><template data-src="template/13-usage.html"></template
+      ></ha-template>
+      <ha-template id="14"
+        ><template data-src="template/14-faq.html"></template
+      ></ha-template>
+      <ha-template id="15"
+        ><template data-src="template/15-channels.html"></template
+      ></ha-template>
+    </ha-template>
+    <ha-template id="16"
+      ><template data-src="template/16-footer.html"></template
+    ></ha-template>
+  </body>
+</html>

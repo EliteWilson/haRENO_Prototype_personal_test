@@ -721,11 +721,11 @@
       gradient.addColorStop(0, "#ffffff00");
       if (alpha) {
         // Neutral silver edges keep a white sweep visible on white artwork.
-        gradient.addColorStop(0.22, "#b8b8b833");
-        gradient.addColorStop(0.43, "#f5f5f580");
+        gradient.addColorStop(0.22, "#6f6f6f33");
+        gradient.addColorStop(0.43, "#ffffff80");
         gradient.addColorStop(0.5, "#ffffffb3");
-        gradient.addColorStop(0.57, "#f5f5f580");
-        gradient.addColorStop(0.78, "#b8b8b833");
+        gradient.addColorStop(0.57, "#ffffff80");
+        gradient.addColorStop(0.78, "#6f6f6f33");
       } else {
         gradient.addColorStop(0.5, "#ffffffbb");
       }
@@ -744,7 +744,7 @@
         if (alpha) ctx.globalAlpha = 0.55;
         ctx.scale(glow, glow);
         ctx.fillStyle = "#fff";
-        ctx.shadowColor = alpha ? "#ffffff" : "#83e3ff";
+        ctx.shadowColor = alpha ? "#ffffff" : "#ffffff";
         ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.moveTo(0, -size);
@@ -768,7 +768,7 @@
 
     drawGuide(line, point, corners) {
       const ctx = this.context;
-      ctx.strokeStyle = "#00b7bd";
+      ctx.strokeStyle = "#0073bd";
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 3]);
       for (const rect of this.lines)
@@ -779,14 +779,14 @@
           rect.height,
         );
       ctx.setLineDash([]);
-      ctx.fillStyle = "#007e83";
+      ctx.fillStyle = "#0073bd";
       ctx.font = "12px sans-serif";
       ctx.fillText(
         this.text.dataset.brush,
         line.left - this.originX,
         line.top - this.originY - 7,
       );
-      ctx.strokeStyle = "#e44c61";
+      ctx.strokeStyle = "#ff7212";
       ctx.beginPath();
       corners.forEach((corner, index) => {
         if (index) ctx.lineTo(point.x + corner.x, point.y + corner.y);
@@ -796,7 +796,7 @@
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = "#e44c61";
+      ctx.fillStyle = "#ff7212";
       ctx.fill();
     }
 

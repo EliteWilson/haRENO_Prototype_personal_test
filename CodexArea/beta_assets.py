@@ -53,6 +53,9 @@ def referenced_assets(root, documents):
             if relative in used:
                 continue
             used.add(relative)
+            if target.suffix.lower() in {".woff", ".woff2", ".ttf", ".otf"}:
+                for license_file in target.parent.glob("OFL*.txt"):
+                    used.add(license_file.relative_to(root).as_posix())
             if target.suffix.lower() in {".css", ".js", ".svg", ".html", ".json"}:
                 pending.append((relative, target.read_text(encoding="utf-8")))
     return used

@@ -1,0 +1,210 @@
+<template>
+  <section class="faq-section" id="faq">
+    <div class="content">
+      <div class="faq-heading">
+        <p>Question &amp; Answer</p>
+        <h2 class="section-heading lined">常見問題</h2>
+      </div>
+      <div class="faq-panel">
+        <details class="faq-item">
+          <summary>
+            <span class="q-mark">Q</span>
+            <span>牙刷多久換一次？</span>
+            <span class="faq-symbol" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            建議定期檢查刷毛狀態。一般可每 3
+            個月更換；若刷毛提早外翻或磨損，就應提前更換。使用後也請沖淨刷毛，放在通風處晾乾避免細菌滋生。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="q-mark">Q</span>
+            <span>齒列不整或正在矯正，可以使用嗎？</span>
+            <span class="faq-symbol" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            可以作為日常刷牙使用。金字塔形刷毛設計有助於貼近牙齒間的細小角落；若正在配戴矯正器，仍需依牙醫師指示，搭配牙線或齒間刷清潔矯正器周圍。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="q-mark">Q</span>
+            <span>刷毛硬度如何選擇？</span>
+            <span class="faq-symbol" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            經典款為一般型刷毛，柔軟款為軟毛型刷毛。若偏好柔和刷感，建議選擇柔軟款，可依平時的使用習慣與喜好挑選。
+          </div>
+        </details>
+        <details class="faq-item" open="">
+          <summary>
+            <span class="q-mark">Q</span>
+            <span>可以在哪裡買到商品？</span>
+            <span class="faq-symbol" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            可於寶雅（POYA）實體門市、
+            <a
+              href="https://www.jpselections.com/categories/hareno"
+              target="_blank"
+              rel="noopener noreferrer"
+              >日本好愛買</a
+            >、<span class="channel-label">poyabuy寶雅線上買</span>、
+            <a
+              href="https://www.momoshop.com.tw/search/HaRENO?searchType=1&amp;brand=HaRENO&amp;brandNo=20261006141048521&amp;isBrandPage=1&amp;serviceCode=MT04&amp;_isFuzzy=0"
+              target="_blank"
+              rel="noopener noreferrer"
+              >momo購物網</a
+            >
+            及
+            <a
+              href="https://shopee.tw/product/161245235/52418297287/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >蝦皮官方授權賣場</a
+            >
+            選購。各款商品供應情況，請以通路公告為準。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style>
+  :where([data-template="14"]) .section-heading {
+    font-size: clamp(24px, 2.1vw, 40px);
+  }
+
+  :where([data-template="14"]) .faq-section {
+    background: #ffdf88;
+    padding: 65px 0;
+  }
+  :where([data-template="14"]) .faq-section .content {
+    width: 92%;
+  }
+  :where([data-template="14"]) .faq-heading {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  :where([data-template="14"]) .section-heading {
+    letter-spacing: 0.1em;
+  }
+  :where([data-template="14"]) .faq-heading > p {
+    display: inline-block;
+    background: white;
+    border-radius: 99px;
+    padding: 8px 35px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+  :where([data-template="14"]) .faq-panel {
+    padding: 16px 25px 26px;
+    background: white;
+    border-radius: 16px;
+  }
+  :where([data-template="14"]) summary {
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--orange);
+    cursor: pointer;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+    padding-block: 20px;
+  }
+  :where([data-template="14"]) summary::-webkit-details-marker {
+    display: none;
+  }
+  :where([data-template="14"]) summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+  :where([data-template="14"]) .q-mark {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 30px;
+    flex: 0 0 35px;
+    background: url("assets/image/product/QA_deco.png") center / contain
+      no-repeat;
+    font-size: 16px;
+    color: white;
+  }
+  :where([data-template="14"]) .faq-symbol {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    line-height: 1;
+  }
+  :where([data-template="14"]) .faq-symbol::after {
+    content: "+";
+    font-size: 23px;
+    font-weight: 400;
+  }
+  :where([data-template="14"]) details[open] .faq-symbol::after {
+    content: "";
+    display: block;
+    width: clamp(18px, 1.25vw, 24px);
+    height: 2px;
+    background: currentColor;
+  }
+  :where([data-template="14"]) .faq-answer {
+    letter-spacing: 0.05em;
+    padding: 24px 25px;
+    font-size: 14px;
+    line-height: 1.7;
+    background: var(--pale);
+  }
+  :where([data-template="14"]) .faq-answer a,
+  :where([data-template="14"]) .faq-answer .channel-label {
+    color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 768px) {
+    :where([data-template="14"]) .faq-section {
+      padding: 4.5vw 0 5vw;
+    }
+    :where([data-template="14"]) .faq-section .content {
+      width: 80%;
+    }
+    :where([data-template="14"]) .faq-heading {
+      margin-bottom: 4vw;
+    }
+    :where([data-template="14"]) .faq-heading > p {
+      font-size: clamp(16px, 1.25vw, 24px);
+      padding: 0.45em 2.4em;
+    }
+    :where([data-template="14"]) .faq-panel {
+      padding: 2vw 3vw 3vw;
+    }
+    :where([data-template="14"]) summary {
+      font-size: clamp(14px, 1vw, 20px);
+      padding-block: 1.5vw;
+      gap: 18px;
+    }
+    :where([data-template="14"]) .q-mark {
+      width: 70px;
+      height: 60px;
+      flex-basis: 70px;
+      font-size: 27px;
+    }
+    :where([data-template="14"]) .faq-answer {
+      font-size: clamp(14px, 1vw, 20px);
+      padding: 3vw 4.5vw;
+    }
+  }
+  @media (min-width: 1440px) {
+    :where([data-template="14"]) .faq-section .content {
+      width: 62.5%;
+    }
+  }
+</style>

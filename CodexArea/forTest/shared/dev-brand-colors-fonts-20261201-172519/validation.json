@@ -1,0 +1,67 @@
+{
+  "fontLoading": true,
+  "layouts": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "usageCaptionOverflow": -23.890625
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "usageCaptionOverflow": -25.8125
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "overflow": 0,
+      "usageCaptionOverflow": 0.09375
+    },
+    {
+      "size": [
+        767,
+        944
+      ],
+      "overflow": 0,
+      "usageCaptionOverflow": -34.03125
+    },
+    {
+      "size": [
+        393,
+        852
+      ],
+      "overflow": 0,
+      "usageCaptionOverflow": -5.734375
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "overflow": 0,
+      "usageCaptionOverflow": 9.15625
+    }
+  ],
+  "nav": {
+    "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "weight": "400",
+    "color": "rgb(77, 83, 87)",
+    "background": "rgba(255, 255, 255, 0.9)",
+    "size": "13px"
+  },
+  "hover": {
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "color": "rgb(0, 115, 189)"
+  },
+  "sizeAndSpacingComputedStylesMatch": true,
+  "errors": [],
+  "httpErrors": []
+}

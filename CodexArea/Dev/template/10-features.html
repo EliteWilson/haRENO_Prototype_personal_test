@@ -566,14 +566,14 @@
     min-height: 470px;
     display: flex;
     flex-direction: column;
-    background: #fffbeb;
+    background: #fffcf0;
     overflow: hidden;
   }
   :where([data-template="10"]) .feature-pin[data-group="1"] {
-    background: #f7fbfd;
+    background: #f8fbfd;
   }
   :where([data-template="10"]) .feature-pin[data-group="2"] {
-    background: #fff8ed;
+    background: #fffbf8;
   }
   :where([data-template="10"]) .feature-title-band {
     position: relative;
@@ -581,7 +581,7 @@
     height: clamp(115px, 35vw, 180px);
     padding-top: 24px;
     text-align: center;
-    background: #ffe18b;
+    background: #fedf88;
     clip-path: polygon(0 0, 100% 0, 100% 40%, 50% 100%, 0 40%);
   }
   :where([data-template="10"]) .feature-title-band p {
@@ -642,33 +642,33 @@
     display: flex;
     gap: 18px;
     align-items: center;
-    border-bottom: 1px solid #ffdf95;
+    border-bottom: 1px solid #fed04f80;
     padding-bottom: 25px;
   }
   :where([data-template="10"]) [data-group="1"] .feature-copy {
-    border-color: #b8dcf0;
+    border-color: #0073bd4d;
   }
   :where([data-template="10"]) [data-group="2"] .feature-copy {
-    border-color: #ffd2b7;
+    border-color: #ff72124d;
   }
   :where([data-template="10"]) .feature-number {
     font-size: clamp(62px, 17vw, 90px);
-    color: #ffe497;
+    color: #fed04f80;
     line-height: 1;
     font-weight: 700;
     letter-spacing: -0.04em;
   }
   :where([data-template="10"]) [data-group="1"] .feature-number {
-    color: #a9d4e9;
+    color: #0073bd4d;
   }
   :where([data-template="10"]) [data-group="2"] .feature-number {
-    color: #ffd0b3;
+    color: #ff72124d;
   }
   :where([data-template="10"]) .feature-copy h3 {
     font-size: clamp(19px, 5vw, 29px);
     line-height: 1.35;
     padding-left: 10px;
-    border-left: 3px solid #ffd158;
+    border-left: 3px solid #fed04f;
     white-space: nowrap;
   }
   :where([data-template="10"]) [data-group="1"] h3 {
@@ -720,7 +720,7 @@
     right: 6%;
     width: 27%;
     text-align: center;
-    color: #189ed0;
+    color: #0073bd;
     font-weight: 700;
     font-size: clamp(12px, 3vw, 24px);
     line-height: 1.4;
@@ -806,7 +806,7 @@
     padding: 0;
     border: 0;
     border-radius: 20px;
-    background: #8d9b9e40;
+    background: #6f6f6f40;
   }
   :where([data-template="10"]) .feature-pagination button[aria-current="true"] {
     background: var(--blue);
@@ -848,7 +848,7 @@
       display: block;
       padding: 40px 7% 40px 0;
       border-bottom: 0;
-      border-right: 1px solid #ffdf95;
+      border-right: 1px solid #fed04f80;
       min-height: 280px;
     }
     :where([data-template="10"]) .feature-number {
@@ -929,7 +929,7 @@
       display: block;
       position: relative;
       height: 450svh;
-      background: #fffbeb;
+      background: #fffcf0;
       overflow-anchor: none;
     }
     :where([data-template="10"]) .m-feature-pin {
@@ -944,19 +944,19 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: #fffbeb;
+      background: #fffcf0;
       isolation: isolate;
     }
     :where([data-template="10"]) .m-feature-pin[data-group="1"] {
-      background: #f7fbfd;
+      background: #f8fbfd;
     }
     :where([data-template="10"]) .m-feature-pin[data-group="2"] {
-      background: #fff8ed;
+      background: #fffbf8;
     }
     :where([data-template="10"]) .m-roof {
       height: var(--roof-height);
       padding: var(--roof-label-top) 0 0;
-      background: #ffe18b;
+      background: #fedf88;
       clip-path: polygon(
         0 0,
         100% 0,
@@ -1152,7 +1152,7 @@
       padding: 0;
       border: 0;
       border-radius: 4px;
-      background: #c8cbc6;
+      background: #6f6f6f4d;
     }
     :where([data-template="10"]) .m-pagination button::before {
       content: "";
@@ -1160,7 +1160,7 @@
       inset: -12px -2px;
     }
     :where([data-template="10"]) .m-pagination button[aria-current="true"] {
-      background: #0079be;
+      background: #0073bd;
     }
     @media (prefers-reduced-motion: reduce) {
       :where([data-template="10"]) .m-intro-chevron {
@@ -1168,6 +1168,14 @@
       }
     }
   }
+
+/* Designer typography: preserve existing sizes and spacing. */
+:where([data-template="10"]) .feature-title-band p,
+:where([data-template="10"]) .feature-copy p,
+:where([data-template="10"]) .child-photo figcaption,
+:where([data-template="10"]) .fit-pair figure:first-child figcaption,
+:where([data-template="10"]) .length-diagram span { font-weight: 500; }
+:where([data-template="10"]) .feature-title-band p { color: var(--ink); }
 </style>
 
 <script>

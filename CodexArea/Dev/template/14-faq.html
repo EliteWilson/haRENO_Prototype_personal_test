@@ -78,7 +78,7 @@
   }
 
   :where([data-template="14"]) .faq-section {
-    background: #ffdf88;
+    background: #fedf88;
     padding: 65px 0;
   }
   :where([data-template="14"]) .faq-section .content {
@@ -207,4 +207,53 @@
       width: 62.5%;
     }
   }
+
+/* Designer typography: preserve existing sizes and spacing. */
+:where([data-template="14"]) .faq-heading > p { font-family: "Outfit", sans-serif; font-weight: 400; color: var(--ink); }
+:where([data-template="14"]) .q-mark { font-family: "Outfit", sans-serif; font-weight: 500; }
 </style>
+
+<script>
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const items = [...root.querySelectorAll(".faq-item")].map(details => {
+    const summary = details.querySelector("summary");
+    const state = {details, summary, animation:null, desiredOpen:details.open};
+    summary.setAttribute("aria-expanded", String(details.open));
+    function finish() {
+      state.animation?.cancel();
+      state.animation = null;
+      details.open = state.desiredOpen;
+      details.style.removeProperty("height");
+      details.style.removeProperty("overflow");
+    }
+    state.finish = finish;
+    summary.addEventListener("click", event => {
+      event.preventDefault();
+      const from = details.getBoundingClientRect().height;
+      state.desiredOpen = !state.desiredOpen;
+      summary.setAttribute("aria-expanded", String(state.desiredOpen));
+      if (state.animation) {
+        state.animation.onfinish = null;
+        state.animation.cancel();
+        state.animation = null;
+      }
+      if (motion.matches) { finish(); return; }
+      // Keep the answer in layout during closing; restore native details at the end.
+      details.open = true;
+      details.style.removeProperty("height");
+      const to = state.desiredOpen
+        ? details.getBoundingClientRect().height
+        : summary.getBoundingClientRect().height;
+      details.style.height = from + "px";
+      details.style.overflow = "hidden";
+      state.animation = details.animate([{height:from+"px"},{height:to+"px"}], {
+        duration:300, easing:"cubic-bezier(.22,1,.36,1)", fill:"forwards",
+      });
+      state.animation.onfinish = finish;
+    });
+    return state;
+  });
+  motion.addEventListener("change", () => {
+    if (motion.matches) items.forEach(item => item.finish());
+  });
+</script>

@@ -1,0 +1,206 @@
+/* Independent review variant. PDF notes use a 1920px artboard.
+   Numeric labels marked pt are treated as design-size values, not browser pt
+   (which would enlarge them by 4/3). Mobile layout and interaction stay intact. */
+@import url("assets/fonts/fonts.css");
+
+:root[data-design-review="adjust"] {
+  --blue: #0073bd;
+  --yellow: #fed04f;
+  --cream: #fffcf0;
+  --pale: #fef7db;
+  --ink: #4d5357;
+  --orange: #ff7212;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-weight: 400;
+}
+body.dev-adjust h1, body.dev-adjust h2, body.dev-adjust h3 { font-weight: 700; }
+body.dev-adjust .fine-print { color: #6f6f6f; line-height: 1.5; }
+body.dev-adjust .shop-pill { border-color: #fed04f; background-color: #fff; }
+body.dev-adjust .shopee-word { color: #fd5822; font-weight: 500; }
+body.dev-adjust .shop-arrow { color: #ff7212; }
+body.dev-adjust .section-heading.lined::before,
+body.dev-adjust .section-heading.lined::after { height: 2px; }
+
+/* PDF 4: translucent white header, regular navigation and blue underline. */
+body.dev-adjust [data-template="00"] .site-header { background: rgb(255 255 255 / .9); }
+body.dev-adjust.menu-open [data-template="00"] .site-header { background: linear-gradient(110deg, var(--blue) 0 48%, var(--yellow) 48% 100%); }
+body.dev-adjust [data-template="00"] .desktop-nav { color: var(--ink); font-weight: 400; }
+body.dev-adjust [data-template="00"] .desktop-nav a { position: relative; padding-block: 8px; }
+body.dev-adjust [data-template="00"] .desktop-nav a::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 2px;
+  background: var(--blue); transform: scaleX(0); transform-origin: center;
+  transition: transform .2s ease;
+}
+body.dev-adjust [data-template="00"] .desktop-nav a:hover::after,
+body.dev-adjust [data-template="00"] .desktop-nav a.active::after { transform: scaleX(1); }
+
+/* PDF 8–11: exact palette, regular fine print and specified product labels. */
+body.dev-adjust [data-template="04"] .about-section { background: #0073bd; }
+body.dev-adjust [data-template="04"] .about-product::before,
+body.dev-adjust [data-template="04"] .stat { background: rgb(255 255 255 / .15); }
+body.dev-adjust [data-template="04"] .about-notes { color: #fff; font-weight: 400; }
+body.dev-adjust [data-template="06"] .life-copy p span { color: var(--ink); }
+body.dev-adjust [data-template="07"] .product-cta { background: #fed04f; color: var(--ink); position: relative; overflow: hidden; }
+body.dev-adjust [data-template="07"] .product-cta::after {
+  content: ""; position: absolute; inset: -50% auto -50% -65%; width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+}
+body.dev-adjust [data-template="07"] .product-cta:hover::after { animation: adjust-cta-shine .65s ease; }
+@keyframes adjust-cta-shine { to { left: 140%; } }
+body.dev-adjust [data-template="07"] figcaption { background: #65b251; }
+body.dev-adjust [data-template="07"] .classic figcaption { background: #fd4b00; }
+body.dev-adjust [data-template="07"] .child figcaption { background: rgb(77 83 87 / .4); }
+body.dev-adjust [data-template="07"] .child .home-product-visual img { opacity: .2; }
+body.dev-adjust [data-template="07"] .shopee-tile { background: #fd5822; }
+body.dev-adjust [data-template="09"] .choice-label { background: #65b251; }
+body.dev-adjust [data-template="09"] .classic .choice-label { background: #fd4b00; }
+body.dev-adjust [data-template="09"] .choice-qualities li { color: var(--ink); font-weight: 500; }
+body.dev-adjust [data-template="09"] .choice-qualities li::before { color: #65b251; border-color: #4d5357; font-weight: 500; }
+body.dev-adjust [data-template="09"] .classic li::before { color: #fd4b00; }
+/* Preserve the existing sequential check reveal despite the stronger review selector. */
+body.dev-adjust [data-template="09"] .checks-sequence li:not(.check-visible)::before { color: transparent; }
+
+/* PDF 15–20: feature palette and group-specific rules. */
+body.dev-adjust [data-template="10"] .feature-pin,
+body.dev-adjust [data-template="10"] .m-feature-pin,
+body.dev-adjust [data-template="10"] .m-feature-scroll { background: #fffcf0; }
+body.dev-adjust [data-template="10"] .feature-pin[data-group="1"],
+body.dev-adjust [data-template="10"] .m-feature-pin[data-group="1"] { background: #f8fbfd; }
+body.dev-adjust [data-template="10"] .feature-pin[data-group="2"],
+body.dev-adjust [data-template="10"] .m-feature-pin[data-group="2"] { background: #fffbf8; }
+body.dev-adjust [data-template="10"] .feature-title-band { background: #fedf88; }
+body.dev-adjust [data-template="10"] .feature-title-band p { color: var(--ink); background: #fffcf0; border: 1px solid #fff; font-weight: 500; }
+body.dev-adjust [data-template="10"] .feature-number { color: rgb(254 208 79 / .5); }
+body.dev-adjust [data-template="10"] [data-group="1"] .feature-number { color: rgb(0 115 189 / .3); }
+body.dev-adjust [data-template="10"] [data-group="2"] .feature-number { color: rgb(255 114 18 / .3); }
+body.dev-adjust [data-template="10"] .feature-copy { border-color: rgb(254 208 79 / .5); }
+body.dev-adjust [data-template="10"] [data-group="1"] .feature-copy { border-color: rgb(0 115 189 / .3); }
+body.dev-adjust [data-template="10"] [data-group="2"] .feature-copy { border-color: rgb(255 114 18 / .3); }
+body.dev-adjust [data-template="10"] .feature-copy h3 { color: var(--ink); border-left-color: #fed04f; }
+body.dev-adjust [data-template="10"] [data-group="1"] .feature-copy h3 { border-left-color: #0073bd; }
+body.dev-adjust [data-template="10"] [data-group="2"] .feature-copy h3 { border-left-color: #ff7212; }
+body.dev-adjust [data-template="10"] .feature-copy p { color: var(--ink); font-weight: 500; line-height: 1.590909; }
+body.dev-adjust [data-template="10"] .child-photo figcaption { color: #0073bd; font-weight: 500; }
+body.dev-adjust [data-template="10"] .fit-pair figure:first-child figcaption { font-weight: 500; }
+body.dev-adjust [data-template="10"] .conical-pair figure:last-child figcaption { color: #ff7212; }
+
+/* PDF 21–27: captions, QA typography, shop borders, footer. */
+body.dev-adjust [data-template="11"] .comparison-frame { border-color: #fed04f; background: #fffcf0; }
+body.dev-adjust [data-template="11"] .comparison-labels span:first-child { background: #4d5357; }
+body.dev-adjust [data-template="11"] .comparison-labels span:last-child { background: #ff7212; }
+body.dev-adjust [data-template="12"] blockquote { font-weight: 400; }
+body.dev-adjust [data-template="13"] .usage-lead,
+body.dev-adjust [data-template="13"] .usage-card p { font-weight: 500; color: var(--ink); }
+body.dev-adjust [data-template="13"] .usage-card h3 { line-height: 1.3; }
+body.dev-adjust [data-template="14"] .faq-section { background: #fedf88; }
+body.dev-adjust [data-template="14"] .faq-heading > p { font-family: "Outfit", sans-serif; font-weight: 400; color: var(--ink); }
+body.dev-adjust [data-template="14"] .q-mark { font-family: "Outfit", sans-serif; font-weight: 500; }
+body.dev-adjust [data-template="14"] summary { font-weight: 500; }
+body.dev-adjust [data-template="14"] .faq-answer { font-weight: 400; line-height: 1.75; }
+body.dev-adjust [data-template="14"] .faq-panel { border-radius: 20px; }
+body.dev-adjust [data-template="14"] details:not([open]) { border-bottom: 1px solid #6f6f6f; }
+body.dev-adjust [data-template="15"] .shop-pill { border: 1px solid #fed04f; }
+body.dev-adjust [data-template="16"] .site-footer { background: #fed04f; }
+body.dev-adjust [data-template="16"] address,
+body.dev-adjust [data-template="16"] .footer-meta p { color: var(--ink); font-weight: 400; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.dev-adjust [data-template="07"] .home-product-visual { transition: transform .25s ease; }
+  body.dev-adjust [data-template="07"] figure:not(.child):hover .home-product-visual { transform: translateY(-8px); }
+}
+
+/* Desktop targets reach the annotation values at 1920px.
+   Floors maintain readability at tablet/laptop widths; mobile keeps approved sizing. */
+@media (min-width: 768px) {
+  body.dev-adjust [data-template="00"] .site-logo { width: clamp(145px, 8.854167vw, 170px); }
+  body.dev-adjust [data-template="00"] .desktop-nav { font-size: clamp(13px, .833333vw, 16px); }
+  body.dev-adjust [data-template="03"] .hero-title { width: min(31.25vw, 600px); }
+  body.dev-adjust [data-template="03"] .hero-title p { font-size: clamp(22px, 2.604167vw, 50px); font-weight: 700; }
+  body.dev-adjust [data-template="03"] .hero-title strong { font-weight: 700; border-left-color: #4d5357; }
+  body.dev-adjust [data-template="a"] .smile-copy p { font-size: clamp(13px, 1.5625vw, 30px); font-weight: 500; }
+  body.dev-adjust [data-template="04"] .about-product h2 { font-size: clamp(34px, 3.645833vw, 70px); }
+  body.dev-adjust [data-template="04"] .about-product::before { height: min(13.541667vw, 260px); bottom: auto; }
+  body.dev-adjust [data-template="04"] .stats-grid { grid-template-columns: 390fr 390fr 330fr; gap: 3.75%; }
+  body.dev-adjust [data-template="04"] .stat { min-height: clamp(165px, 15.104167vw, 290px); padding: 24px 8px; display: flex; flex-direction: column; justify-content: center; border-radius: 20px; }
+  body.dev-adjust [data-template="04"] .stat strong { font-size: clamp(40px, 3.645833vw, 70px); }
+  body.dev-adjust [data-template="04"] .stat span { font-size: clamp(16px, 1.5625vw, 30px); }
+  body.dev-adjust [data-template="04"] .stat h3 { font-size: clamp(12px, 1.145833vw, 22px); }
+  body.dev-adjust [data-template="04"] .about-notes { font-size: clamp(9px, .625vw, 12px); line-height: 1.5; }
+  body.dev-adjust [data-template="05"] .craft-section h2,
+  body.dev-adjust [data-template="05"] .craft-caption,
+  body.dev-adjust [data-template="06"] .life-copy h2,
+  body.dev-adjust [data-template="06"] .life-copy p span { font-size: clamp(15px, 1.5625vw, 30px); }
+  body.dev-adjust [data-template="06"] .life-copy p img { width: min(9.375vw, 180px); }
+  body.dev-adjust [data-template="07"] .home-products-copy h2,
+  body.dev-adjust [data-template="07"] .coming-soon { font-size: clamp(22px, 2.083333vw, 40px); }
+  body.dev-adjust [data-template="07"] .product-cta { width: clamp(150px, 11.979167vw, 230px); min-height: clamp(40px, 3.125vw, 60px); padding: 6px 12px; justify-content: center; gap: 8px; font-size: clamp(18px, 1.5625vw, 30px); letter-spacing: normal; }
+  body.dev-adjust [data-template="07"] figcaption { height: clamp(50px, 5.46875vw, 105px); padding-top: clamp(8px, .833333vw, 16px); padding-bottom: 0; font-size: clamp(16px, 1.5625vw, 30px); }
+  body.dev-adjust [data-template="09"] .choice-label { height: 14%; font-size: clamp(17px, 1.5625vw, 30px); font-weight: 700; }
+  body.dev-adjust [data-template="09"] .choice-qualities li { font-size: clamp(12px, 1.145833vw, 22px); padding-left: clamp(23px, 2.291667vw, 44px); }
+  body.dev-adjust [data-template="09"] .choice-qualities li::before { width: clamp(16px, 1.5625vw, 30px); height: clamp(16px, 1.5625vw, 30px); font-size: clamp(21px, 2.083333vw, 40px); line-height: .8; }
+  body.dev-adjust [data-template="09"] .shop-pill { height: clamp(28px, 2.604167vw, 50px); }
+  body.dev-adjust [data-template="09"] .shopee-word,
+  body.dev-adjust [data-template="15"] .shopee-word { font-size: clamp(16px, 1.770833vw, 34px); }
+  body.dev-adjust [data-template="10"] .feature-title-band:not(.m-roof) { height: clamp(135px, 11.197917vw, 215px); }
+  body.dev-adjust [data-template="10"] .feature-title-band:not(.m-roof) p { display: inline-flex; align-items: center; justify-content: center; width: clamp(140px, 11.979167vw, 230px); height: clamp(28px, 2.34375vw, 45px); padding: 0; font-size: clamp(14px, 1.354167vw, 26px); }
+  body.dev-adjust [data-template="10"] .feature-title-band h2 { font-size: clamp(28px, 2.604167vw, 50px); }
+  body.dev-adjust [data-template="10"] .feature-title-band h2::before,
+  body.dev-adjust [data-template="10"] .feature-title-band h2::after { width: clamp(24px, 2.083333vw, 40px); height: 2px; }
+  body.dev-adjust [data-template="10"] .feature-number { font-size: clamp(80px, 7.8125vw, 150px); }
+  body.dev-adjust [data-template="10"] .feature-copy { border-right-width: 1.5px; }
+  body.dev-adjust [data-template="10"] .feature-copy h3 { font-size: clamp(20px, 2.083333vw, 40px); border-left-width: clamp(3px, .3125vw, 6px); }
+  body.dev-adjust [data-template="10"] .feature-copy p { font-size: clamp(12px, 1.145833vw, 22px); }
+  body.dev-adjust [data-template="10"] .fit-pair figcaption,
+  body.dev-adjust [data-template="10"] .child-photo figcaption { font-size: clamp(12px, 1.354167vw, 26px); }
+  body.dev-adjust [data-template="10"] .length-diagram strong,
+  body.dev-adjust [data-template="10"] .areas-diagram figcaption,
+  body.dev-adjust [data-template="10"] .conical-pair figcaption { font-size: clamp(12px, 1.145833vw, 22px); }
+  body.dev-adjust [data-template="10"] .length-diagram span { font-size: clamp(11px, 1.041667vw, 20px); font-weight: 500; }
+  body.dev-adjust [data-template="10"] .areas-note { font-size: clamp(8px, .625vw, 12px); }
+  body.dev-adjust [data-template="11"] .section-heading,
+  body.dev-adjust [data-template="12"] .section-heading,
+  body.dev-adjust [data-template="13"] .section-heading,
+  body.dev-adjust [data-template="14"] .section-heading { font-size: clamp(22px, 2.083333vw, 40px); }
+  body.dev-adjust [data-template="11"] .comparison-frame { border-width: 1.5px; }
+  body.dev-adjust [data-template="11"] .comparison-labels { font-size: clamp(14px, 1.354167vw, 26px); }
+  body.dev-adjust [data-template="11"] .comparison-labels span { height: clamp(36px, 4.166667vw, 80px); display: grid; place-items: center; padding: 4px; }
+  body.dev-adjust [data-template="11"] figcaption,
+  body.dev-adjust [data-template="12"] .voice-note,
+  body.dev-adjust [data-template="13"] .usage-note { font-size: clamp(9px, .625vw, 12px); line-height: 1.5; }
+  body.dev-adjust [data-template="12"] blockquote { font-size: clamp(14px, 1.041667vw, 20px); }
+  body.dev-adjust [data-template="13"] .usage-lead { font-size: clamp(17px, 1.5625vw, 30px); }
+  body.dev-adjust [data-template="13"] .usage-card h3 { font-size: clamp(14px, 1.145833vw, 22px); }
+  body.dev-adjust [data-template="13"] .usage-card p { font-size: clamp(11px, 1.041667vw, 20px); line-height: 1.4; letter-spacing: .02em; }
+  body.dev-adjust [data-template="14"] .faq-heading > p { display: inline-flex; justify-content: center; align-items: center; width: clamp(220px, 18.229167vw, 350px); min-height: clamp(36px, 2.864583vw, 55px); padding: 4px 12px; font-size: clamp(16px, 1.354167vw, 26px); }
+  body.dev-adjust [data-template="14"] summary,
+  body.dev-adjust [data-template="14"] .faq-answer { font-size: clamp(14px, 1.041667vw, 20px); }
+  body.dev-adjust [data-template="14"] .q-mark { font-size: clamp(20px, 1.5625vw, 30px); }
+  body.dev-adjust [data-template="15"] .shop-pill { height: clamp(30px, 3.125vw, 60px); }
+  body.dev-adjust [data-template="16"] address,
+  body.dev-adjust [data-template="16"] .footer-meta p { font-size: clamp(11px, .729167vw, 14px); line-height: 1.785714; }
+}
+
+/* The notes do not specify phone typography. Fit the existing two-column cards
+   at 320px without allowing the new font to spill below their borders. */
+@media (max-width: 375px) {
+  body.dev-adjust [data-template="13"] .usage-card figcaption,
+  body.dev-adjust [data-template="13"] .usage-grid > :nth-child(3) .usage-card figcaption { top: 70%; }
+  body.dev-adjust [data-template="13"] .usage-card h3 { font-size: 12px; line-height: 1.25; margin-bottom: 4px; }
+  body.dev-adjust [data-template="13"] .usage-card p { font-size: 10.5px; line-height: 1.4; text-wrap: balance; }
+}
+
+/* Do not force desktop-sized captions into short landscape viewports. */
+@media (min-width: 768px) and (max-height: 650px) {
+  body.dev-adjust [data-template="10"] .feature-title-band:not(.m-roof) { height: 100px; padding-top: 8px; }
+  body.dev-adjust [data-template="10"] .feature-title-band h2 { font-size: 28px; margin-top: 2px; }
+  body.dev-adjust [data-template="10"] .feature-title-band:not(.m-roof) p { height: 28px; font-size: 14px; }
+  body.dev-adjust [data-template="10"] .feature-copy { padding-block: 8px; min-height: 0; }
+  body.dev-adjust [data-template="10"] .feature-number { font-size: clamp(68px, 7vw, 110px); }
+  body.dev-adjust [data-template="10"] .feature-copy p { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.dev-adjust [data-template="07"] .product-cta:hover::after { animation: none; }
+  body.dev-adjust [data-template="07"] .home-product-visual { transition: none; }
+  body.dev-adjust [data-template="07"] figure:not(.child):hover .home-product-visual { transform: none; }
+}

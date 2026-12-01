@@ -1,0 +1,248 @@
+{
+  "sourcePDF": "HaRENO official-site annotations, 27 pages",
+  "fontLoading": "Noto Sans TC + Outfit local font files verified",
+  "viewports": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "overflow": 0,
+      "captionOverflow": -24.15625
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "captionOverflow": -15.703125
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "overflow": 0,
+      "captionOverflow": -26.65625
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "overflow": 0,
+      "captionOverflow": -14.109375
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "overflow": 0,
+      "captionOverflow": -1.71875
+    },
+    {
+      "size": [
+        767,
+        944
+      ],
+      "overflow": 0,
+      "captionOverflow": -37.4375
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "overflow": 0,
+      "captionOverflow": -9.171875
+    },
+    {
+      "size": [
+        393,
+        852
+      ],
+      "overflow": 0,
+      "captionOverflow": -7.546875
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "overflow": 0,
+      "captionOverflow": -0.921875
+    }
+  ],
+  "measurementsAt1920": [
+    {
+      "element": "navigation",
+      "original": {
+        "size": "16.896px",
+        "weight": "700",
+        "color": "rgb(64, 71, 70)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "16px",
+        "weight": "400",
+        "color": "rgb(77, 83, 87)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "statistics",
+      "original": {
+        "size": "88px",
+        "weight": "700",
+        "color": "rgb(255, 255, 255)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "70px",
+        "weight": "700",
+        "color": "rgb(255, 255, 255)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "statUnit",
+      "original": {
+        "size": "30px",
+        "weight": "700",
+        "color": "rgb(255, 255, 255)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "30px",
+        "weight": "700",
+        "color": "rgb(255, 255, 255)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "statBody",
+      "original": {
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(255, 255, 255)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "22px",
+        "weight": "700",
+        "color": "rgb(255, 255, 255)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "featureHeading",
+      "original": {
+        "size": "34px",
+        "weight": "700",
+        "color": "rgb(80, 88, 92)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "40px",
+        "weight": "700",
+        "color": "rgb(77, 83, 87)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "featureBody",
+      "original": {
+        "size": "20px",
+        "weight": "600",
+        "color": "rgb(80, 88, 92)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "22px",
+        "weight": "500",
+        "color": "rgb(77, 83, 87)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "usageHeading",
+      "original": {
+        "size": "40px",
+        "weight": "700",
+        "color": "rgb(0, 121, 190)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "40px",
+        "weight": "700",
+        "color": "rgb(0, 115, 189)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "usageBody",
+      "original": {
+        "size": "19px",
+        "weight": "400",
+        "color": "rgb(80, 88, 92)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "20px",
+        "weight": "500",
+        "color": "rgb(77, 83, 87)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "faqAnswer",
+      "original": {
+        "size": "19.2px",
+        "weight": "400",
+        "color": "rgb(80, 88, 92)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "20px",
+        "weight": "400",
+        "color": "rgb(77, 83, 87)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    },
+    {
+      "element": "faqPill",
+      "original": {
+        "size": "24px",
+        "weight": "700",
+        "color": "rgb(80, 88, 92)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "26px",
+        "weight": "400",
+        "color": "rgb(77, 83, 87)",
+        "family": "Outfit, sans-serif"
+      }
+    },
+    {
+      "element": "footer",
+      "original": {
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(137, 130, 96)",
+        "family": "Arial, \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      },
+      "adjusted": {
+        "size": "14px",
+        "weight": "400",
+        "color": "rgb(77, 83, 87)",
+        "family": "\"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif"
+      }
+    }
+  ],
+  "comparisonFrames": 2,
+  "errors": [],
+  "httpErrors": []
+}

@@ -1,12 +1,15 @@
+@import url("assets/fonts/fonts.css");
+
 :root {
-  --blue: #0079be;
-  --yellow: #ffda61;
+  --blue: #0073bd;
+  --yellow: #fed04f;
+  --footer-yellow: #fed04f;
   --cream: #fffcf0;
-  --pale: #fdf6db;
-  --ink: #50585c;
-  --orange: #ff720d;
+  --pale: #fef7db;
+  --ink: #4d5357;
+  --orange: #ff7212;
   --header-height: 62px;
-  font-family: Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   color: var(--ink);
   background: var(--cream);
   font-synthesis: none;
@@ -93,7 +96,7 @@ ha-template {
   font-size: clamp(9px, 0.65vw, 12px);
   line-height: 1.65;
   font-weight: 400;
-  color: #92948c;
+  color: #6f6f6f;
 }
 .shop-links {
   display: flex;
@@ -106,7 +109,7 @@ ha-template {
   justify-content: center;
   align-items: center;
   gap: 8px;
-  border: 1px solid #ffc858;
+  border: 1px solid #fed04f;
   background: white;
   border-radius: 99px;
   width: 138px;
@@ -131,12 +134,12 @@ ha-template {
   height: 23px;
 }
 .shop-arrow {
-  color: #ff790e;
+  color: #ff7212;
   font-size: 22px;
   line-height: 0.7;
 }
 .shopee-word {
-  color: #ff5722;
+  color: #fd5822;
   font-size: 21px;
   line-height: 1;
 }
@@ -172,3 +175,6 @@ ha-template {
     width: 62.5%;
   }
 }
+
+/* Designer shop typography; existing dimensions remain unchanged. */
+.shopee-word { font-weight: 500; }
