@@ -46,7 +46,7 @@
   <p class="status" id="mode"></p>
   <p>Pixel ID：348512552851895。下方載入目前 Dev 的四個 template 內容，移除圖片與動畫，只檢查連結識別和事件。</p>
   <p><a href="test.html">本機模擬，不送 Meta</a> · <a href="test.html?metaLive=true">切換實際傳送至測試 Pixel</a></p>
-  <p>momo／Shopee 應送出 InitiateCheckout；日本好愛買只有識別、不送出此事件。灰色項目目前沒有購買連結。</p>
+  <p>momo／Shopee 應送出 InitiateCheckout，每個按鈕在同一分頁期間只送一次；日本好愛買只有識別、不送出此事件。灰色項目目前沒有購買連結。</p>
   <div id="samples"></div>
   <section>
     <h2>識別核對</h2>
@@ -55,7 +55,7 @@
   <section>
     <h2>事件紀錄</h2>
     <p>queued 代表等待 SDK；sdk-called 代表已呼叫 SDK，仍不代表 Meta 收件。dry-run 代表只在本機模擬。</p>
-    <button id="clear" type="button">清除畫面紀錄</button>
+    <button id="clear" type="button">重設測試並重新載入</button>
     <pre id="events" aria-live="polite"></pre>
   </section>
 </main>
@@ -65,7 +65,8 @@
       ? "目前模式：dry-run，本機模擬；點擊不跳轉、不向 Meta 傳送。"
       : "目前模式：實際傳送測試事件；購買連結會依原本方式另開分頁。";
     document.getElementById("clear").addEventListener("click", () => {
-      document.getElementById("events").textContent = "";
+      window.HaMeta.resetOnce();
+      location.reload();
     });
     // Test-page-only: capture tracking has already run before this bubble listener.
     document.getElementById("samples").addEventListener("click", event => {
@@ -99,7 +100,7 @@
         document.getElementById("samples").append(host);
       }
       window.HaMetaEvents.annotate();
-      const audit = window.HaMetaConfig.links.map(rule => {
+      const audit = window.HaMetaEvents.links.map(rule => {
         const elements = [...document.querySelectorAll(rule.selector)];
         return {
           button_id: rule.id,

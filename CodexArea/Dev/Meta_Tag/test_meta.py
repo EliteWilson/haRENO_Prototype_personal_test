@@ -1,165 +1,130 @@
-"""Local browser verification. All Meta SDK requests are blocked or mocked."""
+"""Dev tracking regression tests. Meta SDK is mocked/blocked, never sent real events."""
 from pathlib import Path
-import os
-import tempfile
+import os,tempfile
 from playwright.sync_api import sync_playwright
 
-root = Path(__file__).resolve().parents[2]
-url = "http://127.0.0.1:5500/CodexArea/Dev/Meta_Tag/test.html"
+ROOT=Path(__file__).resolve().parents[2]
+BASE='http://127.0.0.1:5500/'
+DEV=BASE+'CodexArea/Dev/_test_index.html'
+SOURCE=(Path(__file__).parent/'meta-config.js').read_text(encoding='utf-8')
 
-with tempfile.TemporaryDirectory(dir=root, prefix="meta-check-") as tmp:
-    os.environ["TEMP"] = tmp
-    os.environ["TMP"] = tmp
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch_persistent_context(
-            str(Path(tmp) / "profile"), channel="msedge", headless=True
-        )
-        try:
-            browser.add_init_script("window.WebSocket=class {send(){} close(){}}")
-            page = browser.pages[0]
-            errors, external = [], []
-            page.on("pageerror", lambda error: errors.append(str(error)))
+with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
+ os.environ['TEMP']=tmp;os.environ['TMP']=tmp
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch_persistent_context(str(Path(tmp)/'profile'),channel='msedge',headless=True)
+  try:
+   browser.add_init_script('window.WebSocket=class {send(){} close(){}}')
+   mode={'scope':'session','sdk':'mock'}
+   errors=[];sdk_requests=[]
+   def routing(route):
+    u=route.request.url
+    if u.endswith('/Meta_Tag/meta-config.js'):
+     route.fulfill(content_type='application/javascript',body=SOURCE.replace('oncePer: "session"','oncePer: "'+mode['scope']+'"'))
+    elif u.startswith(BASE):route.continue_()
+    elif u=='https://connect.facebook.net/en_US/fbevents.js':
+     sdk_requests.append(u)
+     if mode['sdk']=='blocked':route.abort()
+     else:route.fulfill(content_type='application/javascript',body='window.__sdkCalls=[];fbq.callMethod=function(){__sdkCalls.push(Array.from(arguments))};fbq.queue.splice(0).forEach(a=>fbq.callMethod.apply(fbq,a));')
+    else:route.abort()
+   browser.route('**/*',routing)
+   def ready(page):
+    page.wait_for_selector('body[data-ready="true"]')
+   def fresh(route='home',dry=True):
+    p=browser.new_page();p.emulate_media(reduced_motion='reduce')
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(DEV+('?metaDryRun=true' if dry else '?metaDebug=true')+'#'+route,wait_until='domcontentloaded');ready(p)
+    return p
+   def trap(page):
+    page.evaluate('''()=>{window.__navigation=[];document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https:"]');if(a){__navigation.push({id:a.dataset.metaLinkId,prevented:e.defaultPrevented,last:HaMeta.history.at(-1)});e.preventDefault();}})}''')
+   def click(page,ident):page.locator('[data-meta-link-id="'+ident+'"]').evaluate('a=>a.click()')
+   def go(page,target):
+    page.locator('.desktop-nav [data-go="'+target+'"]').evaluate('a=>a.click()')
+    page.wait_for_function('expected=>document.body.dataset.page===expected',arg='home' if target in ['home','about'] else 'product')
+   def count(page,name):return page.evaluate('name=>HaMeta.history.filter(r=>r.event_name===name).length',name)
 
-            def dry_route(route):
-                if route.request.url.startswith("http://127.0.0.1:5500/"):
-                    route.continue_()
-                else:
-                    external.append(route.request.url)
-                    route.abort()
+   p=fresh();trap(p)
+   assert count(p,'PageView')==1
+   assert p.evaluate('HaMeta.history[0].parameters.page_name')=='hp'
+   go(p,'products');assert count(p,'PageView')==2
+   for name in ['faq','channels','home','products','products']:go(p,name)
+   p.evaluate('window.dispatchEvent(new Event("ha:route"));window.dispatchEvent(new Event("ha:route"))')
+   assert count(p,'PageView')==2
+   rules=p.evaluate('HaMetaEvents.links')
+   assert len(rules)==20 and len({r['id'] for r in rules})==20
+   assert p.evaluate('HaMetaEvents.links.every(r=>document.querySelectorAll(r.selector).length===1)')
+   for rule in [r for r in rules if r['event']]:
+    for _ in range(3):click(p,rule['id'])
+    last=p.evaluate('HaMeta.history.at(-1)')
+    assert last['parameters']['button_id']==rule['id']
+    assert last['parameters']['content_name']==rule['channel']
+   assert count(p,'InitiateCheckout')==10
+   for ident in ['hp_japan','product_soft_japan','product_classic_japan','faq_japan','footer_japan']:click(p,ident)
+   assert count(p,'InitiateCheckout')==10
+   p.evaluate('''()=>document.querySelector('[data-meta-link-id="product_soft_momo"]').dispatchEvent(new MouseEvent('auxclick',{bubbles:true,button:1}))''')
+   p.locator('[data-meta-link-id="product_soft_momo"]').focus();p.keyboard.press('Enter')
+   assert count(p,'InitiateCheckout')==10
+   assert p.evaluate('__navigation.every(r=>!r.prevented)')
+   for script in ['meta-base.js','meta-events.js']:p.add_script_tag(url=BASE+'CodexArea/Dev/Meta_Tag/'+script)
+   assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==10
+   p.reload(wait_until='domcontentloaded');ready(p);trap(p)
+   click(p,'product_soft_momo');assert p.evaluate('HaMeta.history.length')==0
+   p.evaluate('HaMeta.resetOnce()');p.reload(wait_until='domcontentloaded');ready(p)
+   assert count(p,'PageView')==1
+   assert p.evaluate('HaMeta.history[0].parameters.page_name')=='product'
+   p.close()
+   print('PASS session: HP/product PageView each once; all 10 buttons deduplicated; reload, repeated route, scripts, keyboard/middle click; navigation preserved.',flush=True)
 
-            browser.route("**/*", dry_route)
-            page.goto(url)
-            page.wait_for_selector('body[data-test-ready="true"]')
-            audit = page.evaluate('JSON.parse(document.querySelector("#audit").textContent)')
-            assert len(audit) == 20 and all(row["matches"] == 1 for row in audit), audit
-            assert sum(row["clickable"] for row in audit) == 15, audit
-            assert page.evaluate("HaMeta.history.length") == 1
-            ids = page.evaluate("HaMetaConfig.links.filter(r=>r.event).map(r=>r.id)")
-            for ident in ids:
-                page.locator(f'[data-meta-link-id="{ident}"]').evaluate("a=>a.click()")
-            records = page.evaluate("HaMeta.history")
-            assert len(records) == 11, records
-            assert {r["parameters"].get("button_id") for r in records[1:]} == set(ids)
-            assert all(r["status"] == "dry-run" for r in records)
-            for ident in ["faq_japan", "footer_japan"]:
-                page.locator(f'[data-meta-link-id="{ident}"]').evaluate("a=>a.click()")
-            assert page.evaluate("HaMeta.history.length") == 11
-            page.evaluate('''()=>{
-                const a=document.querySelector('[data-meta-link-id="hp_momo"]');
-                a.href='https://example.com/';a.click();
-            }''')
-            assert page.evaluate("HaMeta.history.length") == 11
-            page.evaluate('''()=>{
-                document.querySelector('[data-meta-link-id="hp_shopee"]')
-                  .dispatchEvent(new MouseEvent('auxclick',{bubbles:true,button:1}));
-            }''')
-            assert page.evaluate("HaMeta.history.length") == 12
-            for script in ["meta-base.js", "meta-events.js"]:
-                page.add_script_tag(url=url.replace("test.html", script))
-            assert page.evaluate("HaMeta.history.length") == 12
-            assert not external, external
-            print("PASS dry-run: 20 placements, 15 links, 10 checkout payloads; exclusions, middle click, duplicate guard, zero Meta requests.")
-            browser.unroute("**/*", dry_route)
+   p=fresh('faq');assert count(p,'PageView')==1
+   assert p.evaluate('HaMeta.history[0].parameters.page_name')=='product'
+   go(p,'products');go(p,'home');go(p,'products');assert count(p,'PageView')==1
+   p.close()
+   print('PASS direct product/FAQ entry: only one product PageView.',flush=True)
 
-            def mock_route(route):
-                if route.request.url.startswith("http://127.0.0.1:5500/"):
-                    route.continue_()
-                elif route.request.url == "https://connect.facebook.net/en_US/fbevents.js":
-                    route.fulfill(content_type="application/javascript", body="""
-                        window.__sdkCalls=[];
-                        fbq.callMethod=function(){__sdkCalls.push(Array.from(arguments))};
-                        fbq.queue.splice(0).forEach(a=>fbq.callMethod.apply(fbq,a));
-                    """)
-                else:
-                    route.abort()
+   mode['scope']='page'
+   p=fresh();trap(p);go(p,'products');click(p,'product_soft_momo');click(p,'product_soft_momo')
+   assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==1
+   p.reload(wait_until='domcontentloaded');ready(p);trap(p);click(p,'product_soft_momo')
+   assert count(p,'PageView')==1 and count(p,'InitiateCheckout')==1
+   p.close();mode['scope']='session'
+   print('PASS page scope: no duplicates within document, reload permits fresh events.',flush=True)
 
-            browser.route("**/*", mock_route)
-            page.goto(url + "?metaLive=true")
-            page.wait_for_selector('body[data-test-ready="true"]')
-            page.wait_for_function("window.__sdkCalls && __sdkCalls.length===2")
-            page.evaluate('''()=>{
-                document.addEventListener('click',e=>{
-                    if(e.target.closest('a')){
-                        window.__beforeNavigation=HaMeta.history.at(-1);
-                        e.preventDefault();
-                    }
-                });
-                document.querySelector('[data-meta-link-id="product_soft_momo"]').click();
-            }''')
-            calls = page.evaluate("__sdkCalls")
-            assert calls[0] == ["init", "348512552851895"], calls
-            assert calls[1][0:2] == ["track", "PageView"], calls
-            assert calls[2][0:2] == ["track", "InitiateCheckout"], calls
-            assert calls[2][2]["button_id"] == "product_soft_momo", calls
-            assert page.evaluate("__beforeNavigation.event_name") == "InitiateCheckout"
-            assert not errors, errors
-            print("PASS SDK mock: expected Pixel ID, PageView and checkout order; tracking before navigation; zero page errors. No real Meta events sent.")
+   p=fresh();trap(p)
+   a=p.locator('[data-meta-link-id="hp_momo"]');original=a.get_attribute('href')
+   a.evaluate('a=>a.href="https://example.com/"');click(p,'hp_momo');assert count(p,'InitiateCheckout')==0
+   a.evaluate('(a,href)=>a.href=href',original);click(p,'hp_momo');assert count(p,'InitiateCheckout')==1
+   p.goto(DEV+'?metaDebug=true#home',wait_until='domcontentloaded');ready(p);trap(p)
+   p.wait_for_function('HaMeta.diagnostics().sdk_state==="ready"')
+   assert count(p,'PageView')==1
+   calls=p.evaluate('__sdkCalls')
+   assert calls[0]==['set','autoConfig',False,'348512552851895'],calls
+   assert calls[1]==['init','348512552851895'],calls
+   assert calls[2]==['trackSingle','348512552851895','PageView',{'page_name':'hp'}],calls
+   go(p,'products');click(p,'product_soft_momo');click(p,'product_soft_momo')
+   assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==1
+   assert p.evaluate('__sdkCalls.filter(c=>c[0]==="trackSingle"&&c[2]==="InitiateCheckout").length')==1
+   assert p.evaluate('__navigation.at(-1).last.parameters.button_id')=='product_soft_momo'
+   assert p.evaluate('HaMeta.history.at(-1).status')=='sdk-called'
+   p.close()
+   print('PASS SDK mock: autoConfig disabled before init; trackSingle targets expected Pixel; dry/live state isolated; valid-host guard.',flush=True)
 
-            # Test the actual asynchronous Dev entry, not only the stripped showcase.
-            page.emulate_media(reduced_motion="reduce")
-            dev_url = "http://127.0.0.1:5500/CodexArea/Dev/_test_index.html"
-            page.goto(dev_url + "#products")
-            page.wait_for_selector('body[data-ready="true"]')
-            page.wait_for_function("HaMeta.diagnostics().sdk_state==='ready'")
-            audit = page.evaluate('''()=>HaMetaConfig.links.map(r=>({
-                id:r.id, event:r.event, channel:r.channel,
-                matches:document.querySelectorAll(r.selector).length
-            }))''')
-            assert len(audit) == 20 and all(r["matches"] == 1 for r in audit), audit
-            page.evaluate('''()=>{
-                window.__atNavigation=[];
-                document.addEventListener('click',e=>{
-                    if(e.target.closest('a[href^="https:"]')){
-                        __atNavigation.push(HaMeta.history.at(-1)); e.preventDefault();
-                    }
-                });
-            }''')
-            for rule in [r for r in audit if r["event"]]:
-                page.locator(f'[data-meta-link-id="{rule["id"]}"]').evaluate("a=>a.click()")
-                record = page.evaluate("HaMeta.history.at(-1)")
-                assert record["status"] == "sdk-called", record
-                assert record["delivery"] == "unverified", record
-                assert record["parameters"]["button_id"] == rule["id"], record
-                assert record["parameters"]["content_name"] == rule["channel"], record
-                assert page.evaluate("__atNavigation.at(-1).parameters.button_id") == rule["id"]
-            assert page.evaluate("HaMeta.history.length") == 11
-            # Real trusted keyboard activation uses the same click handler once.
-            page.locator('[data-meta-link-id="product_soft_momo"]').focus()
-            page.keyboard.press("Enter")
-            assert page.evaluate("HaMeta.history.length") == 12
-            assert page.evaluate("HaMeta.history.at(-1).parameters.button_id") == "product_soft_momo"
-            assert not errors, errors
-            print("PASS Dev entry: async templates, all 10 checkout IDs, one PageView, SDK-ready diagnostics, trusted Enter activation, and call-before-navigation.")
+   mode['sdk']='blocked';p=fresh('products',dry=False)
+   p.wait_for_function('HaMeta.diagnostics().sdk_state==="load-error"')
+   trap(p);click(p,'product_soft_shopee');click(p,'product_soft_shopee')
+   assert count(p,'InitiateCheckout')==1
+   assert p.evaluate('HaMeta.history.at(-1).delivery')=='unverified'
+   p.close();sdk_requests.clear()
+   p=fresh();assert not sdk_requests
+   assert p.evaluate('HaMeta.diagnostics().sdk_state')=='disabled-dry-run'
+   p.close()
+   print('PASS blocked SDK diagnostics and dry-run zero SDK requests.',flush=True)
 
-            browser.unroute("**/*", mock_route)
-            sdk_attempts = []
-
-            def blocked_route(route):
-                if route.request.url.startswith("http://127.0.0.1:5500/"):
-                    route.continue_()
-                else:
-                    sdk_attempts.append(route.request.url)
-                    route.abort()
-
-            browser.route("**/*", blocked_route)
-            # A unique query forces a document load; same-fragment goto may not.
-            page.goto(dev_url + "?sdkBlockedTest=true#products")
-            page.wait_for_selector('body[data-ready="true"]')
-            page.wait_for_function("HaMeta.diagnostics().sdk_state==='load-error'")
-            page.evaluate('''()=>{
-                document.addEventListener('click',e=>{
-                    if(e.target.closest('a[href^="https:"]'))e.preventDefault();
-                });
-                document.querySelector('[data-meta-link-id="product_soft_shopee"]').click();
-            }''')
-            assert page.evaluate("HaMeta.history.at(-1).sdk_state") == "load-error"
-            assert page.evaluate("HaMeta.history.at(-1).delivery") == "unverified"
-            sdk_attempts.clear()
-            page.goto(dev_url + "?metaDryRun=true#products")
-            page.wait_for_selector('body[data-ready="true"]')
-            assert page.evaluate("HaMeta.diagnostics().sdk_state") == "disabled-dry-run"
-            assert not sdk_attempts, sdk_attempts
-            assert not errors, errors
-            print("PASS Dev failure modes: SDK-blocked state visible; dry-run makes no Meta requests; no duplicate events or page errors.")
-        finally:
-            browser.close()
+   p=browser.new_page();p.emulate_media(reduced_motion='reduce')
+   p.add_init_script('Storage.prototype.getItem=function(){throw Error("denied")};Storage.prototype.setItem=function(){throw Error("denied")}')
+   p.goto(DEV+'?metaDryRun=true#products',wait_until='domcontentloaded');ready(p);trap(p)
+   click(p,'product_soft_momo');click(p,'product_soft_momo')
+   assert count(p,'InitiateCheckout')==1
+   assert p.evaluate('HaMeta.diagnostics().once_scope')=='page'
+   p.close()
+   assert not errors,errors
+   print('PASS unavailable sessionStorage fallback; zero page errors. No real Meta events sent.',flush=True)
+  finally:browser.close()

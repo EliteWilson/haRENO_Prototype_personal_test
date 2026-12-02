@@ -12,6 +12,24 @@
   const debug = dryRun || query.get("metaDebug") === "true";
   const history = [];
   let sdkState = dryRun ? "disabled-dry-run" : "pending";
+  const scope = config.oncePer === "page" ? "page" : "session";
+  const storageKey = "hareno:meta:once:v2:" + config.pixelId + ":"
+    + (dryRun ? "dry:" : "live:")
+    + location.pathname.replace(/(?:_test_)?index\.html$/, "");
+  let storageAvailable = scope === "session";
+  const seen = new Set();
+  if (scope === "session") {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(saved)) saved.filter(key => typeof key === "string").forEach(key => seen.add(key));
+    } catch { storageAvailable = false; }
+  }
+
+  function saveSeen() {
+    if (scope !== "session") return;
+    try { sessionStorage.setItem(storageKey, JSON.stringify([...seen])); }
+    catch { storageAvailable = false; }
+  }
 
   function diagnostics() {
     if (!dryRun && typeof window.fbq?.callMethod === "function") sdkState = "ready";
@@ -22,6 +40,8 @@
       sdk_state: sdkState,
       queue_length: window.fbq?.queue?.length || 0,
       delivery: "unverified",
+      once_scope: scope === "session" && storageAvailable ? "session" : "page",
+      recorded_targets: [...seen],
       // An initialized SDK can STILL refuse this hostname via traffic permissions.
       traffic_permissions: "check-meta-events-manager",
     };
@@ -38,7 +58,8 @@
     if (!dryRun) {
       try {
         if (typeof window.fbq !== "function") throw new Error("fbq unavailable");
-        window.fbq("track", eventName, parameters);
+        // Official API: only this configured Pixel receives our event.
+        window.fbq("trackSingle", config.pixelId, eventName, parameters);
       } catch (error) {
         status = "error";
         if (debug) console.warn("[HaMeta] Event call failed", error);
@@ -61,8 +82,28 @@
     return record;
   }
 
+  function trackOnce(eventName, parameters, targetId) {
+    const key = eventName + ":" + targetId;
+    if (seen.has(key)) return null;
+    // Reserve before emitting, including synchronous callbacks and rapid clicks.
+    seen.add(key);
+    const record = emit(eventName, parameters);
+    if (record.status === "error") seen.delete(key);
+    saveSeen();
+    return record;
+  }
+
+  function trackPageView(page) {
+    return trackOnce("PageView", { page_name: page }, page);
+  }
+
+  function resetOnce() {
+    seen.clear();
+    saveSeen();
+  }
+
   window.HaMeta = Object.freeze({
-    pixelId: config.pixelId, dryRun, history, emit, diagnostics,
+    pixelId: config.pixelId, dryRun, history, trackOnce, diagnostics, resetOnce,
   });
 
   if (!dryRun) {
@@ -84,8 +125,15 @@
       reportSdkState("load-error");
       console.warn("[HaMeta] Meta SDK failed to load. Check network or ad-blocking; shopping links remain available.");
     }, { once: true });
+    window.fbq("set", "autoConfig", config.autoConfig === true, config.pixelId);
     window.fbq("init", config.pixelId);
   }
-  // One PageView per document load; hash navigation does not duplicate it.
-  emit("PageView");
+  const productRoutes = new Set(["products", "features", "comparison", "usage", "faq", "channels"]);
+  const initialPage = productRoutes.has(location.hash.slice(1)) ? "product" : "hp";
+  trackPageView(initialPage);
+  // ha:route can fire twice per navigation; trackOnce keeps the count at one.
+  // Direct product/FAQ entry already counts as product and is not counted twice.
+  window.addEventListener("ha:route", () => {
+    if (document.body.dataset.page === "product") trackPageView("product");
+  });
 })();

@@ -8,15 +8,24 @@
     console.error("[HaMeta] Load config, base, then events in that order.");
     return;
   }
+  // Expand the readable group config into an internal lookup table.
+  const links = config.groups.flatMap(group => Object.entries(group.buttons).map(([channel, selector]) => ({
+    id: [group.area, group.variant, channel].filter(Boolean).join("_"),
+    channel,
+    location: group.area,
+    variant: group.variant || "none",
+    selector: group.selector + " " + selector,
+    event: config.checkoutChannels.includes(channel) ? "InitiateCheckout" : null,
+  })));
 
   function resolve(element) {
     const explicit = element.getAttribute("data-meta-link-id");
-    return config.links.find(rule => rule.id === explicit)
-      || config.links.find(rule => element.matches(rule.selector));
+    return links.find(rule => element.matches(rule.selector))
+      || links.find(rule => rule.id === explicit);
   }
 
   function annotate() {
-    config.links.forEach(rule => {
+    links.forEach(rule => {
       document.querySelectorAll(rule.selector).forEach(element => {
         element.dataset.metaLinkId = rule.id;
         element.dataset.metaChannel = rule.channel;
@@ -37,18 +46,18 @@
     let destination;
     try { destination = new URL(anchor.href, document.baseURI); }
     catch { return; }
-    const allowedHosts = config.channelHosts[rule.channel] || [];
+    const allowedHosts = config.channels[rule.channel] || [];
     if (destination.protocol !== "https:"
       || !allowedHosts.includes(destination.hostname)) return;
 
-    base.emit(rule.event, {
+    base.trackOnce(rule.event, {
       content_name: rule.channel,
       button_id: rule.id,
       location: rule.location,
-      template_id: rule.templateId,
+      template_id: anchor.closest("[data-template]")?.dataset.template || "",
       product_variant: rule.variant,
       destination_url: destination.href,
-    });
+    }, rule.id);
     // Capture phase calls fbq BEFORE the browser's default link navigation.
     // Keep native _blank / Ctrl / Cmd / keyboard behavior, including blockers.
     // Do not preventDefault, delay navigation, or claim a delivery callback.
@@ -65,6 +74,7 @@
   observer.observe(document.documentElement, { childList: true, subtree: true });
   annotate();
   window.HaMetaEvents = Object.freeze({
+    links,
     annotate,
     resolve,
     stop() {
