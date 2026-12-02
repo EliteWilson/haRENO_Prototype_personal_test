@@ -176,5 +176,28 @@
     <ha-template id="16"
       ><template data-src="template/16-footer.html"></template
     ></ha-template>
+    <!--  -->
+    <script>
+      // 攔截 Safari 的雙指縮放手勢
+      function preventZoom(event) {
+        if (event.cancelable) event.preventDefault();
+      }
+
+      ["gesturestart", "gesturechange", "gestureend"].forEach((type) => {
+        document.addEventListener(type, preventZoom, { passive: false });
+      });
+
+      // 攔截多指觸碰移動
+      document.addEventListener(
+        "touchmove",
+        (event) => {
+          if (event.touches.length > 1) {
+            preventZoom(event);
+            alert("禁止縮放");
+          }
+        },
+        { passive: false },
+      );
+    </script>
   </body>
 </html>
