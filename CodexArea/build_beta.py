@@ -67,12 +67,17 @@ body:not(.js-enabled) .m-feature-scroll { display: none; }
 ''')
 js.append((DEV/'main.js').read_text(encoding='utf-8'))
 js.append('document.body.dataset.ready = "true";\nwindow.dispatchEvent(new Event("ha:ready"));\n')
-documents={'index.html':html, 'main.css':'\n'.join(css), 'main.js':'\n'.join(js)}
+css_text='\n'.join(css)
+# CSS imports must precede all style rules, including the extracted critical CSS.
+import_pattern=r'''@import\s+(?:url\([^)]*\)|["'][^"']+["'])[^;]*;'''
+imports=re.findall(import_pattern,css_text,re.I)
+css_text='\n'.join(dict.fromkeys(imports))+'\n'+re.sub(import_pattern,'',css_text,flags=re.I)
+documents={'index.html':html, 'main.css':css_text, 'main.js':'\n'.join(js)}
 assets=referenced_assets(DEV,documents)
 if OUT.exists(): raise SystemExit('Output exists; refusing to overwrite: '+str(OUT))
 OUT.mkdir(parents=True)
 (OUT/'index.html').write_text(html,encoding='utf-8')
-(OUT/'main.css').write_text('\n'.join(css),encoding='utf-8')
+(OUT/'main.css').write_text(css_text,encoding='utf-8')
 (OUT/'main.js').write_text('\n'.join(js),encoding='utf-8')
 for relative in sorted(assets):
     target=OUT/relative

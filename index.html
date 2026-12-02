@@ -6,7 +6,7 @@
     <title>HaRENO｜版本選擇</title>
     <meta
       name="description"
-      content="選擇 HaRENO 網站的 Beta 穩定版、Dev 測試版或 Dev_Adjust 設計參數版進行檢視。"
+      content="選擇 HaRENO 網站的 Beta 穩定版或 Dev 測試版進行檢視。"
     />
     <style>
       :root {
@@ -26,7 +26,7 @@
       }
       main {
         width: 100%;
-        max-width: 1100px;
+        max-width: 920px;
       }
       .brand {
         margin: 0 0 32px;
@@ -52,7 +52,7 @@
       }
       .versions {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
       }
       .card {
@@ -75,10 +75,6 @@
       .dev .badge {
         color: #0079be;
         background: #e3f3fc;
-      }
-      .adjust .badge {
-        color: #397c31;
-        background: #eaf4e6;
       }
       h2 {
         margin: 24px 0 12px;
@@ -106,10 +102,6 @@
         color: white;
         background: #0079be;
       }
-      .adjust .enter {
-        color: white;
-        background: #65b251;
-      }
       .enter:hover {
         filter: brightness(0.95);
       }
@@ -123,7 +115,7 @@
         line-height: 1.8;
         color: #747b7e;
       }
-      @media (max-width: 850px) {
+      @media (max-width: 600px) {
         .versions {
           grid-template-columns: 1fr;
         }
@@ -139,17 +131,17 @@
       <p class="eyebrow">WEBSITE PREVIEW</p>
       <h1>選擇要檢視的版本</h1>
       <p class="intro">
-        選擇穩定版、目前開發版，或依設計師註解調整的比較版本。
+        穩定版用於驗收與版型檢視，測試版可查看目前開發中的調整。
       </p>
       <div class="versions">
         <article class="card">
           <span class="badge">穩定版</span>
           <h2>Beta</h2>
           <p class="description">
-            目前提供 Beta_v7，供內容、排版與各裝置顯示測試。
+            目前提供 Beta_v8，供內容、排版與各裝置顯示測試。
           </p>
           <!-- Beta 更新版本時，修改此 href 與上方版本說明。 -->
-          <a class="enter" href="Demo/Beta_v7/index.html"
+          <a class="enter" href="Demo/Beta_v8/index.html"
             >進入 Beta 穩定版 <span aria-hidden="true">→</span></a
           >
         </article>
@@ -161,16 +153,6 @@
           </p>
           <a class="enter" href="CodexArea/Dev/_test_index.html"
             >進入 Dev 測試版 <span aria-hidden="true">→</span></a
-          >
-        </article>
-        <article class="card adjust">
-          <span class="badge">設計參數比較版</span>
-          <h2>Dev_Adjust</h2>
-          <p class="description">
-            查看依設計師註解調整的版本，與 Dev 比較字級、字重與視覺細節。
-          </p>
-          <a class="enter" href="CodexArea/Dev_Adjust/index.html"
-            >進入 Dev_Adjust <span aria-hidden="true">→</span></a
           >
         </article>
       </div>

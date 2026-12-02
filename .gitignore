@@ -1,1 +1,33 @@
-Old_261126
+# Archived source and local design references
+/Old_261126/
+/bluePrint/
+/note.txt
+/比較_FullHD.mp4
+
+# Local experiments and version backups
+/CodexArea/[Pp]lay[Gg]round/
+/CodexArea/brush-effects-TestVer/
+/CodexArea/forTest/
+
+# Browser automation profiles and temporary validation folders
+/CodexArea/tmp*/
+/CodexArea/*-check-*/
+/CodexArea/*-repro-*/
+/CodexArea/*-diagnostic-*/
+
+# Local inspection screenshots
+/CodexArea/.smile-angle-corrected.png
+/CodexArea/*-inspect.png
+/CodexArea/*-check.png
+
+# Local editor, Python and dependency caches
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dev, Demo, production assets and build scripts remain tracked.
