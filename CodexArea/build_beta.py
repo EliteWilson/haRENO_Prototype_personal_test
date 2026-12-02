@@ -50,7 +50,12 @@ def render(node):
         content=re.sub(r'<slot\b[^>]*>\s*</slot>',lambda _: '\n'.join(map(render,node['children'])),content)
     key=node['id'].zfill(2) if node['id'].isdigit() else node['id']
     return f'<ha-template id="{node["id"]}" data-template="{key}">\n{content}\n</ha-template>'
-html=head+'<body data-page="home">\n'+'\n'.join(map(render,parser.roots))+'\n</body>\n</html>\n'
+body_match=re.search(r'<body\b[^>]*>',entry)
+assert body_match, 'Missing body element'
+body_start=entry[body_match.end():]
+# Preserve the non-template prelude, including the Meta noscript fallback.
+body_prelude=body_start.split('<ha-template',1)[0].strip()
+html=head+body_match.group(0)+'\n'+body_prelude+'\n'+'\n'.join(map(render,parser.roots))+'\n</body>\n</html>\n'
 css.append('''
 /* Readable static fallback when JavaScript is unavailable. */
 body:not(.js-enabled) .menu-toggle { display: none; }
@@ -73,15 +78,29 @@ import_pattern=r'''@import\s+(?:url\([^)]*\)|["'][^"']+["'])[^;]*;'''
 imports=re.findall(import_pattern,css_text,re.I)
 css_text='\n'.join(dict.fromkeys(imports))+'\n'+re.sub(import_pattern,'',css_text,flags=re.I)
 documents={'index.html':html, 'main.css':css_text, 'main.js':'\n'.join(js)}
+# Only ship the runtime tracking files, not Meta_Tag documentation/test pages.
+meta_files={}
+for name in ('meta-config.js','meta-base.js','meta-events.js'):
+    relative='Meta_Tag/'+name
+    if f'src="{relative}"' in head:
+        source=DEV/relative
+        if not source.is_file(): raise FileNotFoundError('Missing tracking script: '+relative)
+        meta_files[relative]=source.read_text(encoding='utf-8')
+if meta_files and len(meta_files)!=3: raise ValueError('Meta tracking requires config, base and events together')
+documents.update(meta_files)
 assets=referenced_assets(DEV,documents)
 if OUT.exists(): raise SystemExit('Output exists; refusing to overwrite: '+str(OUT))
 OUT.mkdir(parents=True)
 (OUT/'index.html').write_text(html,encoding='utf-8')
 (OUT/'main.css').write_text(css_text,encoding='utf-8')
 (OUT/'main.js').write_text('\n'.join(js),encoding='utf-8')
+for relative,source in meta_files.items():
+    target=OUT/relative
+    target.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(DEV/relative,target)
 for relative in sorted(assets):
     target=OUT/relative
     target.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(DEV/relative,target)
 assert '<template' not in html and '<slot' not in html
-print('Built Demo/'+version+': '+str(len(parser.order))+' static templates, '+str(len(assets))+' referenced assets')
+print('Built Demo/'+version+': '+str(len(parser.order))+' static templates, '+str(len(assets))+' referenced assets, '+str(len(meta_files))+' tracking scripts')

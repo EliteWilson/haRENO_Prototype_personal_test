@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>HaRENO Meta Pixel 測試</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font: 16px/1.6 system-ui,sans-serif; background: #fffbef; color: #30383c; }
+    main { max-width: 1100px; margin: auto; }
+    h1 { font-size: 26px; } h2 { font-size: 20px; }
+    section { padding: 20px; margin: 20px 0; border: 1px solid #d7d7cd; background: white; border-radius: 12px; }
+    a { color: #006da8; } button { padding: 8px 16px; cursor: pointer; }
+    .shop-links,.home-shops { display: flex; flex-wrap: wrap; gap: 12px; }
+    .shop-links > *, .home-shops > *, .faq-answer a, .channel-label { display: inline-block; padding: 6px 12px; border: 1px solid #aaa; border-radius: 8px; margin: 4px 0; }
+    .shop-links > span,.home-shops > span,.channel-label { color: #777; background: #eee; }
+    .product-choice { margin: 20px 0; } .choice-label { font-size: 18px; }
+    .choice-qualities,.home-products-copy,.channels-copy h2,.sr-only,.shop-arrow { display: none; }
+    .faq-item:not(:last-child) { display: none; }
+    .faq-item:last-child summary { display: none; }
+    .q-mark,.faq-symbol { display: none; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #17242c; color: #d8f5e2; padding: 16px; border-radius: 8px; max-height: 520px; overflow: auto; }
+    .status { font-weight: 700; } #audit { font-size: 13px; }
+  </style>
+  <script>
+    // The default showcase never contacts Meta; real sending requires ?metaLive=true.
+    const testUrl = new URL(location.href);
+    const liveTest = testUrl.searchParams.get("metaLive") === "true";
+    if (liveTest) testUrl.searchParams.delete("metaDryRun");
+    else testUrl.searchParams.set("metaDryRun", "true");
+    testUrl.searchParams.set("metaDebug", "true");
+    history.replaceState(null, "", testUrl);
+    window.addEventListener("hareno:meta", event => {
+      const output = document.getElementById("events");
+      if (output) output.textContent = JSON.stringify(event.detail, null, 2) + "\n\n" + output.textContent;
+    });
+  </script>
+  <script src="meta-config.js" defer></script>
+  <script src="meta-base.js" defer></script>
+  <script src="meta-events.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>HaRENO Meta Pixel：通路點擊測試</h1>
+  <p class="status" id="mode"></p>
+  <p>Pixel ID：348512552851895。下方載入目前 Dev 的四個 template 內容，移除圖片與動畫，只檢查連結識別和事件。</p>
+  <p><a href="test.html">本機模擬，不送 Meta</a> · <a href="test.html?metaLive=true">切換實際傳送至測試 Pixel</a></p>
+  <p>momo／Shopee 應送出 InitiateCheckout；日本好愛買只有識別、不送出此事件。灰色項目目前沒有購買連結。</p>
+  <div id="samples"></div>
+  <section>
+    <h2>識別核對</h2>
+    <pre id="audit">載入中…</pre>
+  </section>
+  <section>
+    <h2>事件紀錄</h2>
+    <p>queued 代表等待 SDK；sdk-called 代表已呼叫 SDK，仍不代表 Meta 收件。dry-run 代表只在本機模擬。</p>
+    <button id="clear" type="button">清除畫面紀錄</button>
+    <pre id="events" aria-live="polite"></pre>
+  </section>
+</main>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    document.getElementById("mode").textContent = window.HaMeta.dryRun
+      ? "目前模式：dry-run，本機模擬；點擊不跳轉、不向 Meta 傳送。"
+      : "目前模式：實際傳送測試事件；購買連結會依原本方式另開分頁。";
+    document.getElementById("clear").addEventListener("click", () => {
+      document.getElementById("events").textContent = "";
+    });
+    // Test-page-only: capture tracking has already run before this bubble listener.
+    document.getElementById("samples").addEventListener("click", event => {
+      if (window.HaMeta.dryRun && event.target.closest("a")) event.preventDefault();
+    });
+    document.getElementById("samples").addEventListener("auxclick", event => {
+      if (window.HaMeta.dryRun && event.target.closest("a")) event.preventDefault();
+    });
+    try {
+      const sources = [
+        ["07", "07-home-products.html", "首頁 HP"],
+        ["09", "09-products.html", "個別商品 PRODUCT"],
+        ["14", "14-faq.html", "常見問題 FAQ"],
+        ["15", "15-channels.html", "頁尾導購 FOOTER"],
+      ];
+      for (const [id, file, label] of sources) {
+        const response = await fetch("../template/" + file);
+        if (!response.ok) throw new Error(file + ": " + response.status);
+        const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
+        const source = parsed.querySelector("template");
+        const host = document.createElement("section");
+        host.dataset.template = id;
+        const heading = document.createElement("h2");
+        heading.textContent = "ID" + id + " · " + label;
+        host.append(heading, source.content.cloneNode(true));
+        host.querySelectorAll("img").forEach(img => {
+          const label = document.createElement("span");
+          label.textContent = img.alt;
+          img.replaceWith(label);
+        });
+        document.getElementById("samples").append(host);
+      }
+      window.HaMetaEvents.annotate();
+      const audit = window.HaMetaConfig.links.map(rule => {
+        const elements = [...document.querySelectorAll(rule.selector)];
+        return {
+          button_id: rule.id,
+          matches: elements.length,
+          clickable: elements.some(element => element.matches("a[href]")),
+          event: rule.event,
+        };
+      });
+      document.getElementById("audit").textContent = JSON.stringify(audit, null, 2);
+      document.body.dataset.testReady = "true";
+    } catch (error) {
+      document.getElementById("audit").textContent = "載入失敗，請使用 Live Server：" + error.message;
+      document.body.dataset.testReady = "error";
+    }
+  });
+</script>
+</body>
+</html>
