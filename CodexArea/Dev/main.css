@@ -25,6 +25,18 @@ body {
   padding-top: var(--header-height);
   overflow-x: clip;
 }
+.ShowInPC {
+  display: none;
+}
+@media (min-width: 768px) {
+  .ShowInPC {
+    display: block;
+  }
+  .ShowInSP {
+    display: none;
+  }
+}
+
 body.menu-open {
   overflow: hidden;
 }

@@ -1,154 +1,168 @@
 <template>
-  <section class="usage-section" id="usage">
-    <div class="content">
-      <h2 class="section-heading lined">使用4提醒</h2>
-      <p class="usage-lead">刷牙不費力，輕輕刷更乾淨</p>
-      <div class="usage-grid">
-        <figure class="usage-card">
-          <img
-            src="assets/image/product/feature6_1.png"
-            alt="手持牙刷示意"
-            width="290"
-            height="390"
-          />
-          <figcaption>
-            <h3>手持牙刷</h3>
-            <p>像握筆一樣輕握牙刷</p>
-          </figcaption>
-        </figure>
-        <figure class="usage-card">
-          <img
-            src="assets/image/product/feature6_2.png"
-            alt="輕柔貼合示意"
-            width="290"
-            height="390"
-          />
-          <figcaption>
-            <h3>輕柔貼合</h3>
-            <p>將刷毛輕柔貼合牙齒表面</p>
-          </figcaption>
-        </figure>
-        <div class="usage-step">
-          <figure class="usage-card">
-            <img
-              src="assets/image/product/feature6_3.png"
-              alt="小幅度輕刷示意"
-              width="290"
-              height="390"
-            />
-            <figcaption>
-              <h3>小幅度輕刷</h3>
-              <p>
-                以小幅度來回輕刷，
-                <br />
-                仔細清潔每個區域<sup>※</sup>
+<section class="usage-section" id="usage">
+            <div class="content">
+              <h2 class="section-heading lined">使用4提醒</h2>
+              <p class="usage-lead">刷牙不費力，輕輕刷更乾淨</p>
+              <div class="usage-grid">
+                <figure class="usage-card">
+                  <img
+                    src="assets/image/product/feature6_1.png"
+                    alt="手持牙刷示意"
+                    width="290"
+                    height="390"
+                  />
+                  <figcaption>
+                    <h3>手持牙刷</h3>
+                    <p>像握筆一樣輕握牙刷</p>
+                  </figcaption>
+                </figure>
+                <figure class="usage-card">
+                  <img
+                    src="assets/image/product/feature6_2.png"
+                    alt="輕柔貼合示意"
+                    width="290"
+                    height="390"
+                  />
+                  <figcaption>
+                    <h3>輕柔貼合</h3>
+                    <p>將刷毛輕柔貼合牙齒表面</p>
+                  </figcaption>
+                </figure>
+                <div class="usage-step">
+                  <figure class="usage-card">
+                    <img
+                      src="assets/image/product/feature6_3.png"
+                      alt="小幅度輕刷示意"
+                      width="290"
+                      height="390"
+                    />
+                    <figcaption>
+                      <h3>小幅度輕刷</h3>
+                      <p>
+                        以小幅度來回輕刷，
+                        <br />
+                        仔細清潔每個區域<sup>※</sup>
+                      </p>
+                    </figcaption>
+                  </figure>
+                  <p class="fine-print usage-note ShowInPC">
+                    ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
+                  </p>
+                </div>
+                <figure class="usage-card">
+                  <img
+                    src="assets/image/product/feature6_4.png"
+                    alt="留意每個區域示意"
+                    width="290"
+                    height="390"
+                  />
+                  <figcaption>
+                    <h3>留意每個區域</h3>
+                    <p>刷毛朝牙齦方向呈45度</p>
+                  </figcaption>
+                </figure>
+              </div>
+              <p class="fine-print usage-note ShowInSP">
+                ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
               </p>
-            </figcaption>
-          </figure>
-        </div>
-        <figure class="usage-card">
-          <img
-            src="assets/image/product/feature6_4.png"
-            alt="留意每個區域示意"
-            width="290"
-            height="390"
-          />
-          <figcaption>
-            <h3>留意每個區域</h3>
-            <p>刷毛朝牙齦方向呈45度</p>
-          </figcaption>
-        </figure>
-      </div>
-      <p class="fine-print usage-note">
-        ※牙齒表面溝槽、牙齒與牙齒之間與牙齒與牙齦交界
-      </p>
-    </div>
-  </section>
+            </div>
+          </section>
 </template>
 
 <style>
+:where([data-template="13"]) .usage-section {
+  padding: 35px 0 80px;
+  background: var(--pale);
+}
+:where([data-template="13"]) .usage-lead {
+  letter-spacing: 0.06em;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+:where([data-template="13"]) .usage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+  margin-top: 32px;
+}
+:where([data-template="13"]) .usage-card {
+  position: relative;
+}
+:where([data-template="13"]) .usage-card img {
+  width: 100%;
+}
+:where([data-template="13"]) .usage-card figcaption {
+  position: absolute;
+  top: 73%;
+  left: 5%;
+  width: 90%;
+  text-align: center;
+}
+
+:where([data-template="13"])
+  .usage-grid
+  > :nth-child(3)
+  .usage-card
+  figcaption {
+  top: 70%;
+}
+
+:where([data-template="13"]) .usage-card h3 {
+  letter-spacing: 0.06em;
+  font-size: clamp(14px, 3.5vw, 22px);
+  color: var(--blue);
+  margin-bottom: 5px;
+}
+:where([data-template="13"]) .usage-card p {
+  letter-spacing: 0.05em;
+  font-size: clamp(11px, 2.8vw, 19px);
+  line-height: 1.4;
+}
+:where([data-template="13"]) .usage-note {
+  letter-spacing: 0.03em;
+  margin-top: 10px;
+  font-size: clamp(8px, 2vw, 12px);
+  text-align: left;
+}
+@media (min-width: 768px) {
   :where([data-template="13"]) .usage-section {
-    padding: 35px 0 80px;
-    background: var(--pale);
+    padding: 3vw 0 10vw;
   }
   :where([data-template="13"]) .usage-lead {
-    letter-spacing: 0.06em;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 10px;
+    font-size: clamp(19px, 1.55vw, 30px);
   }
   :where([data-template="13"]) .usage-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
-    margin-top: 32px;
+    margin-top: 4vw;
   }
-  :where([data-template="13"]) .usage-card {
-    position: relative;
-  }
-  :where([data-template="13"]) .usage-card img {
-    width: 100%;
-  }
-  :where([data-template="13"]) .usage-card figcaption {
-    position: absolute;
-    top: 73%;
-    left: 5%;
-    width: 90%;
-    text-align: center;
-  }
-
-  :where([data-template="13"])
-    .usage-grid
-    > :nth-child(3)
-    .usage-card
-    figcaption {
-    top: 70%;
-  }
-
   :where([data-template="13"]) .usage-card h3 {
-    letter-spacing: 0.06em;
-    font-size: clamp(14px, 3.5vw, 22px);
-    color: var(--blue);
-    margin-bottom: 5px;
+    font-size: clamp(14px, 1.2vw, 22px);
   }
   :where([data-template="13"]) .usage-card p {
-    letter-spacing: 0.05em;
-    font-size: clamp(11px, 2.8vw, 19px);
-    line-height: 1.4;
+    font-size: clamp(11px, 1vw, 19px);
   }
+
+  :where([data-template="13"]) .usage-step {
+    position: relative;
+  }
+
   :where([data-template="13"]) .usage-note {
-    letter-spacing: 0.03em;
-    margin-top: 10px;
-    font-size: clamp(10px, 2vw, 12px);
     text-align: left;
+    /* margin-left: calc(50% + 12px); */
+    text-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
   }
-  @media (min-width: 768px) {
-    :where([data-template="13"]) .usage-section {
-      padding: 3vw 0 10vw;
-    }
-    :where([data-template="13"]) .usage-lead {
-      font-size: clamp(19px, 1.55vw, 30px);
-    }
-    :where([data-template="13"]) .usage-grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 4vw;
-    }
-    :where([data-template="13"]) .usage-card h3 {
-      font-size: clamp(14px, 1.2vw, 22px);
-    }
-    :where([data-template="13"]) .usage-card p {
-      font-size: clamp(11px, 1vw, 19px);
-    }
-    :where([data-template="13"]) .usage-note {
-      text-align: left;
-      margin-left: calc(50% + 12px);
-    }
-  }
+}
 
 /* Designer typography: preserve existing sizes and spacing. */
 :where([data-template="13"]) .usage-lead,
-:where([data-template="13"]) .usage-card p { font-weight: 500; }
+:where([data-template="13"]) .usage-card p {
+  font-weight: 500;
+}
 </style>
