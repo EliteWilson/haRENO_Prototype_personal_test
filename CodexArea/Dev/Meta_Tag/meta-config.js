@@ -3,14 +3,15 @@ window.HaMetaConfig = {
   pixelId: "1656035829601146", // 正式 ID
   oncePer: "session", // session：同一分頁含重整只一次；page：每次載入重新計算
   autoConfig: false, // 官方手動模式，不額外自動收集按鈕事件
-  checkoutChannels: ["momo", "shopee", "japan", "poya"], // 只有這兩個通路送 InitiateCheckout
+  checkoutChannels: ["momo", "shopee", "japan", "poya"], // 登記購買事件通路；有效 HTTPS 連結符合下方白名單後，才送 InitiateCheckout
 
-  // 通路網址白名單。日本好愛買／POYA 保留識別，不送購買事件。
+  // 通路網址白名單。momo、Shopee、日本好愛買已啟用；寶雅先登記識別與事件，暫不發送。
+  // 寶雅啟用時：將頁面中的佔位元素換成 <a href="https://...">，並在 poya 填入實際連結網域。
   channels: {
     momo: ["www.momoshop.com.tw", "momoshop.com.tw"],
     shopee: ["shopee.tw", "www.shopee.tw"],
     japan: ["www.jpselections.com", "jpselections.com"],
-    poya: [],
+    poya: [], // 尚未提供連結與網域，保持空白即不發送寶雅事件
   },
 
   // area 統一小寫：hp＝首頁、product＝商品、faq＝常見問題、footer＝頁尾導購。
