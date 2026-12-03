@@ -16,7 +16,7 @@ CSS 用 :where([data-template="03"]) 等標記限定作用範圍。數字 id 會
 
 ## 素材
 
-新版原始素材複製自專案根目錄 assets/image，保存在 Dev/assets/image/home 與 product。共用或舊版素材仍位於 Dev/assets/images。兩張使用者頭像由提供的產品 PC 設計稿擷取，保存在 assets/images/design。
+網站圖片統一保存在 Dev/assets/image，主要素材分為 home 與 product。兩張使用者頭像由提供的產品 PC 設計稿擷取，保存在 assets/image/design；共用牙刷特效素材與比較影片封面位於 assets/image。原 assets/images 中未使用的舊版圖片已移除。
 
 ## 響應式版面
 
@@ -68,6 +68,6 @@ id7 通路依新版設計：PC 左側為四個圖標2×2，置於商品標題上
 
 id15 PC與手機皆顯示四個通路（Shopee、momo、POYA、日本好買）；PC為2×2。按鈕內通路標示置中、右側固定箭頭欄，箭頭每1.8秒輕移3px並回位；減少動態時停用循環動畫。
 
-刷字小牙刷素材：_test_index.html 以 link rel="preload" as="image" 提前載入 assets/images/hero-toothbrush.png。引擎共用已解碼的圖片快取，準備好才開始動畫；載入失敗或等待超過10秒時直接顯示內容，避免文字持續隱藏。
+刷字小牙刷素材：_test_index.html 以 link rel="preload" as="image" 提前載入 assets/image/hero-toothbrush.png。引擎共用已解碼的圖片快取，準備好才開始動畫；載入失敗或等待超過10秒時直接顯示內容，避免文字持續隱藏。
 
 id10 觸控接管條件：區塊完整貼齊header下方並能完整容納於視窗後，新的拖曳手勢才啟用磁吸。尚未抵達時使用原生垂直捲動；從外部開始並跨入區塊的手勢不會中途被接管。不再於一般scrollend時自動跳到分頁。

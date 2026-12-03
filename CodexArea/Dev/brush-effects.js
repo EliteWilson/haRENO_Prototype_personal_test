@@ -32,7 +32,7 @@
     e: "freestyle",
   };
   const imageURL = new URL(
-    "assets/images/hero-toothbrush.png",
+    "assets/image/hero-toothbrush.png",
     document.currentScript.src,
   );
   const instances = new Map();
