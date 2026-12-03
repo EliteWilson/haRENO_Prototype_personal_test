@@ -47,6 +47,169 @@
       name="twitter:description"
       content="HaRENO 日本口腔保養品牌，採用獨特金字塔形刷毛設計，貼合齒面與齒縫，細心清潔口腔死角。從每天的刷牙時光開始，讓平凡日常綻放精彩笑容。"
     />
+    <!-- 網站結構化資料：使用正式網址；內容須與可見頁面保持一致。 -->
+    <script type="application/ld+json" id="site-structured-data">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.hareno.tw/#site-operator",
+            "name": "優橋貿易股份有限公司",
+            "telephone": "+886-2-2366-1900",
+            "email": "service@asian-bridge.com.tw",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "羅斯福路二段102號5樓",
+              "addressLocality": "中正區",
+              "addressRegion": "台北市",
+              "addressCountry": "TW"
+            }
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://www.hareno.tw/#brand",
+            "name": "HaRENO",
+            "url": "https://www.hareno.tw/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.hareno.tw/assets/image/home/logo_gray.png",
+              "width": 600,
+              "height": 114
+            },
+            "sameAs": [
+              "https://www.facebook.com/profile.php?id=61596734292238",
+              "https://www.instagram.com/hareno_tw/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.hareno.tw/#website",
+            "url": "https://www.hareno.tw/",
+            "name": "HaRENO台灣官網",
+            "alternateName": "HaRENO",
+            "inLanguage": "zh-Hant-TW",
+            "publisher": {
+              "@id": "https://www.hareno.tw/#site-operator"
+            },
+            "about": {
+              "@id": "https://www.hareno.tw/#brand"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.hareno.tw/#webpage",
+            "url": "https://www.hareno.tw/",
+            "name": "HaRENO台灣官網｜日本口腔保養品牌",
+            "description": "HaRENO 日本口腔保養品牌，採用獨特金字塔形刷毛設計，貼合齒面與齒縫，細心清潔口腔死角。從每天的刷牙時光開始，讓平凡日常綻放精彩笑容。",
+            "inLanguage": "zh-Hant-TW",
+            "isPartOf": {
+              "@id": "https://www.hareno.tw/#website"
+            },
+            "about": {
+              "@id": "https://www.hareno.tw/#brand"
+            },
+            "mainEntity": {
+              "@id": "https://www.hareno.tw/#product-list"
+            },
+            "hasPart": {
+              "@id": "https://www.hareno.tw/#faq"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://www.hareno.tw/#product-list",
+            "name": "HaRENO 金字塔潔淨牙刷",
+            "url": "https://www.hareno.tw/#products",
+            "numberOfItems": 2,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@id": "https://www.hareno.tw/#product-soft"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@id": "https://www.hareno.tw/#product-classic"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.hareno.tw/#product-soft",
+            "name": "HaRENO 金字塔潔淨牙刷 柔軟款",
+            "url": "https://www.hareno.tw/#products",
+            "image": "https://www.hareno.tw/assets/image/product/product_1.png",
+            "description": "柔軟刷毛，偏好柔和刷牙。",
+            "brand": {
+              "@id": "https://www.hareno.tw/#brand"
+            },
+            "category": "牙刷"
+          },
+          {
+            "@type": "Product",
+            "@id": "https://www.hareno.tw/#product-classic",
+            "name": "HaRENO 金字塔潔淨牙刷 經典款",
+            "url": "https://www.hareno.tw/#products",
+            "image": "https://www.hareno.tw/assets/image/product/product_2.png",
+            "description": "一般刷毛，習慣一般手感。",
+            "brand": {
+              "@id": "https://www.hareno.tw/#brand"
+            },
+            "category": "牙刷"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.hareno.tw/#faq",
+            "url": "https://www.hareno.tw/#faq",
+            "name": "常見問題",
+            "inLanguage": "zh-Hant-TW",
+            "isPartOf": {
+              "@id": "https://www.hareno.tw/#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "牙刷多久換一次？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "建議定期檢查刷毛狀態。一般可每 3 個月更換；若刷毛提早外翻或磨損，就應提前更換。使用後也請沖淨刷毛，放在通風處晾乾避免細菌滋生。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "齒列不整或正在矯正，可以使用嗎？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以作為日常刷牙使用。金字塔形刷毛設計有助於貼近牙齒間的細小角落；若正在配戴矯正器，仍需依牙醫師指示，搭配牙線或齒間刷清潔矯正器周圍。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "刷毛硬度如何選擇？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "經典款為一般型刷毛，柔軟款為軟毛型刷毛。若偏好柔和刷感，建議選擇柔軟款，可依平時的使用習慣與喜好挑選。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "可以在哪裡買到商品？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可於寶雅（POYA）實體門市、 日本好愛買、poyabuy寶雅線上買、 momo購物網 及 蝦皮官方授權賣場 選購。各款商品供應情況，請以通路公告為準。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="assets/image/favicon.ico" type="image/x-icon" />
     <!-- Images shared by templates 00, a and b; templates 01 and 02 contain no images. -->
     <link
