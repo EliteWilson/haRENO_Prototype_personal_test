@@ -49,10 +49,10 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
    browser.route('**/*',routing)
    def ready(page):
     page.wait_for_selector('body[data-ready="true"]')
-   def fresh(route='home',dry=True):
+   def fresh(route='home',dry=True,extra=''):
     p=browser.new_page();p.emulate_media(reduced_motion='reduce')
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.goto(DEV+('?metaDryRun=true' if dry else '?metaDebug=true')+'#'+route,wait_until='domcontentloaded');ready(p)
+    p.goto(DEV+('?metaDryRun=true' if dry else '?metaDebug=true')+('&'+extra if extra else '')+'#'+route,wait_until='domcontentloaded');ready(p)
     return p
    def trap(page):
     page.evaluate('''()=>{window.__navigation=[];document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https:"]');if(a){__navigation.push({id:a.dataset.metaLinkId,prevented:e.defaultPrevented,last:HaMeta.history.at(-1)});e.preventDefault();}})}''')
@@ -166,6 +166,42 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
    assert count(p,'InitiateCheckout')==1
    assert p.evaluate('HaMeta.diagnostics().once_scope')=='page'
    p.close()
+
+   # Console is opt-in by key presence; logging must not affect SDK calls.
+   browser.add_init_script(r'''
+     window.__tagLogs=[];
+     for(const method of ['info','warn','error','trace']){
+       const original=console[method].bind(console);
+       console[method]=(...args)=>{
+         if(typeof args[0]==='string' && /^\[(Meta|HaMeta)\]/.test(args[0]))
+           __tagLogs.push({method,args});
+         original(...args);
+       };
+     }
+   ''')
+   mode['sdk']='mock'
+   for extra,enabled,dry in [('',False,False),('abTest',True,False),('abTest=false',True,False),('abtest',False,False),('other=abTest',False,False),('abTest',True,True)]:
+    p=fresh(dry=dry,extra=extra);trap(p)
+    if not dry:p.wait_for_function('HaMeta.diagnostics().sdk_state==="ready"')
+    go(p,'products');click(p,'product_soft_momo');click(p,'product_soft_momo')
+    assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==1
+    logs=p.evaluate('__tagLogs')
+    assert p.evaluate('HaMeta.diagnostics().show_console')==enabled
+    if not enabled:assert logs==[],logs
+    else:
+     assert len(logs)==4,logs
+     assert all(log['method']!='trace' for log in logs)
+     events=[log for log in logs if len(log['args'])==2]
+     assert len(events)==3
+     assert [e['args'][1].get('page_name') for e in events[:2]]==['hp','product']
+     assert events[2]['args'][1]['button_id']=='product_soft_momo'
+     assert events[2]['args'][1]['content_name']=='momo'
+     assert all(e['args'][1]['pixel_id']=='348512552851895' for e in events)
+     assert '未重送' in logs[-1]['args'][0]
+     if dry:assert all('模擬觸發' in e['args'][0] for e in events)
+    if not dry:assert p.evaluate('__sdkCalls.filter(c=>c[0]==="trackSingle").length')==3
+    p.close()
+   print('PASS abTest: absent/old metaDebug/similar key silent; bare abTest and abTest=false show only events/payload + duplicate-button note; no traces; tracking unchanged.',flush=True)
    assert not errors,errors
    print('PASS unavailable sessionStorage fallback; zero page errors. No real Meta events sent.',flush=True)
   finally:browser.close()

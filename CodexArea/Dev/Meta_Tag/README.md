@@ -59,7 +59,8 @@ fbq("trackSingle", "348512552851895", "InitiateCheckout", {
 
 - Dev：`http://127.0.0.1:5500/CodexArea/Dev/_test_index.html?metaDryRun=true`
 - `?metaDryRun=true`：只在本機紀錄，不載入 SDK，不向 Meta 傳送。
-- `?metaDebug=true`：正常呼叫 SDK 並顯示紀錄。
+- `?abTest`：顯示精簡事件紀錄；只判斷參數存在，不需要 =true。無參數時不顯示我們加入的 Tag Console。
+- `?metaDebug=true`：不再控制 Console。
 - `Meta_Tag/test.html`：簡化測試頁，預設 dry-run，提供明確的重設測試按鈕。
 
 ```js
@@ -90,22 +91,27 @@ Meta 流量權限必須允許實際測試網域。曾在官方 SDK 看到測試 
 `test_meta.py` 已通過：首頁→商品頁各一次、錨點／重複 route 不重送、10 個按鈕各一次、重複點擊／鍵盤／中鍵不重送但保留導向、重整保留 session 狀態、手動重設、直接商品／FAQ 進入、page 模式重整可重送、dry-run 與 live 記錄隔離、官方手動模式設定先於 init、trackSingle 指向正確 Pixel、SDK 載入失敗與 sessionStorage 不可用時的處理。
 驗證使用模擬 SDK／阻擋外部請求，沒有傳送真實 Meta 事件，瀏覽器 JS 錯誤 0。
 
-## PageView 路由修正與固定 Console 紀錄
+## PageView 路由與 Console
 
-`autoConfig: false` 與 SDK 的 history PageView 追蹤是不同設定。網站會使用 pushState／replaceState；已在 SDK 初始化前加上 `fbq.disablePushState = true`，虛擬頁面只由手動去重規則送出。
+SDK 初始化前有 `fbq.disablePushState = true`，避免 SDK 自動 History PageView 與手動事件重複；這與 autoConfig 設定是不同功能。測試涵蓋 40 次路由切換與 History API。
 
-前一版測試只計算手動呼叫，漏了 SDK 自動路由來源。現在測試 SDK 另模擬 history 行為：移除這個設定會重現「手動只有兩筆，但 SDK 有額外 PageView」；加回設定後 40 次路由切換與 History API／返回事件測試只保留兩筆。
+只有 URLSearchParams.has("abTest") 為 true 時，才顯示本程式的 Tag Console。例如：
 
-Console 不需加參數即會顯示：
-- `[HaMeta][init]`：版本、SDK 狀態、同分頁已記錄的目標。
-- `[HaMeta][request]`：每次申請追蹤的目標與參數。
-- `[HaMeta][skip]`：已記錄，所以不送出；不是事件已傳送。
-- `[HaMeta][call]`：實際呼叫 SDK／dry-run 模擬，含事件、完整參數與編號。
-- `[HaMeta][stack]`：該次呼叫堆疊。
-- `[HaMeta][sdk]`／`[HaMeta][error]`：SDK 狀態更新／呼叫錯誤。
+- `_test_index.html?abTest`：顯示。
+- `_test_index.html?foo=1&abTest#products`：顯示。
+- `_test_index.html?abTest=false`：仍顯示，因為只看參數是否存在。
+- `_test_index.html?metaDryRun=true&abTest`：顯示模擬結果，不向 Meta 傳送。
+- 沒有 abTest、只有 metaDebug=true 或只有小寫 abtest：不顯示。
 
-版本標記為 `20261202-history-log-1`。Beta_v10 的 index 對三支 JS 加上版本參數以避免舊快取；上傳請同時更新 index.html 與 Meta_Tag。
-舊的 sessionStorage 計數不會因換版本清除；需要從頭重測時，執行 `HaMeta.resetOnce(); location.reload();`。
-Console 的 call 與 network 後台收件仍是不同階段；source=hareno-manual 用來區分本程式。外部安裝碼或 SDK 自動事件不會出現在 HaMeta.history。
+每筆觸發只輸出一行，例如 `[Meta] InitiateCheckout｜已觸發，已呼叫 SDK`，附上 pixel_id 與完整事件參數。
+等待 SDK、模擬及失敗會用簡短狀態說明區分；不宣稱 Meta 已收到。
+同一購買按鈕再按一次顯示「未重送（已觸發過）」。重複 route 的 PageView 略過不印，避免洗版。
+不再顯示 init／request／SDK 載入成功／呼叫堆疊等詳細紀錄；SDK 載入失敗僅在 abTest 模式提醒。
 
-[Meta 官方 GTM 範本的 Disable History Event Tracking](https://github.com/meta/GoogleTagManager-WebTemplate-For-FacebookPixel/blob/main/template.tpl)
+`HaMeta.history` 與 `HaMeta.diagnostics()` 仍可手動查看，不影響真正追蹤、dry-run、去重或 SDK 設定。
+這個開關只控制我們的紀錄，不會攔截官方 SDK 或瀏覽器本身的錯誤訊息。
+Dev 版本為 `20261203-abtest-log-1`；Beta_v10 仍保留前一版固定 Console，未同步本次修改。
+
+[Meta 官方 History Tracking 設定](https://github.com/meta/GoogleTagManager-WebTemplate-For-FacebookPixel/blob/main/template.tpl)
+
+2026-12-03 驗證：沒有 abTest、只有 metaDebug=true、abtest 或 other=abTest 時皆無本程式 Tag Console；裸 abTest、abTest=false 與 dry-run+abTest 皆顯示精簡事件與正確參數。無堆疊或 init/request 洗版；PageView／按鈕去重、History Tracking 修正與 SDK 呼叫次數維持正確。測試全數通過，未傳送真實 Meta 事件。

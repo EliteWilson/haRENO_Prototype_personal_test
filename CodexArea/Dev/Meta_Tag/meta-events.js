@@ -5,7 +5,9 @@
   const config = window.HaMetaConfig;
   const base = window.HaMeta;
   if (!config || !base) {
-    console.error("[HaMeta] Load config, base, then events in that order.");
+    if (new URLSearchParams(location.search).has("abTest")) {
+      console.error("[Meta] 未觸發：請依序載入 config、base、events。");
+    }
     return;
   }
   // Expand the readable group config into an internal lookup table.

@@ -29,7 +29,6 @@
     const liveTest = testUrl.searchParams.get("metaLive") === "true";
     if (liveTest) testUrl.searchParams.delete("metaDryRun");
     else testUrl.searchParams.set("metaDryRun", "true");
-    testUrl.searchParams.set("metaDebug", "true");
     history.replaceState(null, "", testUrl);
     window.addEventListener("hareno:meta", event => {
       const output = document.getElementById("events");

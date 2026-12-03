@@ -1,18 +1,16 @@
 /* Load after meta-config.js. Uses Meta's official fbq base-code loader. */
 (() => {
   "use strict";
-  if (window.HaMeta) {
-    console.info("[HaMeta][skip-init] Base code already initialized.");
-    return;
-  }
+  const query = new URLSearchParams(location.search);
+  const showConsole = query.has("abTest");
+  if (window.HaMeta) return;
   const config = window.HaMetaConfig;
   if (!config) {
-    console.error("[HaMeta] Load meta-config.js before meta-base.js.");
+    if (showConsole) console.error("[Meta] 未觸發：請先載入 meta-config.js。");
     return;
   }
-  const query = new URLSearchParams(location.search);
   const dryRun = query.get("metaDryRun") === "true";
-  const build = "20261202-history-log-1";
+  const build = "20261203-abtest-log-1";
   const history = [];
   let callSequence = 0;
   let sdkState = dryRun ? "disabled-dry-run" : "pending";
@@ -40,6 +38,7 @@
     return {
       pixel_id: config.pixelId,
       build,
+      show_console: showConsole,
       hostname: location.hostname,
       dry_run: dryRun,
       sdk_state: sdkState,
@@ -55,11 +54,11 @@
 
   function reportSdkState(state) {
     sdkState = state;
-    console.info("[HaMeta][sdk]", JSON.stringify(diagnostics()));
     window.dispatchEvent(new CustomEvent("hareno:meta-sdk", { detail: diagnostics() }));
   }
 
   function emit(eventName, parameters = {}) {
+    let errorMessage = "";
     let status = dryRun ? "dry-run"
       : typeof window.fbq?.callMethod === "function" ? "sdk-called" : "queued";
     if (!dryRun) {
@@ -69,7 +68,7 @@
         window.fbq("trackSingle", config.pixelId, eventName, parameters);
       } catch (error) {
         status = "error";
-        console.warn("[HaMeta][error] Event call failed", error);
+        errorMessage = String(error.message || error);
       }
     }
     const record = {
@@ -87,8 +86,18 @@
     };
     history.push(record);
     if (history.length > 50) history.shift();
-    console.info("[HaMeta][call]", JSON.stringify(record));
-    console.trace("[HaMeta][stack] #" + record.call_no + " " + eventName);
+    if (showConsole) {
+      const message = {
+        "dry-run": "模擬觸發，未傳送",
+        "sdk-called": "已觸發，已呼叫 SDK",
+        queued: "已觸發，等待 SDK",
+        error: "觸發失敗",
+      }[status];
+      const content = { pixel_id: config.pixelId, ...parameters };
+      if (errorMessage) content.error = errorMessage;
+      const log = status === "error" ? console.warn : console.info;
+      log.call(console, "[Meta] " + eventName + "｜" + message, content);
+    }
     window.dispatchEvent(new CustomEvent("hareno:meta", { detail: record }));
     // queued: loader queue; sdk-called: SDK function called. Neither proves receipt.
     return record;
@@ -96,14 +105,11 @@
 
   function trackOnce(eventName, parameters, targetId) {
     const key = eventName + ":" + targetId;
-    console.info("[HaMeta][request]", JSON.stringify({
-      event_name: eventName, target_id: targetId, parameters,
-      route: location.hash || "#home",
-    }));
     if (seen.has(key)) {
-      console.info("[HaMeta][skip]", JSON.stringify({
-        event_name: eventName, target_id: targetId, reason: "already-counted",
-      }));
+      // Route notifications are frequent; only report duplicate button attempts.
+      if (showConsole && eventName !== "PageView") {
+        console.info("[Meta] 未重送 " + eventName + "（" + targetId + " 已觸發過）");
+      }
       return null;
     }
     // Reserve before emitting, including synchronous callbacks and rapid clicks.
@@ -148,12 +154,11 @@
     }, { once: true });
     sdk?.addEventListener("error", () => {
       reportSdkState("load-error");
-      console.warn("[HaMeta] Meta SDK failed to load. Check network or ad-blocking; shopping links remain available.");
+      if (showConsole) console.warn("[Meta] SDK 載入失敗，事件尚未送出。");
     }, { once: true });
     window.fbq("set", "autoConfig", config.autoConfig === true, config.pixelId);
     window.fbq("init", config.pixelId);
   }
-  console.info("[HaMeta][init]", JSON.stringify(diagnostics()));
   const productRoutes = new Set(["products", "features", "comparison", "usage", "faq", "channels"]);
   const initialPage = productRoutes.has(location.hash.slice(1)) ? "product" : "hp";
   trackPageView(initialPage);
