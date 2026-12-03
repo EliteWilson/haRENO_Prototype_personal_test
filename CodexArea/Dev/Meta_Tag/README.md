@@ -1,6 +1,6 @@
 # Meta 追蹤設定（Dev）
 
-測試 Pixel：`348512552851895`。正式 Pixel：`1656035829601146`，尚未切換。
+目前使用正式 Pixel：`1656035829601146`，Dev 與 Beta_v14 的 JS／noscript 已同步。
 Dev 已引入 config → base → events。Beta_v9 不包含本次調整；Beta_v10 已同步路由 PageView 修正與 Console 診斷。
 
 ## 三個檔案
@@ -37,13 +37,14 @@ Dev 已引入 config → base → events。Beta_v9 不包含本次調整；Beta_
 - `variant`：商品組才有，soft／classic。
 
 button_id 自動組成 `area + variant（若有）+ 通路`；既有識別名稱維持不變。
-目前 20 個位置、15 個可點擊通路連結，其中 10 個 momo／Shopee 按鈕會送出購買事件；日本好愛買與 POYA 保留識別但不送此事件。
+目前 20 個位置、15 個可點擊通路連結，momo／Shopee／日本好愛買均送出購買事件；POYA 先登記，待有效連結與網域白名單補齊後才發送。
+日本好愛買的通路值統一為 `jpselections`，例如 `content_name: "jpselections"`、`button_id: "product_soft_jpselections"`。舊 session 的識別會轉換，避免同一按鈕因改名重送事件；Meta 後台既有事件不會回溯改名。
 footer 指 ID15 頁尾導購，不是 ID16 公司資訊。
 
 ## 送出的資料
 
 ```js
-fbq("trackSingle", "348512552851895", "InitiateCheckout", {
+fbq("trackSingle", "1656035829601146", "InitiateCheckout", {
   content_name: "momo",
   button_id: "product_soft_momo",
   location: "product",

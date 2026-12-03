@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
            const original=history[name].bind(history);
            history[name]=function(...args){
              const result=original(...args);
-             fbq.callMethod('trackSingle','348512552851895','PageView',{auto_history:true});
+             fbq.callMethod('trackSingle','1656035829601146','PageView',{auto_history:true});
              return result;
            };
          }
@@ -72,27 +72,27 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
    rules=p.evaluate('HaMetaEvents.links')
    assert len(rules)==20 and len({r['id'] for r in rules})==20
    assert p.evaluate('HaMetaEvents.links.every(r=>document.querySelectorAll(r.selector).length===1)')
-   for rule in [r for r in rules if r['event']]:
+   for rule in [r for r in rules if r['event'] and r['channel'] != 'poya']:
     for _ in range(3):click(p,rule['id'])
     last=p.evaluate('HaMeta.history.at(-1)')
     assert last['parameters']['button_id']==rule['id']
     assert last['parameters']['content_name']==rule['channel']
-   assert count(p,'InitiateCheckout')==10
-   for ident in ['hp_japan','product_soft_japan','product_classic_japan','faq_japan','footer_japan']:click(p,ident)
-   assert count(p,'InitiateCheckout')==10
+   assert count(p,'InitiateCheckout')==15
+   for ident in ['hp_jpselections','product_soft_jpselections','product_classic_jpselections','faq_jpselections','footer_jpselections']:click(p,ident)
+   assert count(p,'InitiateCheckout')==15
    p.evaluate('''()=>document.querySelector('[data-meta-link-id="product_soft_momo"]').dispatchEvent(new MouseEvent('auxclick',{bubbles:true,button:1}))''')
    p.locator('[data-meta-link-id="product_soft_momo"]').focus();p.keyboard.press('Enter')
-   assert count(p,'InitiateCheckout')==10
+   assert count(p,'InitiateCheckout')==15
    assert p.evaluate('__navigation.every(r=>!r.prevented)')
    for script in ['meta-base.js','meta-events.js']:p.add_script_tag(url=BASE+'CodexArea/Dev/Meta_Tag/'+script)
-   assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==10
+   assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==15
    p.reload(wait_until='domcontentloaded');ready(p);trap(p)
    click(p,'product_soft_momo');assert p.evaluate('HaMeta.history.length')==0
    p.evaluate('HaMeta.resetOnce()');p.reload(wait_until='domcontentloaded');ready(p)
    assert count(p,'PageView')==1
    assert p.evaluate('HaMeta.history[0].parameters.page_name')=='product'
    p.close()
-   print('PASS session: HP/product PageView each once; all 10 buttons deduplicated; reload, repeated route, scripts, keyboard/middle click; navigation preserved.',flush=True)
+   print('PASS session: HP/product PageView each once; all 15 buttons deduplicated; reload, repeated route, scripts, keyboard/middle click; navigation preserved.',flush=True)
 
    p=fresh('faq');assert count(p,'PageView')==1
    assert p.evaluate('HaMeta.history[0].parameters.page_name')=='product'
@@ -116,9 +116,9 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
    p.wait_for_function('HaMeta.diagnostics().sdk_state==="ready"')
    assert count(p,'PageView')==1
    calls=p.evaluate('__sdkCalls')
-   assert calls[0]==['set','autoConfig',False,'348512552851895'],calls
-   assert calls[1]==['init','348512552851895'],calls
-   assert calls[2]==['trackSingle','348512552851895','PageView',{'page_name':'hp'}],calls
+   assert calls[0]==['set','autoConfig',False,'1656035829601146'],calls
+   assert calls[1]==['init','1656035829601146'],calls
+   assert calls[2]==['trackSingle','1656035829601146','PageView',{'page_name':'hp'}],calls
    assert p.evaluate('__sdkHistoryDisabledAtBoot')
    assert p.evaluate('HaMeta.diagnostics().sdk_history_tracking_disabled')
    go(p,'products');click(p,'product_soft_momo');click(p,'product_soft_momo')
@@ -196,7 +196,7 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
      assert [e['args'][1].get('page_name') for e in events[:2]]==['hp','product']
      assert events[2]['args'][1]['button_id']=='product_soft_momo'
      assert events[2]['args'][1]['content_name']=='momo'
-     assert all(e['args'][1]['pixel_id']=='348512552851895' for e in events)
+     assert all(e['args'][1]['pixel_id']=='1656035829601146' for e in events)
      assert '未重送' in logs[-1]['args'][0]
      if dry:assert all('模擬觸發' in e['args'][0] for e in events)
     if not dry:assert p.evaluate('__sdkCalls.filter(c=>c[0]==="trackSingle").length')==3

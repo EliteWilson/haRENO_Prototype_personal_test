@@ -23,7 +23,10 @@
   if (scope === "session") {
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey) || "[]");
-      if (Array.isArray(saved)) saved.filter(key => typeof key === "string").forEach(key => seen.add(key));
+      if (Array.isArray(saved)) saved.filter(key => typeof key === "string").forEach(key => {
+        // Migrate old button IDs without sending a second event for the same button.
+        seen.add(key.replace(/^(InitiateCheckout:(?:hp|product_soft|product_classic|faq|footer))_japan$/, "$1_jpselections"));
+      });
     } catch { storageAvailable = false; }
   }
 
