@@ -8,14 +8,14 @@
       <div class="stats-grid">
         <div class="stat">
           <p>
-            <strong data-counter="4700">4700</strong>
+            <strong data-counter="4700">4,700</strong>
             <span>萬隻</span>
           </p>
           <h3>系列累計銷售突破！</h3>
         </div>
         <div class="stat">
           <p>
-            <strong data-counter="3600">3600</strong>
+            <strong data-counter="3600">3,600</strong>
             <span>間</span>
           </p>
           <h3>日本牙科院所引進</h3>
@@ -169,7 +169,7 @@ function check() {
     function count(now) {
       const progress=Math.min(1,(now-start)/1700);
       const eased=1-Math.pow(1-progress,3);
-      numbers.forEach(number=>number.textContent=String(Math.floor(Number(number.dataset.counter)*eased)));
+      numbers.forEach(number=>number.textContent=Math.floor(Number(number.dataset.counter)*eased).toLocaleString("en-US"));
       if(progress<1)requestAnimationFrame(count);
     }
     requestAnimationFrame(count);
@@ -183,7 +183,7 @@ window.addEventListener("ha:route",check);
 reducedMotion.addEventListener("change",()=>{
   if(!reducedMotion.matches)return;
   completed=true;clearTimeout(timer);
-  numbers.forEach(number=>number.textContent=number.dataset.counter);
+  numbers.forEach(number=>number.textContent=Number(number.dataset.counter).toLocaleString("en-US"));
 });
 
 </script>

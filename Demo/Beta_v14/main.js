@@ -1338,7 +1338,7 @@ function check() {
     function count(now) {
       const progress=Math.min(1,(now-start)/1700);
       const eased=1-Math.pow(1-progress,3);
-      numbers.forEach(number=>number.textContent=String(Math.floor(Number(number.dataset.counter)*eased)));
+      numbers.forEach(number=>number.textContent=Math.floor(Number(number.dataset.counter)*eased).toLocaleString("en-US"));
       if(progress<1)requestAnimationFrame(count);
     }
     requestAnimationFrame(count);
@@ -1352,7 +1352,7 @@ window.addEventListener("ha:route",check);
 reducedMotion.addEventListener("change",()=>{
   if(!reducedMotion.matches)return;
   completed=true;clearTimeout(timer);
-  numbers.forEach(number=>number.textContent=number.dataset.counter);
+  numbers.forEach(number=>number.textContent=Number(number.dataset.counter).toLocaleString("en-US"));
 });
 })();
 
