@@ -1,0 +1,83 @@
+Create ONE polished, high-resolution Traditional Chinese annotated infographic for the real HaRENO website's Meta tracking parameters. Use the four supplied images as REFERENCE / supporting screenshot inserts. Do not produce a website or modify source code. This is a professional client-facing visual lookup guide, intended to be understood at a glance. Landscape-ish 4:3 or wide 3:2, approximately 3600x2700, sharp readable type. Cream white backdrop, brand blue and yellow, green for soft, orange for classic, restrained purple/teal for FAQ/footer. Crop away useless white margins and long unrelated parts of reference images. Preserve recognizable actual website screenshots, logos, toothbrush packages, and section layouts as much as possible; use tight crops of the relevant sections, not a whole unreadable long page.
+
+TITLE exactly: "HaRENO｜Meta 事件參數對照圖"
+SUBTITLE: "從後台參數，快速找到使用者點擊的位置"
+
+Use FIVE clearly numbered visual cards, in an elegant 3-column x 2-row grid, with sixth cell used for parameter decoder. Every image crop has an obvious colored outline around the TWO tracked retailer buttons or links (Shopee and momo) and short leader lines/badges. Each card must show the website crop alongside or above clearly typeset identifiers OUTSIDE screenshot content. Do not obscure the buttons with text. Row1: 1 HP, 2 soft, 3 classic. Row2: 4 FAQ, 5 footer, 6 decoder.
+
+Small context ribbon below title must distinguish entire page from section:
+"首頁：page_name = hp → ①"
+"商品頁：page_name = product → ② ③ ④ ⑤"
+These are PageView parameters. IMPORTANT FAQ and footer are on the PRODUCT page, but their location fields are faq/footer, not product. Homepage means hp consistently lower case.
+
+CARD ① title: "首頁導購｜HP"
+Subtitle "ID7 · 首頁下方的通路圖示"
+Screenshot: home-products section with horizontal 4 square retailer logos, use screenshot reference1 far left or reference2 top.
+Show:
+"location: hp"
+"product_variant: none"
+Orange Shopee label → "hp_shopee"
+Pink momo label → "hp_momo"
+"template_id: 07"
+
+CARD ② title: "商品卡｜柔軟款 soft"
+"ID9 · 綠色標示的柔軟款"
+Crop soft product card with vertical retailer pills and green triangle, highlight first two buy buttons.
+Show:
+"location: product"
+"product_variant: soft"
+Shopee → "product_soft_shopee"
+momo → "product_soft_momo"
+"template_id: 09"
+
+CARD ③ title: "商品卡｜經典款 classic"
+"ID9 · 橘色標示的經典款"
+Crop classic product card with orange triangle. Same buttons highlit.
+Show:
+"location: product"
+"product_variant: classic"
+Shopee → "product_classic_shopee"
+momo → "product_classic_momo"
+"template_id: 09"
+
+CARD ④ title: "常見問題｜FAQ"
+"ID14 ·「可以在哪裡買到商品？」"
+Use zoomed crop of LAST FAQ answer containing in-text retailer links, NOT the first FAQ question! Show full answer region recognizable with yellow background and orange underlined text; highlight only momo購物網 and 蝦皮官方授權賣場. Japanese and POYA remain neutral.
+Show:
+"location: faq"
+"product_variant: none"
+Shopee → "faq_shopee"
+momo → "faq_momo"
+"template_id: 14"
+
+CARD ⑤ title: "頁尾導購｜FOOTER"
+"ID15 ·「每日的清潔，從 HaRENO 開始」"
+Use warm yellow photographic CTA section with four vertical white retailer pills, toothbrushes and packages. Highlight first two.
+Show:
+"location: footer"
+"product_variant: none"
+Shopee → "footer_shopee"
+momo → "footer_momo"
+"template_id: 15"
+Small note: "指導購區，並非公司資訊 footer（ID16）"
+
+SIXTH decoder cell: heading "一個 ID，讀出三件事"
+Large example visually segmented with distinct colors: "product_soft_momo"
+leader labels: "product＝商品卡區" / "soft＝柔軟款" / "momo＝通路"
+Then compact field legend:
+"button_id：唯一按鈕識別"
+"location：按鈕所在區域"
+"product_variant：款式（none＝不分款）"
+"content_name：通路（momo／shopee）"
+"template_id：網站區塊編號"
+Small exact example:
+"event: InitiateCheckout"
+"content_name: momo"
+"button_id: product_soft_momo"
+
+Bottom footer note should be prominent but concise:
+"目前只有 momo／Shopee 送出 InitiateCheckout。"
+"POYA／日本好愛買：保留識別 ID，尚未啟用購買事件。"
+Second small note:
+"PageView 看 page_name；購買點擊看 button_id、location、product_variant、content_name。"
+Use exact identifier strings and correct Traditional Chinese, legible monospaced English parameter values. No invented parameters, no typos, no code dumps, no long URLs, no AI decorative art. This should be a precise screenshot annotation / visual map for a supervisor and advertising operator.

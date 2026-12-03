@@ -1,0 +1,34 @@
+Redesign the attached HaRENO Meta tracking infographic into ONE MUCH SIMPLER visual lookup image. User feedback: far too much information; make it instantly understandable. Use attached image as EDIT TARGET / screenshot source, preserving the recognizable actual retailer logos, toothbrush product cards, FAQ answer and warm yellow CTA photo. Remove ALL existing labels/tables/metadata/footnotes first and completely recompose with strong whitespace. Do not add any new information. Professional clean cream-white brand guide; restrained blue headings, orange outline for Shopee, magenta outline for momo. Fewer lines, large highly legible type.
+
+ONLY title: "Meta 按鈕位置對照"
+ONLY subtitle: "在後台找到 button_id，就能知道使用者點了哪裡。"
+
+Five screenshot cards in one orderly wide row, or balanced 3 cards top + 2 bottom if it improves readability. Each card has one simple heading, one recognizable screenshot crop, and EXACTLY TWO identifiers, shown ONCE EACH, outside the crop with short obvious leader lines to the actual two retailer buttons/links. Keep text off the image as much as possible. Shopee gets orange box and label; momo magenta. No duplicate ID listings, no table, no template_id, no ID7/ID9/ID14/ID15, no API/event name, no JSON, no PageView, no parameter glossary, no technical explanations, no badges with duplicated data. No unnecessary long original screenshot texts except unavoidable background in FAQ crop.
+
+Card 1: heading "首頁 hp"
+Crop the four square logos on the home page; outline first two and connect:
+"hp_shopee"
+"hp_momo"
+
+Card 2: heading "商品頁・柔軟款 soft"
+Crop green soft toothbrush card, retain green 柔軟款 triangle so it's obvious which product; connect first two retailer pills:
+"product_soft_shopee"
+"product_soft_momo"
+
+Card 3: heading "商品頁・經典款 classic"
+Crop orange classic toothbrush card, retain orange 經典款 triangle; connect first two pills:
+"product_classic_shopee"
+"product_classic_momo"
+
+Card 4: heading "商品頁・常見問題 faq"
+Crop LAST FAQ answer with inline momo購物網 and 蝦皮官方授權賣場. Connect correct inline text links:
+"faq_shopee"
+"faq_momo"
+
+Card 5: heading "商品頁・頁尾導購 footer"
+Crop yellow photographic CTA section with retailer pills and toothbrush packages. Connect:
+"footer_shopee"
+"footer_momo"
+
+Bottom ONE very short line only: "目前只追蹤 momo 與 Shopee。"
+These ten exact identifiers are the core deliverable and must be spelled perfectly with underscores. Aim for a clear annotated visual, not a dense dashboard or documentation sheet. One image only.

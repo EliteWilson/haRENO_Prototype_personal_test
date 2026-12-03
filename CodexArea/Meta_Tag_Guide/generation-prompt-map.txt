@@ -1,0 +1,40 @@
+Create ONE clear annotated FULL-PAGE WEBSITE LOCATION MAP using the attached actual full-page screenshots as source reference. The reference is a side-by-side composite: LEFT=HaRENO homepage from top hero to footer; RIGHT=HaRENO product page from top two product cards through 3 features, comparison, voices, usage, FAQ, yellow photographic end CTA. Preserve both full page sequences and recognizable visuals; no reordering or invented sections. User's feedback is that isolated crops force them to search the live website. This version MUST visibly show WHERE each tracked area sits on the ENTIRE page. No isolated card gallery.
+
+Portrait, around 3:4, high resolution, white background, clear royal blue headings, ample whitespace, crisp technical identifiers. Title only "Meta 按鈕｜整頁位置地圖". Subline "框線標出網站位置，連線對應後台 button_id。"
+
+Two large side-by-side vertical panels titled "首頁 hp" and "商品頁 product". Each panel contains the complete corresponding page screenshot as a tall narrow thumbnail on the LEFT side of its panel and large numbered label boxes on the RIGHT side, aligned to the ACTUAL vertical positions of their source sections. Keep page proportions, and make product page's long length visible. Highlight actual areas with bright clear bounding boxes and matching numbered circles and orthogonal leader lines. No floating callout without an unambiguous line to its exact location. It is okay to leave intentional whitespace; don't add extra explanation to fill it. Use only FIVE numbered annotations:
+
+1 BLUE highlight on HOMEPAGE near the VERY BOTTOM, directly ABOVE yellow company footer, in the pale yellow product lineup block with the FOUR SMALL SQUARE retailer logos on its left, not hero, not family section. Callout:
+"① 首頁下方｜通路圖示"
+"hp_shopee"
+"hp_momo"
+
+2 GREEN highlight on PRODUCT page at the VERY TOP, LEFT product card (soft/green). Mark its first two retailer pills. Callout:
+"② 商品頁最上方・左"
+"柔軟款 soft"
+"product_soft_shopee"
+"product_soft_momo"
+
+3 ORANGE highlight on PRODUCT page at the VERY TOP, RIGHT product card (classic/orange). Mark its first two retailer pills. A separate short leader line that clearly points to RIGHT card. Callout:
+"③ 商品頁最上方・右"
+"經典款 classic"
+"product_classic_shopee"
+"product_classic_momo"
+
+4 PURPLE highlight near BOTTOM of PRODUCT page, yellow FAQ block, precisely the LAST answer panel for 可以在哪裡買到商品, with the inline momo/Shopee links. Callout positioned next to that exact low point of screenshot:
+"④ 商品頁下方｜常見問題最後一題"
+"faq_shopee"
+"faq_momo"
+
+5 TEAL highlight at the VERY BOTTOM of PRODUCT page, the full warm yellow photographic shopping CTA section with toothbrush packages and four white retailer pills, below FAQ. Callout:
+"⑤ 商品頁最底部｜導購按鈕"
+"footer_shopee"
+"footer_momo"
+
+Do NOT confuse #1 homepage square logo section with #5 product photo CTA. Do NOT point #5 to a company information footer. FAQ belongs to product page. Make #2 and #3 unambiguously distinguish LEFT soft from RIGHT classic, even though both occupy same height. Rearrange callout boxes to avoid overlaps while retaining their leader lines. Slightly enlarged inset of top two cards is allowed ONLY if linked to their positions on the full product thumbnail, and if necessary to distinguish them. Main priority is full-page location, not small original text readability.
+
+Footer one short sentence: "同一區塊：shopee＝蝦皮；momo＝momo。"
+No metadata tables, no PageView, no location/product_variant fields, no pixel IDs, no template numbers, no API or code blocks, no sixth panel, no duplicated identifiers. All TEN button_id strings spelled EXACTLY, each once. Preserve actual screenshot visuals instead of replacing them with abstract page skeletons. ONE image only.
+
+Refinement:
+Refine the CURRENT annotated "Meta 按鈕｜整頁位置地圖" image using the other attached side-by-side actual full-page screenshot as reference. Keep title, two columns, all five callout boxes, exact ten button_id labels, colors and leaders unchanged. ONE correction is essential for accurate location recognition: the PRODUCT page full thumbnail must include the COMPLETE LARGE YELLOW FAQ SECTION containing FOUR stacked questions and answer boxes, located below the four usage reminder cards and above the final warm photographic CTA. The current map incorrectly reduced FAQ to one tiny pale strip and lost the recognizable yellow background. Restore the actual big yellow FAQ block from the screenshot reference, with its 常見問題 heading and all four stacked white/cream Q&A items. The purple #4 frame and line must target ONLY THE LAST QUESTION AND ANSWER inside that large FAQ block, not the whole FAQ block, comparison video, testimonials, or usage cards. Preserve thumbnail order: top product cards → five feature panels → comparison → two testimonial portraits → four usage cards → LARGE YELLOW FOUR-QUESTION FAQ → orange photographic CTA. No "Question & Answer" label above comparison; only above actual FAQ. Adjust full thumbnail scaling and vertical callout positions to fit cleanly, with footer #5 still pointing to orange photo CTA and #4 next to the last FAQ answer. Do not add explanatory text, tables or extra fields. Keep all identifiers spelled exactly and the original clean layout.
