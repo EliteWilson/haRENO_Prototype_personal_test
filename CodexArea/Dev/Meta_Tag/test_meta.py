@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[2]
 BASE='http://127.0.0.1:5500/'
 DEV=BASE+'CodexArea/Dev/_test_index.html'
 SOURCE=(Path(__file__).parent/'meta-config.js').read_text(encoding='utf-8')
+BASE_SOURCE=(Path(__file__).parent/'meta-base.js').read_text(encoding='utf-8')
 
 with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
  os.environ['TEMP']=tmp;os.environ['TMP']=tmp
@@ -14,17 +15,36 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
   browser=pw.chromium.launch_persistent_context(str(Path(tmp)/'profile'),channel='msedge',headless=True)
   try:
    browser.add_init_script('window.WebSocket=class {send(){} close(){}}')
-   mode={'scope':'session','sdk':'mock'}
+   mode={'scope':'session','sdk':'mock','history_guard':True}
    errors=[];sdk_requests=[]
    def routing(route):
     u=route.request.url
     if u.endswith('/Meta_Tag/meta-config.js'):
      route.fulfill(content_type='application/javascript',body=SOURCE.replace('oncePer: "session"','oncePer: "'+mode['scope']+'"'))
+    elif u.endswith('/Meta_Tag/meta-base.js') and not mode['history_guard']:
+     route.fulfill(content_type='application/javascript',body=BASE_SOURCE.replace('window.fbq.disablePushState = true;',''))
     elif u.startswith(BASE):route.continue_()
     elif u=='https://connect.facebook.net/en_US/fbevents.js':
      sdk_requests.append(u)
      if mode['sdk']=='blocked':route.abort()
-     else:route.fulfill(content_type='application/javascript',body='window.__sdkCalls=[];fbq.callMethod=function(){__sdkCalls.push(Array.from(arguments))};fbq.queue.splice(0).forEach(a=>fbq.callMethod.apply(fbq,a));')
+     else:route.fulfill(content_type='application/javascript',body='''
+       window.__sdkCalls=[];
+       window.__sdkHistoryDisabledAtBoot=fbq.disablePushState===true;
+       fbq.callMethod=function(){__sdkCalls.push(Array.from(arguments))};
+       fbq.queue.splice(0).forEach(a=>fbq.callMethod.apply(fbq,a));
+       // Model Meta's documented automatic history PageViews independently
+       // from autoConfig and the site's own HaMeta.history records.
+       if(!__sdkHistoryDisabledAtBoot){
+         for(const name of ['pushState','replaceState']){
+           const original=history[name].bind(history);
+           history[name]=function(...args){
+             const result=original(...args);
+             fbq.callMethod('trackSingle','348512552851895','PageView',{auto_history:true});
+             return result;
+           };
+         }
+       }
+     ''')
     else:route.abort()
    browser.route('**/*',routing)
    def ready(page):
@@ -99,6 +119,8 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
    assert calls[0]==['set','autoConfig',False,'348512552851895'],calls
    assert calls[1]==['init','348512552851895'],calls
    assert calls[2]==['trackSingle','348512552851895','PageView',{'page_name':'hp'}],calls
+   assert p.evaluate('__sdkHistoryDisabledAtBoot')
+   assert p.evaluate('HaMeta.diagnostics().sdk_history_tracking_disabled')
    go(p,'products');click(p,'product_soft_momo');click(p,'product_soft_momo')
    assert count(p,'PageView')==2 and count(p,'InitiateCheckout')==1
    assert p.evaluate('__sdkCalls.filter(c=>c[0]==="trackSingle"&&c[2]==="InitiateCheckout").length')==1
@@ -106,6 +128,25 @@ with tempfile.TemporaryDirectory(dir=ROOT,prefix='meta-once-check-') as tmp:
    assert p.evaluate('HaMeta.history.at(-1).status')=='sdk-called'
    p.close()
    print('PASS SDK mock: autoConfig disabled before init; trackSingle targets expected Pixel; dry/live state isolated; valid-host guard.',flush=True)
+
+   # Reproduce the v10 gap: manual history is deduplicated, but SDK history is not.
+   mode['history_guard']=False
+   p=fresh(dry=False);p.wait_for_function('HaMeta.diagnostics().sdk_state==="ready"')
+   go(p,'products');go(p,'channels')
+   assert count(p,'PageView')==2
+   assert p.evaluate('__sdkCalls.filter(c=>c[2]==="PageView").length')==4
+   p.close();mode['history_guard']=True
+   p=fresh(dry=False);p.wait_for_function('HaMeta.diagnostics().sdk_state==="ready"')
+   for _ in range(10):
+    for target in ['products','faq','channels','home']:go(p,target)
+   p.evaluate('history.replaceState(null,"",location.pathname+location.search+"#home")')
+   p.evaluate('history.pushState(null,"",location.pathname+location.search+"#products")')
+   p.evaluate('window.dispatchEvent(new Event("popstate"));window.dispatchEvent(new Event("hashchange"))')
+   assert count(p,'PageView')==2
+   assert p.evaluate('__sdkCalls.filter(c=>c[2]==="PageView").length')==2
+   assert p.evaluate('__sdkCalls.filter(c=>c[2]==="PageView").map(c=>c[3].page_name)')==['hp','product']
+   p.close()
+   print('PASS history regression: reproduced extra SDK PageViews without guard; with guard, 40 route switches plus pushState/replaceState/popstate/hashchange produce only HP/product once.',flush=True)
 
    mode['sdk']='blocked';p=fresh('products',dry=False)
    p.wait_for_function('HaMeta.diagnostics().sdk_state==="load-error"')

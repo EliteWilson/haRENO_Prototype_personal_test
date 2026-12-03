@@ -1,7 +1,10 @@
 /* Load after meta-config.js. Uses Meta's official fbq base-code loader. */
 (() => {
   "use strict";
-  if (window.HaMeta) return;
+  if (window.HaMeta) {
+    console.info("[HaMeta][skip-init] Base code already initialized.");
+    return;
+  }
   const config = window.HaMetaConfig;
   if (!config) {
     console.error("[HaMeta] Load meta-config.js before meta-base.js.");
@@ -9,8 +12,9 @@
   }
   const query = new URLSearchParams(location.search);
   const dryRun = query.get("metaDryRun") === "true";
-  const debug = dryRun || query.get("metaDebug") === "true";
+  const build = "20261202-history-log-1";
   const history = [];
+  let callSequence = 0;
   let sdkState = dryRun ? "disabled-dry-run" : "pending";
   const scope = config.oncePer === "page" ? "page" : "session";
   const storageKey = "hareno:meta:once:v2:" + config.pixelId + ":"
@@ -35,6 +39,7 @@
     if (!dryRun && typeof window.fbq?.callMethod === "function") sdkState = "ready";
     return {
       pixel_id: config.pixelId,
+      build,
       hostname: location.hostname,
       dry_run: dryRun,
       sdk_state: sdkState,
@@ -42,6 +47,7 @@
       delivery: "unverified",
       once_scope: scope === "session" && storageAvailable ? "session" : "page",
       recorded_targets: [...seen],
+      sdk_history_tracking_disabled: window.fbq?.disablePushState === true,
       // An initialized SDK can STILL refuse this hostname via traffic permissions.
       traffic_permissions: "check-meta-events-manager",
     };
@@ -49,6 +55,7 @@
 
   function reportSdkState(state) {
     sdkState = state;
+    console.info("[HaMeta][sdk]", JSON.stringify(diagnostics()));
     window.dispatchEvent(new CustomEvent("hareno:meta-sdk", { detail: diagnostics() }));
   }
 
@@ -62,11 +69,15 @@
         window.fbq("trackSingle", config.pixelId, eventName, parameters);
       } catch (error) {
         status = "error";
-        if (debug) console.warn("[HaMeta] Event call failed", error);
+        console.warn("[HaMeta][error] Event call failed", error);
       }
     }
     const record = {
       pixel_id: config.pixelId,
+      build,
+      call_no: ++callSequence,
+      source: "hareno-manual",
+      method: "trackSingle",
       event_name: eventName,
       parameters,
       status,
@@ -76,7 +87,8 @@
     };
     history.push(record);
     if (history.length > 50) history.shift();
-    if (debug) console.info("[HaMeta]", record);
+    console.info("[HaMeta][call]", JSON.stringify(record));
+    console.trace("[HaMeta][stack] #" + record.call_no + " " + eventName);
     window.dispatchEvent(new CustomEvent("hareno:meta", { detail: record }));
     // queued: loader queue; sdk-called: SDK function called. Neither proves receipt.
     return record;
@@ -84,7 +96,16 @@
 
   function trackOnce(eventName, parameters, targetId) {
     const key = eventName + ":" + targetId;
-    if (seen.has(key)) return null;
+    console.info("[HaMeta][request]", JSON.stringify({
+      event_name: eventName, target_id: targetId, parameters,
+      route: location.hash || "#home",
+    }));
+    if (seen.has(key)) {
+      console.info("[HaMeta][skip]", JSON.stringify({
+        event_name: eventName, target_id: targetId, reason: "already-counted",
+      }));
+      return null;
+    }
     // Reserve before emitting, including synchronous callbacks and rapid clicks.
     seen.add(key);
     const record = emit(eventName, parameters);
@@ -116,6 +137,10 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    // Separate from autoConfig: prevent SDK-generated PageViews on pushState /
+    // replaceState. Our guarded ha:route handler owns virtual page views.
+    // Set this before the asynchronous SDK executes and before Pixel init.
+    window.fbq.disablePushState = true;
     const sdk = [...document.scripts].find(script =>
       script.src === "https://connect.facebook.net/en_US/fbevents.js");
     sdk?.addEventListener("load", () => {
@@ -128,6 +153,7 @@
     window.fbq("set", "autoConfig", config.autoConfig === true, config.pixelId);
     window.fbq("init", config.pixelId);
   }
+  console.info("[HaMeta][init]", JSON.stringify(diagnostics()));
   const productRoutes = new Set(["products", "features", "comparison", "usage", "faq", "channels"]);
   const initialPage = productRoutes.has(location.hash.slice(1)) ? "product" : "hp";
   trackPageView(initialPage);

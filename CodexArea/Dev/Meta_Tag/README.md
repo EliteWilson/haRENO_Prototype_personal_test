@@ -1,7 +1,7 @@
 # Meta 追蹤設定（Dev）
 
 測試 Pixel：`348512552851895`。正式 Pixel：`1656035829601146`，尚未切換。
-Dev 已引入 config → base → events。Beta_v9 不包含本次調整。
+Dev 已引入 config → base → events。Beta_v9 不包含本次調整；Beta_v10 已同步路由 PageView 修正與 Console 診斷。
 
 ## 三個檔案
 
@@ -89,3 +89,23 @@ Meta 流量權限必須允許實際測試網域。曾在官方 SDK 看到測試 
 
 `test_meta.py` 已通過：首頁→商品頁各一次、錨點／重複 route 不重送、10 個按鈕各一次、重複點擊／鍵盤／中鍵不重送但保留導向、重整保留 session 狀態、手動重設、直接商品／FAQ 進入、page 模式重整可重送、dry-run 與 live 記錄隔離、官方手動模式設定先於 init、trackSingle 指向正確 Pixel、SDK 載入失敗與 sessionStorage 不可用時的處理。
 驗證使用模擬 SDK／阻擋外部請求，沒有傳送真實 Meta 事件，瀏覽器 JS 錯誤 0。
+
+## PageView 路由修正與固定 Console 紀錄
+
+`autoConfig: false` 與 SDK 的 history PageView 追蹤是不同設定。網站會使用 pushState／replaceState；已在 SDK 初始化前加上 `fbq.disablePushState = true`，虛擬頁面只由手動去重規則送出。
+
+前一版測試只計算手動呼叫，漏了 SDK 自動路由來源。現在測試 SDK 另模擬 history 行為：移除這個設定會重現「手動只有兩筆，但 SDK 有額外 PageView」；加回設定後 40 次路由切換與 History API／返回事件測試只保留兩筆。
+
+Console 不需加參數即會顯示：
+- `[HaMeta][init]`：版本、SDK 狀態、同分頁已記錄的目標。
+- `[HaMeta][request]`：每次申請追蹤的目標與參數。
+- `[HaMeta][skip]`：已記錄，所以不送出；不是事件已傳送。
+- `[HaMeta][call]`：實際呼叫 SDK／dry-run 模擬，含事件、完整參數與編號。
+- `[HaMeta][stack]`：該次呼叫堆疊。
+- `[HaMeta][sdk]`／`[HaMeta][error]`：SDK 狀態更新／呼叫錯誤。
+
+版本標記為 `20261202-history-log-1`。Beta_v10 的 index 對三支 JS 加上版本參數以避免舊快取；上傳請同時更新 index.html 與 Meta_Tag。
+舊的 sessionStorage 計數不會因換版本清除；需要從頭重測時，執行 `HaMeta.resetOnce(); location.reload();`。
+Console 的 call 與 network 後台收件仍是不同階段；source=hareno-manual 用來區分本程式。外部安裝碼或 SDK 自動事件不會出現在 HaMeta.history。
+
+[Meta 官方 GTM 範本的 Disable History Event Tracking](https://github.com/meta/GoogleTagManager-WebTemplate-For-FacebookPixel/blob/main/template.tpl)
