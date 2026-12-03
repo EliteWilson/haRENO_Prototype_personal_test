@@ -1291,6 +1291,12 @@ body.js-enabled[data-page="product"] :where([data-template="02"]) #homeView {
   letter-spacing: .035em;
   line-height: 1.2;
 }
+
+:where([data-template="04"]) .stat strong .counter-comma {
+  font-size: 0.55em;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
 :where([data-template="04"]) .stat span {
   font-size: 17px;
   font-weight: 700;
